@@ -15,6 +15,8 @@ export interface Product {
   moq: number;
   status: 'active' | 'low' | 'out' | 'draft';
   viz: VizId;
+  /** Real product photo under /public/products (rev 6) — falls back to the drawn plate if absent. */
+  photo?: string;
   brief: Bio;
   specs: { label: Bio; value: string; unit?: string; tone?: 'accent' | 'amber' }[];
   datasheet: string;
@@ -275,6 +277,10 @@ export const PRODUCTS: Product[] = [
     datasheet: 'tl072.pdf', added: '2026-02-10',
   },
 ];
+/* Rev 6 — real product photos live in /public/products/<id>.jpg.
+   p11 is a draft duplicate of p6, so it reuses the same resistor photo. */
+for (const p of PRODUCTS) if (!p.photo) p.photo = `/products/${p.id}.jpg`;
+
 
 export const VIZ_LABEL: Record<VizId, Bio> = {
   meter: ['Voltmeter', 'ولت‌متر'],

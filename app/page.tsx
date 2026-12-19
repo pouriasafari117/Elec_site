@@ -30,22 +30,6 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* scrolling ticker of part numbers — light detail, schematic rail */}
-      <div className="overflow-hidden border-b border-rule bg-surface-2 py-2.5" aria-hidden="true">
-        <div className="marquee-track num text-[12px] text-ink-3">
-          {[0, 1].map(dup => (
-            <span key={dup} className="flex shrink-0 items-center">
-              {PRODUCTS.map((p, i) => (
-                <span key={p.mpn + dup} className="mx-5 inline-flex items-center gap-2">
-                  <span className={`sig-dot-${cycleSignal(i)} inline-block h-[5px] w-[5px] rotate-45`} />
-                  {p.mpn}
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* Categories */}
       <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">

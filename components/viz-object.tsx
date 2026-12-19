@@ -47,9 +47,11 @@ interface Props {
   density?: number;
   /** Slightly thinner / more transparent particles, for models sitting behind text. */
   lighten?: boolean;
+  /** Object size multiplier relative to the old fit. */
+  scale?: number;
 }
 
-export function VizObject({ model, className = '', label, paused = false, align = 'center', density = 1, lighten = false }: Props) {
+export function VizObject({ model, className = '', label, paused = false, align = 'center', density = 1, lighten = false, scale = 1 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const handleRef = useRef<VizHandle | null>(null);
   const inViewRef = useRef(true);
@@ -86,6 +88,7 @@ export function VizObject({ model, className = '', label, paused = false, align 
           align,
           density,
           lighten,
+          scale,
         });
       } catch {
         canvas.style.display = 'none';
@@ -135,7 +138,7 @@ export function VizObject({ model, className = '', label, paused = false, align 
         ensureLoop();
       }
     };
-  }, [model, align, density, lighten]);
+  }, [model, align, density, lighten, scale]);
 
   /* recolor particles when the theme changes */
   useEffect(() => {

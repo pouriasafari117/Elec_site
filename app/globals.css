@@ -395,17 +395,6 @@ body {
   animation: dala-pulse 2.8s var(--ease-out) infinite;
 }
 
-/* waveform ticker */
-@keyframes dala-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  display: inline-flex;
-  white-space: nowrap;
-  animation: dala-marquee 38s linear infinite;
-}
-[dir="rtl"] .marquee-track { animation-direction: reverse; }
 
 /* skeleton shimmer (subtle) */
 @keyframes dala-skeleton {

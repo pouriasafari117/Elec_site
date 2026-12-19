@@ -1,6 +1,6 @@
-:HL["/Elec_site/_next/static/chunks/1d06v1pmg0m6l.css","style"]
+:HL["/Elec_site/_next/static/chunks/3-k2zb2v0mbe7.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"mpn","t":"d","k":"ESP32-WROOM-32E","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"product","h":96,"c":"$Q2"}]]
-0:{"b":"bw4IO0yctaWSKY_RGVX_m","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"QNS2XW3G_eLJlRMR0zac8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

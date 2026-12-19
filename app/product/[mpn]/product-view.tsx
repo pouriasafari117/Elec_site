@@ -63,7 +63,7 @@ export function ProductView({ mpn }: { mpn: string }) {
           <div className="overflow-hidden rounded-(--r-xl) border border-rule bg-surface">
             <div className="relative aspect-[4/3] w-full">
               {mounted && (
-                <VizObject model={product.viz} label={VIZ_LABEL[product.viz][li]} className="h-full w-full" />
+                <VizObject model={product.viz} label={VIZ_LABEL[product.viz][li]} scale={1.12} className="h-full w-full" />
               )}
               <div className="pointer-events-none absolute inset-0 bg-schematic opacity-60" aria-hidden="true" />
               <span className="num absolute start-4 top-4 rounded-(--r-xs) border border-rule bg-surface px-2 py-1 text-[11px] text-ink-2">

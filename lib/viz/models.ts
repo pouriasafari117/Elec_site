@@ -605,13 +605,16 @@ export function genBoard(): RawPoint[] {
   return fit(P, 1050);
 }
 
+/* Objects never spin a full 360°: they rock between −60° and +60° and back again,
+   forever (rev 6).  swingPeriod = seconds for one there-and-back cycle. */
+const SWING = Math.PI / 3;   /* ±60° */
 const CFG_RAW = {
-  meter: { mode: 'osc', oscY: .5, oscX: .13, baseRx: -.12, wob: .05 },
-  chip: { mode: 'spin', autoY: .34, phase0: -1.0, baseRx: -.10, wob: .07, oscX: .06 },
-  capacitor: { mode: 'spin', autoY: .30, baseRx: -.10, wob: .06, oscX: .05 },
-  led: { mode: 'spin', autoY: .30, baseRx: -.10, wob: .06, oscX: .05 },
-  crystal: { mode: 'spin', autoY: .30, baseRx: -.12, wob: .07, oscX: .05 },
-  board: { mode: 'osc', oscY: .48, oscX: .12, baseRx: -.30, wob: .04 },
+  meter: { mode: 'swing', swingRad: SWING, swingPeriod: 8, oscX: .13, baseRx: -.12, wob: .05 },
+  chip: { mode: 'swing', swingRad: SWING, swingPeriod: 7, baseRx: -.10, wob: .07, oscX: .06 },
+  capacitor: { mode: 'swing', swingRad: SWING, swingPeriod: 6.5, baseRx: -.10, wob: .06, oscX: .05 },
+  led: { mode: 'swing', swingRad: SWING, swingPeriod: 6.5, baseRx: -.10, wob: .06, oscX: .05 },
+  crystal: { mode: 'swing', swingRad: SWING, swingPeriod: 6.5, baseRx: -.12, wob: .07, oscX: .05 },
+  board: { mode: 'swing', swingRad: SWING, swingPeriod: 9, oscX: .12, baseRx: -.30, wob: .04 },
 };
 
 export type ModelKey = keyof typeof CFG_RAW;

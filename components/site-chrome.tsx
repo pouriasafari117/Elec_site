@@ -8,7 +8,7 @@ import {
   IconCart, IconClose, IconMenu, IconArrow, Logo,
 } from './icons';
 import { LangToggle, ThemeToggle } from './toggles';
-import { CATEGORIES } from '@/lib/data';
+import { CATEGORIES, PRODUCTS } from '@/lib/data';
 import { catSignal, cycleSignal } from '@/lib/signal';
 
 function Header() {
@@ -17,6 +17,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [q, setQ] = useState('');
+  const [suggest, setSuggest] = useState(false);
   const router = useRouter();
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -52,17 +53,29 @@ function Header() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push(`/catalog?q=${encodeURIComponent(q)}`);
+    const needle = q.trim();
+    setSuggest(false);
+    setOpen(false);
+    router.push(needle ? `/catalog?q=${encodeURIComponent(needle)}` : '/catalog');
   };
+
+  /* quick suggestions under the header search: MPN, name (both languages) and brand */
+  const needle = q.trim().toLowerCase();
+  const hits = needle
+    ? PRODUCTS
+        .filter(p => p.status !== 'draft' && (
+          p.mpn.toLowerCase().includes(needle) ||
+          p.name[0].toLowerCase().includes(needle) ||
+          p.name[1].includes(needle) ||
+          p.brand.toLowerCase().includes(needle)
+        ))
+        .slice(0, 6)
+    : [];
 
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-          scrolled
-            ? 'border-rule bg-bg backdrop-blur-[10px]'
-            : 'border-transparent bg-bg'
-        }`}
+        className="sticky top-0 z-50 border-b border-rule transition-[background-color,border-color,backdrop-filter] duration-300"
         style={scrolled ? { backgroundColor: 'var(--bg-a88)', viewTransitionName: 'none' } : { viewTransitionName: 'none' }}
       >
         <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
@@ -98,19 +111,63 @@ function Header() {
             ))}
           </nav>
 
-          <form onSubmit={submit} className="ms-auto hidden min-w-0 flex-1 max-w-[360px] md:block">
+          <form onSubmit={submit} className="ms-auto hidden min-w-0 flex-1 max-w-[360px] md:block" role="search">
             <label className="relative block">
               <span className="sr-only">{t('nav.search')}</span>
               <input
                 type="search"
                 value={q}
-                onChange={e => setQ(e.target.value)}
+                onChange={e => { setQ(e.target.value); setSuggest(true); }}
+                onFocus={() => setSuggest(true)}
+                onBlur={() => window.setTimeout(() => setSuggest(false), 140)}
                 placeholder={t('nav.search')}
-                className="h-10 w-full rounded-(--r-sm) border border-rule bg-surface ps-9 pe-3 text-[14px] text-ink placeholder:text-ink-3 transition-colors focus:border-accent focus:outline-none"
+                autoComplete="off"
+                spellCheck={false}
+                className="h-10 w-full rounded-(--r-sm) border border-rule bg-surface ps-9 pe-11 text-[14px] text-ink placeholder:text-ink-3 transition-colors focus:border-accent focus:outline-none"
               />
               <svg className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.3-4.3" />
               </svg>
+              <button
+                type="submit"
+                aria-label={t('hero.search_btn')}
+                className="absolute end-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-(--r-xs) bg-accent text-accent-ink transition-all hover:brightness-110 active:scale-95"
+              >
+                <IconArrow size={15} className="rtl:-scale-x-100" />
+              </button>
+              {suggest && q.trim() && (
+                <div className="absolute inset-x-0 top-[calc(100%+6px)] z-[55] overflow-hidden rounded-(--r-md) border border-rule-strong bg-surface shadow-[var(--shadow-lift)]">
+                  {hits.length > 0 ? (
+                    <ul className="max-h-[320px] overflow-y-auto py-1">
+                      {hits.map(p => (
+                        <li key={p.id}>
+                          <Link
+                            href={`/product/${p.mpn}/`}
+                            onClick={() => { setSuggest(false); setQ(''); }}
+                            className="flex items-center justify-between gap-3 px-3 py-2 text-start transition-colors hover:bg-surface-2"
+                          >
+                            <span className="min-w-0">
+                              <span className={`mpn block truncate text-[12.5px] font-medium sig-${catSignal(p.category)}`}>{p.mpn}</span>
+                              <span className="block truncate text-[12.5px] text-ink-2">{p.name[lang === 'fa' ? 1 : 0]}</span>
+                            </span>
+                            <span className="num shrink-0 text-[11px] text-ink-3">{p.package}</span>
+                          </Link>
+                        </li>
+                      ))}
+                      <li className="border-t border-rule">
+                        <button type="submit" className="flex w-full items-center justify-between px-3 py-2 text-start text-[12.5px] font-medium text-accent hover:bg-surface-2">
+                          {lang === 'fa' ? `همه‌ی نتایج برای «${q.trim()}»` : `All results for “${q.trim()}”`}
+                          <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
+                        </button>
+                      </li>
+                    </ul>
+                  ) : (
+                    <button type="submit" className="flex w-full items-center px-3 py-2.5 text-start text-[12.5px] text-ink-2 hover:bg-surface-2">
+                      {lang === 'fa' ? 'چیزی پیدا نشد — جست‌وجوی کامل' : 'No match — search the full catalog'}
+                    </button>
+                  )}
+                </div>
+              )}
             </label>
           </form>
 
@@ -173,19 +230,29 @@ function Header() {
             </button>
           </div>
 
-          <form onSubmit={submit} className="px-5 pt-4">
+          <form onSubmit={submit} className="px-5 pt-4" role="search">
             <label className="relative block">
               <span className="sr-only">{t('nav.search')}</span>
               <input
                 type="search"
                 value={q}
                 onChange={e => setQ(e.target.value)}
+                onSubmit={submit}
                 placeholder={t('nav.search')}
-                className="h-11 w-full rounded-(--r-sm) border border-rule bg-surface ps-9 pe-3 text-[14px] text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none"
+                autoComplete="off"
+                spellCheck={false}
+                className="h-11 w-full rounded-(--r-sm) border border-rule bg-surface ps-9 pe-12 text-[14px] text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none"
               />
               <svg className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.3-4.3" />
               </svg>
+              <button
+                type="submit"
+                aria-label={t('hero.search_btn')}
+                className="absolute end-1 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-(--r-xs) bg-accent text-accent-ink"
+              >
+                <IconArrow size={16} className="rtl:-scale-x-100" />
+              </button>
             </label>
           </form>
 

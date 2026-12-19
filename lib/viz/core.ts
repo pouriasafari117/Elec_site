@@ -138,13 +138,17 @@ export function clearSpriteCache() {
 
 /* ---------- 3D particle object renderer ---------- */
 export interface VizCfg {
-  mode: 'spin' | 'osc';
+  mode: 'spin' | 'osc' | 'swing';
   autoY?: number;
   oscY?: number;
   oscX?: number;
   baseRx?: number;
   wob?: number;
   phase0?: number;
+  /** 'swing' mode: amplitude in radians (default ±60°). */
+  swingRad?: number;
+  /** 'swing' mode: seconds for one full there-and-back cycle (default 7s). */
+  swingPeriod?: number;
 }
 
 interface Particle {
@@ -183,11 +187,16 @@ export interface VizOptions {
   density?: number;
   /** Slightly soften particles so a model can sit behind copy. */
   lighten?: boolean;
+  /** Size of the object relative to the old fit (1 = old, 1.4 = 40% larger). */
+  scale?: number;
 }
 
 export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: VizCfg, o: VizOptions): VizHandle {
   const ctx = canvas.getContext('2d')!;
   const RM = o.reducedMotion;
+  const objScale = o.scale && o.scale > 0 ? o.scale : 1;
+  const swingRad = opts.swingRad != null ? opts.swingRad : Math.PI / 3;   /* ±60° */
+  const swingPeriod = opts.swingPeriod && opts.swingPeriod > 0 ? opts.swingPeriod : 7;
   const DPR = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, o.dprCap ?? 1.5);
   let w = 0, h = 0, cx = 0, cy = 0;
   let currentTheme = o.theme;
@@ -263,9 +272,10 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
     w = rect.width; h = rect.height;
     canvas.width = Math.round(w * DPR);
     canvas.height = Math.round(h * DPR);
-    /* keep the whole object inside the canvas while hugging the requested edge */
-    const pad = Math.min(w, h) * 0.5;
-    cx = align === 'end' ? w - pad : align === 'start' ? pad : w / 2;
+    /* keep the whole object inside the canvas while hugging the requested edge:
+       projected radius = min(w,h)/2.62 × objScale × max perspective (1.385), capped at 48% of the width */
+    const objR = Math.min(Math.min(w, h) * 0.529 * objScale, w * 0.48);
+    cx = align === 'end' ? w - objR : align === 'start' ? objR : w / 2;
     cy = h / 2;
   }
 
@@ -279,13 +289,16 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
     sRy += (mRy - sRy) * 0.05;
     sRx += (mRx - sRx) * 0.05;
     if (mode === 'spin') phase += dt * autoY;
-    const ry = (mode === 'spin' ? phase : Math.sin(t * 0.42) * oscY) + sRy;
+    /* 'swing' mode: rock between −60° and +60° and back, forever (cosine: 0 → −A → 0 → +A → 0) */
+    const ry = (RM ? 0 : mode === 'swing'
+      ? Math.cos(t * (TAU / swingPeriod)) * swingRad
+      : mode === 'spin' ? phase : Math.sin(t * 0.42) * oscY) + sRy;
     const rx = baseRx + Math.sin(t * 0.55) * wob +
-      (mode === 'spin' ? Math.sin(t * 0.33) * (oscX || 0.05) : Math.sin(t * 0.5) * oscX) + sRx;
+      (mode === 'osc' ? Math.sin(t * 0.5) * oscX : Math.sin(t * 0.33) * (oscX || 0.05)) + sRx;
 
     const cosY = Math.cos(ry), sinY = Math.sin(ry);
     const cosX = Math.cos(rx), sinX = Math.sin(rx);
-    const fitS = Math.min(w, h) / (2.62 * R);
+    const fitS = (Math.min(w, h) / (2.62 * R)) * objScale;
     const breath = 1 + Math.sin(t * 0.7) * 0.014;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);

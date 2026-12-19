@@ -61,6 +61,7 @@ export function Hero() {
             model={activeModel}
             align={lang === 'fa' ? 'start' : 'end'}
             density={0.88}
+            scale={1.12}
             lighten
             label={VIZ_LABEL[activeModel][lang === 'fa' ? 1 : 0]}
             className="h-full w-full"

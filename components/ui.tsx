@@ -59,39 +59,44 @@ export function CatPlate({ cat, size = 44, glyph = 22, rounded = 'rounded-(--r-s
   );
 }
 
-/* Schematic part art: each part gets a drawing plate — designator, board grid, glyph, pins.
-   Not a photo, not a stock illustration: a drawn component plate. */
+/* Part photo: real studio photo from /public/products (rev 6).
+   The old schematic plate stays as the fallback while the image loads or if it is missing. */
 export function PartArt({ product, tall = false }: { product: Product; tall?: boolean }) {
   const { lang } = useApp();
   const cat = CATEGORIES.find(c => c.id === product.category);
   const sig = product.status === 'out' ? null : catSignal(product.category);
   const tone = sig ? `sig-${sig}` : 'text-ink-3';
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  const src = product.photo ? `${base}${product.photo}` : null;
   return (
     <div className={`part-art relative overflow-hidden rounded-(--r-md) border border-rule bg-surface-2 ${tall ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
-      <svg className="absolute inset-0 h-full w-full opacity-[0.5]" aria-hidden="true">
-        <defs>
-          <pattern id={`g-${product.id}`} width="14" height="14" patternUnits="userSpaceOnUse">
-            <path d="M14 0H0V14" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-rule" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#g-${product.id})`} />
-      </svg>
-      {/* pins along top and bottom */}
-      <div className="absolute inset-x-0 top-0 flex justify-around px-8" aria-hidden="true">
-        {Array.from({ length: 9 }).map((_, i) => (
-          <span key={i} className="h-[7px] w-px bg-rule-strong" />
-        ))}
-      </div>
-      <div className="absolute inset-x-0 bottom-0 flex justify-around px-8" aria-hidden="true">
-        {Array.from({ length: 9 }).map((_, i) => (
-          <span key={i} className="h-[7px] w-px bg-rule-strong" />
-        ))}
-      </div>
-      <div className={`absolute inset-0 grid place-items-center transition-transform duration-500 ${tone}`}>
-        <span className={`sig-plate pa-glyph ${sig ? `sig-plate-${sig}` : 'border-rule bg-surface'} grid h-[38%] max-h-[86px] w-[38%] max-w-[86px] min-h-[46px] min-w-[46px] place-items-center rounded-(--r-md)`}>
-          <CatGlyph cat={product.category} size={tall ? 40 : 30} />
-        </span>
-      </div>
+      {src ? (
+        <img
+          src={src}
+          alt={product.name[lang === 'fa' ? 1 : 0]}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+        />
+      ) : (
+        <>
+          <svg className="absolute inset-0 h-full w-full opacity-[0.5]" aria-hidden="true">
+            <defs>
+              <pattern id={`g-${product.id}`} width="14" height="14" patternUnits="userSpaceOnUse">
+                <path d="M14 0H0V14" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-rule" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill={`url(#g-${product.id})`} />
+          </svg>
+          <div className={`absolute inset-0 grid place-items-center transition-transform duration-500 ${tone}`}>
+            <span className={`sig-plate pa-glyph ${sig ? `sig-plate-${sig}` : 'border-rule bg-surface'} grid h-[38%] max-h-[86px] w-[38%] max-w-[86px] min-h-[46px] min-w-[46px] place-items-center rounded-(--r-md)`}>
+              <CatGlyph cat={product.category} size={tall ? 40 : 30} />
+            </span>
+          </div>
+        </>
+      )}
+      {/* subtle top/bottom scrim so the designator chips stay readable over any photo */}
+      <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.20)_0%,transparent_22%,transparent_78%,rgba(0,0,0,0.22)_100%)]" aria-hidden="true" />
       <span className="pa-chip num absolute start-2.5 top-2.5 rounded-(--r-xs) bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink-2">
         {cat?.code} · {product.package}
       </span>
