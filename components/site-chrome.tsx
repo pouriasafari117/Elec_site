@@ -353,7 +353,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       <a href="#main" className="skip-link">{'Skip to content'}</a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main">
+        {/* keyed by pathname → remounts on every route change so the enter animation replays */}
+        <div key={pathname} className="page-enter">{children}</div>
+      </main>
       <Footer />
       <Toast />
     </>

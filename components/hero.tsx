@@ -1,11 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from './app-provider';
 import { VizObject } from './viz-object';
-import { IconArrow } from './icons';
 import { PRODUCTS, VIZ_LABEL, type VizId } from '@/lib/data';
 
 const HERO_MODELS: VizId[] = ['meter', 'chip', 'capacitor', 'led', 'crystal', 'board'];
@@ -38,20 +36,17 @@ function Rail() {
 
 export function Hero() {
   const { t, lang } = useApp();
-  const router = useRouter();
-  const [q, setQ] = useState('');
   const [model, setModel] = useState<VizId | null>(null);
   const [mounted, setMounted] = useState(false);
+  /* random hero object per load; keep the same one while the language toggles (the
+     canvas re-mounts for the LTR/RTL align swap, so re-picking would feel like a glitch) */
+  const pickRef = useRef<VizId | null>(null);
 
   useEffect(() => {
-    setModel(pickModel());
+    if (!pickRef.current) pickRef.current = pickModel();
+    setModel(pickRef.current);
     setMounted(true);
   }, []);
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    router.push(q.trim() ? `/catalog?q=${encodeURIComponent(q.trim())}` : '/catalog');
-  };
 
   const activeModel = model ?? 'meter';
   const activePart = PRODUCTS.find(p => p.mpn === MODEL_PART[activeModel]);
@@ -64,7 +59,7 @@ export function Hero() {
           <VizObject
             key={activeModel}
             model={activeModel}
-            align="end"
+            align={lang === 'fa' ? 'start' : 'end'}
             density={0.88}
             lighten
             label={VIZ_LABEL[activeModel][lang === 'fa' ? 1 : 0]}
@@ -107,46 +102,6 @@ export function Hero() {
               {t('hero.sub')}
             </p>
           </div>
-
-          {/* search */}
-          <form onSubmit={submit} role="search" className="pointer-events-auto mt-8 max-w-[540px]">
-            <label htmlFor="hero-search" className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-3">
-              {t('hero.search_label')}
-            </label>
-            <div className="group relative flex items-stretch gap-2 rounded-(--r-lg) border border-rule-strong bg-surface p-2 shadow-[var(--shadow-pop)] transition-colors focus-within:border-accent">
-              <span className="pointer-events-none grid w-10 shrink-0 place-items-center text-ink-3">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.3-4.3" />
-                </svg>
-              </span>
-              <input
-                id="hero-search"
-                type="search"
-                value={q}
-                onChange={e => setQ(e.target.value)}
-                placeholder={t('hero.search_placeholder')}
-                autoComplete="off"
-                spellCheck={false}
-                className="mpn min-w-0 flex-1 bg-transparent ps-0 text-[17px] text-ink placeholder:font-sans placeholder:text-[15px] placeholder:tracking-normal placeholder:text-ink-3 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-(--r-md) bg-accent px-4 text-[14px] font-semibold text-accent-ink transition-all duration-200 hover:brightness-110 active:scale-[0.98] sm:px-5"
-              >
-                <span className="hidden sm:inline">{t('hero.search_btn')}</span>
-                <IconArrow size={17} className="rtl:-scale-x-100" />
-              </button>
-            </div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-3">
-              <span>{lang === 'fa' ? 'زودبرش:' : 'Quick hits:'}</span>
-              {['STM32F103', 'NE555P', 'LM358DR', 'BME280'].map(m => (
-                <Link key={m} href={`/catalog?q=${m}`}
-                  className="mpn rounded-(--r-xs) border border-rule bg-surface px-1.5 py-0.5 text-[11.5px] text-ink-2 transition-colors hover:border-accent hover:text-accent">
-                  {m}
-                </Link>
-              ))}
-            </div>
-          </form>
 
           {/* stats */}
           <dl className="mt-9 flex flex-wrap gap-x-9 gap-y-4">

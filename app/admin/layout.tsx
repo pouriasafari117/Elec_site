@@ -1,12 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useApp } from '@/components/app-provider';
 import { IconArrow, Logo } from '@/components/icons';
 import { LangToggle, ThemeToggle } from '@/components/toggles';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { t, lang } = useApp();
+  const pathname = usePathname();
   return (
     <div className="min-h-screen bg-bg">
       <header className="sticky top-0 z-50 border-b border-rule bg-bg" style={{ backgroundColor: 'var(--bg-a88)', backdropFilter: 'blur(10px)' }}>
@@ -36,7 +38,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
       </header>
-      {children}
+      <div key={pathname} className="page-enter">{children}</div>
     </div>
   );
 }

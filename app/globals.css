@@ -27,8 +27,8 @@
   --ink: #0d1a2b;
   --ink-2: #3e4c5f;
   --ink-3: #697789;
-  --rule: #dde3ea;
-  --rule-strong: #bcc6d2;
+  --rule: #c3cddb;
+  --rule-strong: #9fadc0;
 
   /* the four signal colours (light) */
   --blue: #1a5fd0;
@@ -91,7 +91,7 @@
   --font-ui: "IBM Plex Sans Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-ar: "IBM Plex Sans Arabic", "IBM Plex Sans Variable", system-ui, sans-serif;
   --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, "SF Mono", Menlo, monospace;
 
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-spring: cubic-bezier(.34, 1.42, .64, 1);
@@ -490,4 +490,22 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-title-grad { animation: none; background-position: 35% 50%; }
+}
+
+/* ============================================================
+   Page transitions — a short, GPU-only enter animation on every
+   route change (CSS animation on the keyed <main> wrapper).
+   No View Transitions API needed, no per-element colour transitions.
+   ============================================================ */
+@keyframes dala-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.page-enter {
+  /* fill "both" ends at transform:none, so the wrapper is never a containing block for
+     fixed-position sheets/drawers after the animation finishes */
+  animation: dala-page-in 380ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
 }

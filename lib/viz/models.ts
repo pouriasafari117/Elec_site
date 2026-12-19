@@ -10,6 +10,8 @@ import type { RawPoint } from './core';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyFn = (...args: any[]) => any;
 const mkPushAny = mkPush as AnyFn;
+/* Radiation rays around the LED die are yellow — the one place the palette's yellow leads. */
+const RAY_YELLOW = 'C';
 const randAny = rand as AnyFn;
 void randAny;
 
@@ -352,16 +354,25 @@ export function genLED(): RawPoint[] {
     for (let x = lx - 5; x <= lx + 5; x += 2.5)
       push(x, len + 6, 0, pc(), rand(3.6, 5.4), Math.random() < .06);
   }
-  /* light rays (amber) */
-  for (let k = 0; k < 6; k++) {
-    const ang = k * TAU / 6 + .3;
+  /* light rays — yellow radiation halo around the dome (20% denser than the base set) */
+  const RAY_STEPS = 5;
+  const rayOriginY = yc - rb - 4;
+  for (let k = 0; k < 9; k++) {
+    const ang = -Math.PI * 1.12 + (k / 8) * Math.PI * 1.24;   /* fan over the dome */
     const ax = Math.cos(ang), ay = Math.sin(ang);
-    for (let i = 0; i < 3; i++) {
-      const d = 42 + i * 15;
-      push(ax * d, -44 + ay * d * .8, 0, AMBER, rand(4.2, 6.6), true);
+    for (let i = 0; i < RAY_STEPS; i++) {
+      const d = 34 + i * 13;
+      push(ax * d + rand(-1.4, 1.4), rayOriginY + ay * d * .92 + rand(-1.4, 1.4), 0,
+        RAY_YELLOW, rand(4.8, 7.6), true);
     }
   }
-  return fit(P, 650);
+  /* two side rays so the burst reads on the silhouette edges too */
+  for (const dir of [-1, 1])
+    for (let i = 0; i < RAY_STEPS; i++) {
+      const d = 44 + i * 14;
+      push(dir * d, yc + 6 + rand(-2, 2), 0, RAY_YELLOW, rand(4.4, 7), true);
+    }
+  return fit(P, 780);
 }
 
 export function genCrystal(): RawPoint[] {
@@ -563,6 +574,32 @@ export function genBoard(): RawPoint[] {
     line(mx - L - 6, my - Wd, mx - L - 6, my + Wd, 2, 3.2, 5, .06, 4);
     line(mx + L + 6, my - Wd, mx + L + 6, my + Wd, 2, 3.2, 5, .06, 4);
   }
+  /* --- extra + / − detail: around 20% more marks than rev 4 --- */
+  /* header pin 1 pair */
+  wlinePM(-64, 132, -52, 132, 3, 4.2, 6);
+  wlinePM(-58, 126, -58, 138, 3, 4.2, 6);
+  /* header row: − on the last pin */
+  wlinePM(42, 158, 53, 158, 3, 4.2, 6);
+  /* SMD part pads: + left, − right */
+  wlinePM(40, 116, 48, 116, 8, 3.8, 5.6);
+  wlinePM(40, 111, 40, 121, 8, 3.8, 5.6);
+  wlinePM(79, 116, 87, 116, 8, 3.8, 5.6);
+  /* SOIC-8 pin 1: tiny + on the package corner */
+  wlinePM(88, -70, 96, -70, 14, 3.6, 5.4);
+  wlinePM(92, -74, 92, -66, 14, 3.6, 5.4);
+  /* free test points: + top-right, + centre-right, − bottom-left */
+  arc(226, 120, 11, 0, TAU, 2, .34, 3.4, 5.2, .08);
+  wlinePM(220, 120, 232, 120, 2, 4, 5.8);
+  wlinePM(226, 114, 226, 126, 2, 4, 5.8);
+  arc(96, 26, 10, 0, TAU, 2, .36, 3.4, 5.2, .08);
+  wlinePM(90, 26, 102, 26, 2, 4, 5.8);
+  wlinePM(96, 20, 96, 32, 2, 4, 5.8);
+  arc(-226, 120, 10, 0, TAU, 2, .36, 3.4, 5.2, .08);
+  wlinePM(-232, 120, -220, 120, 2, 4, 5.8);
+  /* crystal footprint: + on top pad */
+  wlinePM(-20, -140, -8, -140, 2, 3.8, 5.6);
+  wlinePM(-14, -146, -14, -134, 2, 3.8, 5.6);
+
   /* lift the top face — it faces the light */
   for (const p of P) if (p.z > 3) p.a = Math.min(1, p.a + .3);
   return fit(P, 1050);
