@@ -7,6 +7,7 @@ import { useApp } from '@/components/app-provider';
 import { IconCheck, IconTruck } from '@/components/icons';
 import { Bread, DemoTag, Kicker, Price } from '@/components/ui';
 import { fmtNum } from '@/lib/i18n';
+import { catSignal, cycleSignal } from '@/lib/signal';
 
 const SHIP = [
   { id: 'standard', key: 'co.ship_standard', price: 45000 },
@@ -70,7 +71,7 @@ export default function CheckoutPage() {
       <Bread items={[{ label: t('nav.shop'), href: '/' }, { label: t('nav.cart'), href: '/cart' }, { label: t('co.title') }]} />
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Kicker>{t('co.title')}</Kicker>
+          <Kicker signal="green">{t('co.title')}</Kicker>
           <h1 className="font-display text-[clamp(30px,4.4vw,52px)] font-bold leading-none tracking-[-0.015em]">{t('co.title')}</h1>
         </div>
         <DemoTag />
@@ -81,7 +82,9 @@ export default function CheckoutPage() {
           {/* contact */}
           <section className="rounded-(--r-lg) border border-rule bg-surface p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">{t('co.contact')}</h2>
+              <h2 className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">
+                <span className="sig-dot-blue inline-block h-1.5 w-1.5 rounded-full" />{t('co.contact')}
+              </h2>
               <span className="text-[11.5px] text-ink-3">{t('co.guest')}</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -95,14 +98,16 @@ export default function CheckoutPage() {
 
           {/* delivery */}
           <section className="rounded-(--r-lg) border border-rule bg-surface p-5">
-            <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">{t('co.delivery')}</h2>
+            <h2 className="mb-4 flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">
+              <span className="sig-dot-green inline-block h-1.5 w-1.5 rounded-full" />{t('co.delivery')}
+            </h2>
             <div className="grid gap-2.5">
-              {SHIP.map(s => (
+              {SHIP.map((s, i) => (
                 <button key={s.id} type="button" onClick={() => setShip(s.id)} aria-pressed={ship === s.id}
-                  className={`flex items-center justify-between gap-4 rounded-(--r-md) border px-4 py-3.5 text-start transition-colors ${ship === s.id ? 'border-accent bg-accent-soft' : 'border-rule bg-bg hover:border-rule-strong'}`}>
+                  className={`flex items-center justify-between gap-4 rounded-(--r-md) border px-4 py-3.5 text-start transition-colors ${ship === s.id ? `sig-plate sig-plate-${cycleSignal(i + 1)}` : 'border-rule bg-bg hover:border-rule-strong'}`}>
                   <span className="flex items-center gap-3">
-                    <span className={`grid h-4 w-4 place-items-center rounded-full border ${ship === s.id ? 'border-accent' : 'border-rule-strong'}`}>
-                      {ship === s.id && <span className="h-2 w-2 rounded-full bg-accent" />}
+                    <span className={`grid h-4 w-4 place-items-center rounded-full ${ship === s.id ? `sig-dot-${cycleSignal(i + 1)}` : 'border border-rule-strong'}`}>
+                      {ship === s.id && <span className="h-2 w-2 rounded-full bg-white" />}
                     </span>
                     <span className="flex items-center gap-2 text-[14px] font-medium text-ink">
                       <IconTruck size={17} className="text-ink-3" />
@@ -121,9 +126,9 @@ export default function CheckoutPage() {
             <div className="grid gap-2.5">
               {PAY.map((k, i) => (
                 <button key={k} type="button" onClick={() => setPay(i)} aria-pressed={pay === i}
-                  className={`flex items-center gap-3 rounded-(--r-md) border px-4 py-3.5 text-start transition-colors ${pay === i ? 'border-accent bg-accent-soft' : 'border-rule bg-bg hover:border-rule-strong'}`}>
-                  <span className={`grid h-4 w-4 place-items-center rounded-full border ${pay === i ? 'border-accent' : 'border-rule-strong'}`}>
-                    {pay === i && <span className="h-2 w-2 rounded-full bg-accent" />}
+                  className={`flex items-center gap-3 rounded-(--r-md) border px-4 py-3.5 text-start transition-colors ${pay === i ? `sig-plate sig-plate-${cycleSignal(i + 2)}` : 'border-rule bg-bg hover:border-rule-strong'}`}>
+                  <span className={`grid h-4 w-4 place-items-center rounded-full ${pay === i ? `sig-dot-${cycleSignal(i + 2)}` : 'border border-rule-strong'}`}>
+                    {pay === i && <span className="h-2 w-2 rounded-full bg-white" />}
                   </span>
                   <span className="text-[14px] font-medium text-ink">{t(k)}</span>
                 </button>
@@ -142,12 +147,14 @@ export default function CheckoutPage() {
 
         {/* summary */}
         <aside className="rounded-(--r-lg) border border-rule-strong bg-surface p-5 lg:sticky lg:top-24">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">{t('co.summary')}</p>
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
+            <span className="sig-dot-yellow inline-block h-1.5 w-1.5 rounded-full" />{t('co.summary')}
+          </p>
           <ul className="mt-4 space-y-2.5">
             {cartLines.map(({ product: p, qty }) => (
               <li key={p.mpn} className="flex items-start justify-between gap-3 text-[13px]">
                 <span className="min-w-0">
-                  <span className="mpn block truncate text-[11.5px] text-accent">{p.mpn}</span>
+                  <span className={`mpn block truncate text-[11.5px] sig-${catSignal(p.category)}`}>{p.mpn}</span>
                   <span className="block truncate text-ink-2">{p.name[li]}</span>
                 </span>
                 <span className="num shrink-0 text-ink-2">×{fmtNum(qty, lang)}</span>
@@ -163,7 +170,7 @@ export default function CheckoutPage() {
             <Price value={total} size="lg" />
           </div>
           <button type="submit"
-            className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-(--r-sm) bg-accent text-[14px] font-semibold text-accent-ink transition-all duration-200 hover:brightness-110 active:scale-[0.99]">
+            className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-(--r-sm) bg-green text-[14px] font-semibold text-white transition-all duration-200 hover:brightness-110 active:scale-[0.99]">
             <IconCheck size={17} />
             {t('co.place')}
           </button>

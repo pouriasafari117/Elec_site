@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useApp } from '@/components/app-provider';
 import { PanelShell, panelNav } from '@/components/panel-shell';
+import { cycleSignal } from '@/lib/signal';
 import { IconArrow } from '@/components/icons';
 import { StatusPill } from '@/components/ui';
 import { ORDERS, PRODUCTS } from '@/lib/data';
@@ -52,12 +53,12 @@ export default function AccountOrders() {
           <span />
         </div>
         <ul className="divide-y divide-rule">
-          {list.map(o => (
+          {list.map((o, i) => (
             <li key={o.number}>
               <Link href={`/account/orders/${o.number}`}
                 className="grid gap-2 px-5 py-4 transition-colors hover:bg-surface-2 md:grid-cols-[1fr_110px_140px_140px_120px_36px] md:items-center md:gap-3">
                 <div className="min-w-0">
-                  <p className="mpn text-[13px] font-medium text-accent">{o.number}</p>
+                  <p className={`mpn text-[13px] font-medium sig-${cycleSignal(i)}`}>{o.number}</p>
                   <p className="mt-0.5 truncate text-[12px] text-ink-3">
                     {o.items.map(it => `${it.qty}× ${it.mpn}`).join(' · ')}
                   </p>

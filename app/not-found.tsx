@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto grid min-h-[60vh] max-w-[1280px] place-items-center px-4 py-20 text-center">
       <div>
-        <p className="num text-[13px] tracking-[0.2em] text-accent">ERR · 404</p>
+        <p className="num text-[13px] tracking-[0.2em] sig-red">ERR · 404</p>
         <h1 className="mt-3 font-display text-[clamp(34px,6vw,64px)] font-bold leading-none">{t('c.not_found')}</h1>
         <p className="mx-auto mt-4 max-w-[40ch] text-[15px] text-ink-2">{t('c.not_found_sub')}</p>
         <Link href="/" className="mt-8 inline-flex items-center gap-2 rounded-(--r-sm) bg-accent px-5 py-3 text-[14px] font-semibold text-accent-ink">

@@ -6,6 +6,7 @@ export const TAU = Math.PI * 2;
 export const rand = (a: number, b: number) => a + Math.random() * (b - a);
 export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
+/* G = blue (signal), A = green (live), C = yellow (warn), K = red (err), I = ink */
 export type Tok = 'A' | 'G' | 'I' | 'C' | 'K';
 
 export interface RawPoint {
@@ -18,12 +19,15 @@ export interface RawPoint {
   a: number;
 }
 
+/* Balanced body colours: each of the four signals gets the same share (17.5%),
+   with 30% ink structure so the object still reads as a drawing, not confetti. */
 export function pickColor(): Tok {
   const r = Math.random();
-  if (r < 0.56) return 'I';
-  if (r < 0.8) return 'G';
-  if (r < 0.93) return 'A';
-  return 'C';
+  if (r < 0.30) return 'I';
+  if (r < 0.475) return 'G';   /* blue */
+  if (r < 0.65) return 'A';    /* green */
+  if (r < 0.825) return 'C';   /* yellow */
+  return 'K';                  /* red */
 }
 
 export const AMBER: Tok = 'A';
@@ -84,15 +88,15 @@ export function fit<T extends { x: number; y: number }>(pts: T[], N: number): T[
 
 /* ---------- palette resolution against the active theme ---------- */
 const TOKEN_VAR: Record<Tok, string> = {
-  A: '--viz-live',          /* was "amber" — now the live/stock green */
+  A: '--viz-live',          /* green */
   G: '--viz-signal',        /* blue */
-  I: '--viz-ink',
-  C: '--viz-copper',        /* steel blue secondary */
-  K: '--viz-ink',
+  I: '--viz-ink',           /* ink structure */
+  C: '--viz-warn',          /* yellow */
+  K: '--viz-err',           /* red */
 };
 const FALLBACK: Record<'light' | 'dark', Record<Tok, string>> = {
-  light: { A: '#0e9f6e', G: '#1a5fd0', I: '#16263d', C: '#4b6b8f', K: '#16263d' },
-  dark: { A: '#34d399', G: '#5b95ff', I: '#e9eef6', C: '#8fb2d9', K: '#e9eef6' },
+  light: { A: '#0b7f57', G: '#1a5fd0', I: '#16263d', C: '#9a6500', K: '#c0392b' },
+  dark: { A: '#34d399', G: '#5b95ff', I: '#e9eef5', C: '#f2c14b', K: '#f0786a' },
 };
 export function resolveColor(tok: Tok, theme: 'light' | 'dark', root?: Element | null): string {
   if (typeof window !== 'undefined') {

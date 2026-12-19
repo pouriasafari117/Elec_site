@@ -5,6 +5,7 @@ import { useApp } from '@/components/app-provider';
 import { IconArrow, IconCheck, IconDoc, IconDownload, IconMinus, IconPlus, IconWarn } from '@/components/icons';
 import { AddButton, Bread, CatGlyph, DemoTag, PartArt, Price, QtyStepper, StockBadge } from '@/components/ui';
 import { CATEGORIES, PRODUCTS, VIZ_LABEL } from '@/lib/data';
+import { catSignal, cycleSignal, onSignal, SIGNALS, type Signal } from '@/lib/signal';
 import { VizObject } from '@/components/viz-object';
 import { useEffect, useMemo, useState } from 'react';
 import { fmtNum } from '@/lib/i18n';
@@ -26,7 +27,7 @@ export function ProductView({ mpn }: { mpn: string }) {
   if (!product) {
     return (
       <div className="mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:px-8">
-        <p className="num text-[12px] tracking-[0.2em] text-accent">ERR · MPN 404</p>
+        <p className="num text-[12px] tracking-[0.2em] sig-red">ERR · MPN 404</p>
         <h1 className="mt-3 font-display text-[42px] font-bold leading-none">
           {lang === 'fa' ? 'این قطعه پیدا نشد' : 'This part is not on the map'}
         </h1>
@@ -80,8 +81,11 @@ export function ProductView({ mpn }: { mpn: string }) {
             <div className="grid grid-cols-2 border-t border-rule sm:grid-cols-4">
               {product.specs.slice(0, 4).map((sp, i) => (
                 <div key={sp.label[0]} className={`px-4 py-3.5 ${i > 0 ? 'border-s border-rule' : ''} ${i >= 2 ? 'border-t border-rule sm:border-t-0' : ''}`}>
-                  <p className="truncate text-[11px] text-ink-3">{sp.label[li]}</p>
-                  <p className={`num mt-1 text-[15px] font-medium ${sp.tone === 'accent' ? 'text-accent' : 'text-ink'}`}>
+                  <p className="flex items-center gap-1.5 truncate text-[11px] text-ink-3">
+                    <span className={`sig-dot-${cycleSignal(i)} inline-block h-1.5 w-1.5 rounded-full`} />
+                    {sp.label[li]}
+                  </p>
+                  <p className={`num mt-1 text-[15px] font-medium sig-${cycleSignal(i)}`}>
                     {sp.value}{sp.unit ? <span className="ms-1 text-[11px] font-normal text-ink-3">{sp.unit}</span> : null}
                   </p>
                 </div>
@@ -92,7 +96,7 @@ export function ProductView({ mpn }: { mpn: string }) {
           {/* brand + datasheet strip */}
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="flex items-center gap-3 rounded-(--r-md) border border-rule bg-surface px-4 py-3.5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-(--r-sm) border border-rule bg-bg text-accent">
+              <span className={`sig-plate sig-plate-${catSignal(product.category)} grid h-10 w-10 shrink-0 place-items-center rounded-(--r-sm)`}>
                 <CatGlyph cat={product.category} size={20} />
               </span>
               <div className="min-w-0">
@@ -104,7 +108,7 @@ export function ProductView({ mpn }: { mpn: string }) {
               onClick={(e) => e.preventDefault()}
               title={lang === 'fa' ? 'در پیش‌نمایش، دیتاشیت نمایشی است' : 'Preview only — datasheet is a placeholder'}
               className="flex items-center gap-3 rounded-(--r-md) border border-rule bg-surface px-4 py-3.5 text-start transition-colors hover:border-rule-strong">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-(--r-sm) border border-rule bg-bg text-ink-2">
+              <span className="sig-plate sig-plate-yellow grid h-10 w-10 shrink-0 place-items-center rounded-(--r-sm)">
                 <IconDoc size={20} />
               </span>
               <div className="min-w-0 flex-1">
@@ -124,7 +128,7 @@ export function ProductView({ mpn }: { mpn: string }) {
             <span className="num text-[11.5px] text-ink-3">{t('prod.added')} · {product.added}</span>
           </div>
 
-          <p className="mpn mt-4 text-[15px] font-medium text-accent">{product.mpn}</p>
+          <p className={`mpn mt-4 text-[15px] font-medium sig-${catSignal(product.category)}`}>{product.mpn}</p>
           <h1 className="mt-1.5 font-display text-[clamp(28px,3.8vw,44px)] font-bold leading-[1.04] tracking-[-0.015em] text-ink">
             {product.name[li]}
           </h1>
@@ -164,14 +168,14 @@ export function ProductView({ mpn }: { mpn: string }) {
                   {t('prod.out')}
                 </button>
               ) : (
-                <BuyButton mpn={product.mpn} qty={qty} />
+                <BuyButton mpn={product.mpn} qty={qty} signal={catSignal(product.category)} />
               )}
               <Link href="/catalog" className="inline-flex h-12 items-center gap-2 rounded-(--r-sm) border border-rule px-4 text-[13.5px] font-medium text-ink-2 transition-colors hover:border-rule-strong hover:text-ink">
                 {t('cart.continue')}
               </Link>
             </div>
             <p className="mt-3 flex items-center gap-2 text-[12px] text-ink-3">
-              <IconCheck size={14} className="text-ok" />
+              <IconCheck size={14} className="sig-green" />
               {lang === 'fa' ? 'بسته‌بندی ضدالکتریسیته‌ی ساکن و لیست برداشت در هر سفارش' : 'Anti-static packing and a printed pick list on every order'}
             </p>
           </div>
@@ -186,7 +190,7 @@ export function ProductView({ mpn }: { mpn: string }) {
               {product.specs.map((sp, i) => (
                 <div key={sp.label[0]} className={`grid grid-cols-[1fr_auto] items-baseline gap-4 px-4 py-3 text-[13.5px] ${i > 0 ? 'border-t border-rule' : ''}`}>
                   <dt className="text-ink-3">{sp.label[li]}</dt>
-                  <dd className={`num text-end font-medium ${sp.tone === 'accent' ? 'text-accent' : 'text-ink'}`}>
+                  <dd className={`num text-end font-medium ${sp.tone === 'accent' ? `sig-${cycleSignal(i)}` : 'text-ink'}`}>
                     {sp.value}{sp.unit ? <span className="ms-1 text-[11.5px] font-normal text-ink-3">{sp.unit}</span> : null}
                   </dd>
                 </div>
@@ -216,12 +220,12 @@ export function ProductView({ mpn }: { mpn: string }) {
             </Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
-            {similar.map(p => (
+            {similar.map((p, i) => (
               <Link key={p.id} href={`/product/${p.mpn}/`}
                 className="group flex items-center gap-4 rounded-(--r-lg) border border-rule bg-surface p-3 transition-all duration-300 hover:border-rule-strong">
                 <div className="w-[92px] shrink-0"><PartArt product={p} /></div>
                 <div className="min-w-0">
-                  <p className="mpn truncate text-[12px] font-medium text-accent">{p.mpn}</p>
+                  <p className={`mpn truncate text-[12px] font-medium sig-${SIGNALS[i % 4]}`}>{p.mpn}</p>
                   <p className="mt-0.5 truncate text-[14px] font-semibold text-ink">{p.name[li]}</p>
                   <div className="mt-2"><Price value={p.price} size="sm" /></div>
                 </div>
@@ -234,15 +238,16 @@ export function ProductView({ mpn }: { mpn: string }) {
   );
 }
 
-function BuyButton({ mpn, qty }: { mpn: string; qty: number }) {
+function BuyButton({ mpn, qty, signal }: { mpn: string; qty: number; signal: Signal }) {
   const { addToCart, toastWith, t, lang } = useApp();
   return (
     <button type="button"
       onClick={() => { addToCart(mpn, qty); toastWith(`${t('prod.added_toast')} · ${mpn}`); }}
-      className="group inline-flex h-12 items-center gap-2 rounded-(--r-sm) bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-all duration-200 hover:brightness-110 active:scale-[0.98]">
+      className="group inline-flex h-12 items-center gap-2 rounded-(--r-sm) px-5 text-[14px] font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
+      style={{ backgroundColor: `var(--${signal})`, color: onSignal(signal) }}>
       <IconPlus size={18} />
       {t('prod.add')}
-      <span className="num rounded-(--r-xs) px-1.5 py-0.5 text-[11px] font-medium" style={{ backgroundColor: 'var(--accent-chip)' }}>
+      <span className="num rounded-(--r-xs) px-1.5 py-0.5 text-[11px] font-medium" style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}>
         {lang === 'fa' ? qty.toLocaleString('fa-IR') : qty}
       </span>
     </button>

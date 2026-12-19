@@ -7,6 +7,7 @@ import { IconArrow, IconBox, IconTruck } from '@/components/icons';
 import { StatusPill } from '@/components/ui';
 import { ORDERS, PRODUCTS } from '@/lib/data';
 import { fmtDate } from '@/lib/i18n';
+import { cycleSignal, onSignal } from '@/lib/signal';
 
 export function AccountOrderDetail({ number }: { number: string }) {
   const { t, lang } = useApp();
@@ -56,11 +57,12 @@ export function AccountOrderDetail({ number }: { number: string }) {
                 const done = orderIdx >= i;
                 return (
                   <div key={st} className="flex flex-1 items-center gap-2" style={{ minWidth: 110 }}>
-                    <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[10px] ${done ? 'border-accent bg-accent text-accent-ink' : 'border-rule bg-bg text-ink-3'}`}>
+                    <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[10px] font-semibold ${done ? `sig-dot-${cycleSignal(i)}` : 'border border-rule bg-bg text-ink-3'}`}
+                      style={done ? { color: onSignal(cycleSignal(i)) } : undefined}>
                       {i + 1}
                     </span>
                     <span className={`truncate text-[11.5px] ${done ? 'text-ink' : 'text-ink-3'}`}>{t(`st.${st}`)}</span>
-                    {i < 4 && <span className={`hidden h-px flex-1 md:block ${orderIdx > i ? 'bg-accent' : 'bg-rule'}`} />}
+                    {i < 4 && <span className={`hidden h-px flex-1 md:block ${orderIdx > i ? `sig-dot-${cycleSignal(i)}` : 'bg-rule'}`} />}
                   </div>
                 );
               })}
@@ -74,10 +76,10 @@ export function AccountOrderDetail({ number }: { number: string }) {
               <span className="num text-[11.5px] text-ink-3">{order.items.length} {lang === 'fa' ? 'قلم' : 'lines'}</span>
             </div>
             <ul className="divide-y divide-rule">
-              {order.items.map(it => (
+              {order.items.map((it, i) => (
                 <li key={it.mpn} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5">
                   <div className="min-w-0 flex-1">
-                    <p className="mpn text-[12.5px] font-medium text-accent">{it.mpn}</p>
+                    <p className={`mpn text-[12.5px] font-medium sig-${cycleSignal(i)}`}>{it.mpn}</p>
                     <p className="mt-0.5 truncate text-[13.5px] text-ink">{it.name[li]}</p>
                   </div>
                   <span className="num text-[12.5px] text-ink-3">{lang === 'fa' ? it.qty.toLocaleString('fa-IR') : it.qty} × {lang === 'fa' ? it.unit.toLocaleString('fa-IR') : it.unit.toLocaleString('en-US')} T</span>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApp } from './app-provider';
 import { IconArrow, IconBox, IconCog, IconDash, IconLayers, IconPin, IconUser, Logo } from './icons';
+import { cycleSignal, onSignal } from '@/lib/signal';
 
 export interface PanelNavItem { href: string; label: string; icon: React.ReactNode; num: string; badge?: number }
 
@@ -30,7 +31,7 @@ export function PanelShell({
         <aside className="min-w-0 lg:sticky lg:top-24">
           <div className="flex items-center justify-between gap-2 lg:block">
             <div className="flex items-center gap-2.5 lg:px-1">
-              <span className={`grid h-9 w-9 place-items-center rounded-(--r-sm) border ${kind === 'admin' ? 'border-accent bg-accent-soft text-accent' : 'border-rule bg-surface text-ink-2'}`}>
+              <span className={`sig-plate grid h-9 w-9 place-items-center rounded-(--r-sm) ${kind === 'admin' ? 'sig-plate-blue' : 'sig-plate-green'}`}>
                 {kind === 'admin' ? <IconBox size={18} /> : <IconUser size={18} />}
               </span>
               <div>
@@ -45,18 +46,20 @@ export function PanelShell({
           </div>
 
           <nav className="mt-4 flex w-full min-w-0 max-w-full gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible" aria-label={kind === 'admin' ? t('adm.title') : t('acc.title')}>
-            {nav.map(it => {
+            {nav.map((it, i) => {
               const on = isActive(it.href);
+              const sig = cycleSignal(i);
               return (
                 <Link key={it.href} href={it.href}
-                  className={`group flex shrink-0 items-center gap-2.5 rounded-(--r-sm) px-3 py-2.5 text-[13.5px] font-medium transition-colors ${
-                    on ? 'bg-surface-2 text-ink' : 'text-ink-2 hover:bg-surface hover:text-ink'
+                  className={`group relative flex shrink-0 items-center gap-2.5 rounded-(--r-sm) px-3 py-2.5 text-[13.5px] font-medium transition-colors ${
+                    on ? `sig-plate sig-plate-${sig} font-semibold` : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
                   }`}>
-                  <span className={`num text-[10.5px] ${on ? 'text-accent' : 'text-ink-3'}`}>{it.num}</span>
-                  <span className={on ? 'text-accent' : 'text-ink-3 group-hover:text-ink-2'}>{it.icon}</span>
+                  <span className={`num text-[10.5px] ${on ? '' : `sig-${sig}`}`}>{it.num}</span>
+                  <span className={on ? '' : 'text-ink-3 group-hover:text-ink-2'}>{it.icon}</span>
                   <span className="whitespace-nowrap">{it.label}</span>
                   {typeof it.badge === 'number' && it.badge > 0 && (
-                    <span className="num ms-auto grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold text-accent-ink">{it.badge}</span>
+                    <span className={`num ms-auto grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] font-semibold sig-dot-${sig}`}
+                      style={{ color: onSignal(sig) }}>{it.badge}</span>
                   )}
                 </Link>
               );

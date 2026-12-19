@@ -23,7 +23,7 @@ export default function AdminSettings() {
     <PanelShell kind="admin" nav={panelNav('admin', t)} title={t('adm.settings_title')} subtitle={lang === 'fa' ? 'اطلاعات فروشگاه، ارسال و تماس. این مقادیر در پیش‌نمایش محلی‌اند.' : 'Store, shipping and contact details. Values are local to this preview.'}>
       <form onSubmit={save} className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
         <section className="rounded-(--r-lg) border border-rule bg-surface p-5">
-          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{lang === 'fa' ? 'فروشگاه' : 'Store'}</p>
+          <p className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] sig-blue"><span className="sig-dot-blue inline-block h-1.5 w-1.5 rounded-full" />{lang === 'fa' ? 'فروشگاه' : 'Store'}</p>
           <div className="space-y-4">
             <label className="block">
               <span className={labelCls}>{t('adm.store_name')}</span>
@@ -48,7 +48,7 @@ export default function AdminSettings() {
         </section>
 
         <section className="rounded-(--r-lg) border border-rule bg-surface p-5">
-          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{t('co.delivery')}</p>
+          <p className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] sig-green"><span className="sig-dot-green inline-block h-1.5 w-1.5 rounded-full" />{t('co.delivery')}</p>
           <div className="space-y-4">
             <label className="block">
               <span className={labelCls}>{t('adm.ship_flat')} · T</span>

@@ -5,6 +5,7 @@ import { useApp } from '@/components/app-provider';
 import { PanelShell, panelNav } from '@/components/panel-shell';
 import { IconPlus, IconWarn } from '@/components/icons';
 import { StockBadge } from '@/components/ui';
+import { catSignal } from '@/lib/signal';
 import { MOVEMENTS, PRODUCTS } from '@/lib/data';
 import { fmtNum } from '@/lib/i18n';
 
@@ -63,7 +64,7 @@ export default function AdminInventory() {
               <tbody>
                 {rows.map(p => (
                   <tr key={p.id} className="border-b border-rule last:border-b-0 hover:bg-surface-2">
-                    <td className="px-4 py-3"><span className="mpn text-[12px] font-medium text-accent">{p.mpn}</span></td>
+                    <td className="px-4 py-3"><span className={`mpn text-[12px] font-medium sig-${catSignal(p.category)}`}>{p.mpn}</span></td>
                     <td className="max-w-[220px] px-4 py-3"><span className="block truncate text-[13px] text-ink">{p.name[li]}</span></td>
                     <td className={`num px-4 py-3 text-end text-[13.5px] font-medium ${p.status === 'out' ? 'text-err' : p.status === 'low' ? 'text-warn' : 'text-ink'}`}>
                       {fmtNum(p.stock, lang)}
@@ -103,7 +104,7 @@ export default function AdminInventory() {
         <aside className="lg:sticky lg:top-24">
           <form onSubmit={applyAdjust} className="rounded-(--r-lg) border border-rule-strong bg-surface p-5">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-(--r-sm) bg-accent-soft text-accent"><IconPlus size={17} /></span>
+              <span className="sig-plate sig-plate-blue grid h-9 w-9 place-items-center rounded-(--r-sm)"><IconPlus size={17} /></span>
               <h2 className="font-display text-[19px] font-bold leading-none">{t('adm.adjust')}</h2>
             </div>
             <div className="mt-4 space-y-3.5">

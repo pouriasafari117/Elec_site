@@ -20,7 +20,7 @@ export function OrderView({ number }: { number: string }) {
             <span className="grid h-12 w-12 place-items-center rounded-(--r-md)" style={{ backgroundColor: 'var(--ok)', color: 'var(--on-color)' }}>
               <IconCheck size={24} />
             </span>
-            <Kicker>{t('res.ok_title')}</Kicker>
+            <Kicker signal="green">{t('res.ok_title')}</Kicker>
             <h1 className="font-display text-[clamp(30px,4.4vw,46px)] font-bold leading-none tracking-[-0.015em]">
               {t('res.ok_title')}
             </h1>
@@ -47,7 +47,7 @@ export function OrderView({ number }: { number: string }) {
         </dl>
 
         <div className="mt-6 flex flex-wrap items-center gap-3 rounded-(--r-md) border border-rule bg-surface px-4 py-3.5 text-[13px] text-ink-2">
-          <IconTruck size={17} className="text-accent" />
+          <IconTruck size={17} className="sig-yellow" />
           {lang === 'fa'
             ? 'بعد از تأیید پرداخت، سفارش در صف بسته‌بندی قرار می‌گیرد و کد رهگیری برایتان پیامک می‌شود.'
             : 'Once payment is confirmed, the order enters the packing queue and a tracking code is sent to you.'}

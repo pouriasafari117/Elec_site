@@ -5,11 +5,20 @@ import { useApp } from './app-provider';
 import { fmtNum, fmtPrice } from '@/lib/i18n';
 import { CATEGORIES, PRODUCTS, VIZ_LABEL, type CategoryId, type OrderStatus, type PaymentStatus, type Product } from '@/lib/data';
 import { IconPlus, IconMinus } from './icons';
+import { catSignal, cycleSignal, onSignal, type Signal } from '@/lib/signal';
 
-export function Kicker({ children, tone = 'accent' }: { children: React.ReactNode; tone?: 'accent' | 'ink' }) {
+/* A section kicker. By default it walks the four signals so consecutive
+   sections never repeat a colour: blue → green → yellow → red. */
+export function Kicker({ children, tone, signal }: {
+  children: React.ReactNode;
+  tone?: 'accent' | 'ink';
+  signal?: Signal;
+}) {
+  const sig = signal ?? (tone === 'ink' ? null : 'blue');
+  const cls = sig ? `sig-${sig}` : 'text-ink-3';
   return (
-    <p className={`mb-3 flex items-center gap-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] ${tone === 'accent' ? 'text-accent' : 'text-ink-3'}`}>
-      <span className="inline-block h-[7px] w-[7px] rotate-45 border border-current" />
+    <p className={`mb-3 flex items-center gap-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] ${cls}`}>
+      <span className="sig-quad" aria-hidden="true"><i /><i /><i /><i /></span>
       {children}
     </p>
   );
@@ -35,14 +44,30 @@ export function CatGlyph({ cat, size = 22 }: { cat: CategoryId; size?: number })
   );
 }
 
+/* Category tile: glyph plate tinted with the category's signal colour. */
+export function CatPlate({ cat, size = 44, glyph = 22, rounded = 'rounded-(--r-sm)' }: {
+  cat: CategoryId; size?: number; glyph?: number; rounded?: string;
+}) {
+  const sig = catSignal(cat);
+  return (
+    <span
+      className={`sig-plate sig-plate-${sig} grid shrink-0 place-items-center ${rounded}`}
+      style={{ width: size, height: size }}
+    >
+      <CatGlyph cat={cat} size={glyph} />
+    </span>
+  );
+}
+
 /* Schematic part art: each part gets a drawing plate — designator, board grid, glyph, pins.
    Not a photo, not a stock illustration: a drawn component plate. */
 export function PartArt({ product, tall = false }: { product: Product; tall?: boolean }) {
   const { lang } = useApp();
   const cat = CATEGORIES.find(c => c.id === product.category);
-  const tone = product.status === 'out' ? 'text-ink-3' : product.viz === 'led' ? 'text-live' : 'text-accent';
+  const sig = product.status === 'out' ? null : catSignal(product.category);
+  const tone = sig ? `sig-${sig}` : 'text-ink-3';
   return (
-    <div className={`relative overflow-hidden rounded-(--r-md) border border-rule bg-surface-2 ${tall ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
+    <div className={`part-art relative overflow-hidden rounded-(--r-md) border border-rule bg-surface-2 ${tall ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
       <svg className="absolute inset-0 h-full w-full opacity-[0.5]" aria-hidden="true">
         <defs>
           <pattern id={`g-${product.id}`} width="14" height="14" patternUnits="userSpaceOnUse">
@@ -63,17 +88,17 @@ export function PartArt({ product, tall = false }: { product: Product; tall?: bo
         ))}
       </div>
       <div className={`absolute inset-0 grid place-items-center transition-transform duration-500 ${tone}`}>
-        <span className="grid h-[38%] max-h-[86px] w-[38%] max-w-[86px] min-h-[46px] min-w-[46px] place-items-center rounded-(--r-md) border border-rule bg-surface">
+        <span className={`sig-plate pa-glyph ${sig ? `sig-plate-${sig}` : 'border-rule bg-surface'} grid h-[38%] max-h-[86px] w-[38%] max-w-[86px] min-h-[46px] min-w-[46px] place-items-center rounded-(--r-md)`}>
           <CatGlyph cat={product.category} size={tall ? 40 : 30} />
         </span>
       </div>
-      <span className="num absolute start-2.5 top-2.5 rounded-(--r-xs) bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink-2">
+      <span className="pa-chip num absolute start-2.5 top-2.5 rounded-(--r-xs) bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink-2">
         {cat?.code} · {product.package}
       </span>
-      <span className="num absolute end-2.5 top-2.5 rounded-(--r-xs) bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink-3">
+      <span className="pa-chip num absolute end-2.5 top-2.5 rounded-(--r-xs) bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink-3">
         {product.mounting}
       </span>
-      <span className="num absolute bottom-2.5 start-2.5 rounded-(--r-xs) px-1.5 py-0.5 text-[10px] font-medium text-ink-3 bg-surface">
+      <span className="pa-chip num absolute bottom-2.5 start-2.5 rounded-(--r-xs) px-1.5 py-0.5 text-[10px] font-medium text-ink-3 bg-surface">
         {VIZ_LABEL[product.viz][lang === 'fa' ? 1 : 0]}
       </span>
     </div>
@@ -83,13 +108,13 @@ export function PartArt({ product, tall = false }: { product: Product; tall?: bo
 export function StockBadge({ product, compact }: { product: Product; compact?: boolean }) {
   const { t, lang } = useApp();
   const map: Record<Product['status'], { label: string; style: React.CSSProperties; dot: string }> = {
-    active: { label: t('prod.in_stock'), style: { color: 'var(--ok)', backgroundColor: 'var(--ok-a10)', borderColor: 'var(--ok-a30)' }, dot: 'bg-ok' },
-    low: { label: t('prod.low'), style: { color: 'var(--warn)', backgroundColor: 'var(--warn-a10)', borderColor: 'var(--warn-a35)' }, dot: 'bg-warn' },
-    out: { label: t('prod.out'), style: {}, dot: 'bg-ink-3' },
+    active: { label: t('prod.in_stock'), style: { color: 'var(--green)', backgroundColor: 'var(--green-a10)', borderColor: 'var(--green-a30)' }, dot: 'bg-green' },
+    low: { label: t('prod.low'), style: { color: 'var(--yellow)', backgroundColor: 'var(--yellow-a10)', borderColor: 'var(--yellow-a35)' }, dot: 'bg-yellow' },
+    out: { label: t('prod.out'), style: { color: 'var(--red)', backgroundColor: 'var(--red-a10)', borderColor: 'var(--red-a30)' }, dot: 'bg-red' },
     draft: { label: t('prod.draft'), style: {}, dot: 'bg-ink-3' },
   };
   const m = map[product.status];
-  const base = product.status === 'out' || product.status === 'draft' ? 'border-rule-strong bg-surface-2 text-ink-3' : 'border';
+  const base = product.status === 'draft' ? 'border-rule-strong bg-surface-2 text-ink-3' : 'border';
   return (
     <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-(--r-xs) px-2 py-[3px] text-[11px] font-medium ${base}`} style={m.style}>
       <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
@@ -106,11 +131,13 @@ export function StatusPill({ kind, value }: { kind: 'order' | 'pay'; value: Orde
   const label = t(`${kind === 'order' ? 'st' : 'pay'}.${value}`);
   const style: React.CSSProperties =
     value === 'delivered' || value === 'paid'
-      ? { color: 'var(--ok)', backgroundColor: 'var(--ok-a10)', borderColor: 'var(--ok-a30)' }
+      ? { color: 'var(--green)', backgroundColor: 'var(--green-a10)', borderColor: 'var(--green-a30)' }
       : value === 'shipped' || value === 'processing' || value === 'confirmed'
-      ? { color: 'var(--accent)', backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent-a30)' }
+      ? { color: 'var(--blue)', backgroundColor: 'var(--blue-a10)', borderColor: 'var(--blue-a30)' }
       : value === 'pending_payment' || value === 'pending_review' || value === 'initiated'
-      ? { color: 'var(--warn)', backgroundColor: 'var(--warn-a10)', borderColor: 'var(--warn-a35)' }
+      ? { color: 'var(--yellow)', backgroundColor: 'var(--yellow-a10)', borderColor: 'var(--yellow-a35)' }
+      : value === 'canceled' || value === 'failed' || value === 'refunded'
+      ? { color: 'var(--red)', backgroundColor: 'var(--red-a10)', borderColor: 'var(--red-a30)' }
       : {};
   const base = Object.keys(style).length ? 'border' : 'border border-rule-strong bg-surface-2 text-ink-3';
   return (
@@ -157,9 +184,13 @@ export function QtyStepper({ value, onChange, min = 1, max = 99999, size = 'md' 
   );
 }
 
-export function AddButton({ product, compact = false }: { product: Product; compact?: boolean }) {
+export function AddButton({ product, compact = false, index }: { product: Product; compact?: boolean; index?: number }) {
   const { t, addToCart, toastWith, lang } = useApp();
   const disabled = product.status === 'out' || product.status === 'draft';
+  /* In lists, the button rotates through the four signals so no single colour dominates.
+     A lone button (product page) stays blue — the primary action. */
+  const sig: Signal = index === undefined ? 'blue' : cycleSignal(index);
+  const solid = sig === 'yellow' ? 'var(--yellow)' : `var(--${sig})`;
   return (
     <button
       type="button"
@@ -173,14 +204,15 @@ export function AddButton({ product, compact = false }: { product: Product; comp
       } ${
         disabled
           ? 'cursor-not-allowed border border-rule bg-surface-2 text-ink-3'
-          : 'bg-accent text-accent-ink hover:brightness-110 active:scale-[0.98]'
+          : 'hover:brightness-110 active:scale-[0.98]'
       }`}
+      style={disabled ? undefined : { backgroundColor: solid, color: onSignal(sig) }}
     >
       <IconPlus size={compact ? 15 : 17} />
       {disabled ? t(`prod.${product.status}`) : t('prod.add')}
       {!disabled && product.moq > 1 && (
-        <span className={`num rounded-(--r-xs) px-1.5 py-0.5 text-[10.5px] ${lang === 'fa' ? '' : ''}`}
-          style={{ backgroundColor: 'var(--accent-chip)' }}>
+        <span className={`num rounded-(--r-xs) px-1.5 py-0.5 text-[10.5px]`}
+          style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}>
           ×{fmtNum(product.moq, lang)}
         </span>
       )}
@@ -190,6 +222,7 @@ export function AddButton({ product, compact = false }: { product: Product; comp
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const { lang, t } = useApp();
+  const sig = catSignal(product.category);
   return (
     <article
       className="group relative flex flex-col rounded-(--r-lg) border border-rule bg-surface p-3 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-rule-strong"
@@ -198,11 +231,11 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         <PartArt product={product} />
       </Link>
       <div className="flex items-center justify-between gap-2 px-1.5 pt-3">
-        <span className="num text-[12px] text-ink-3">{String(index + 1).padStart(2, '0')}</span>
+        <span className={`num text-[12px] sig-${cycleSignal(index)}`}>{String(index + 1).padStart(2, '0')}</span>
         <StockBadge product={product} />
       </div>
       <div className="mt-1.5 px-1.5">
-        <p className="mpn text-[13px] font-medium text-accent">{product.mpn}</p>
+        <p className={`mpn text-[13px] font-medium sig-${sig}`}>{product.mpn}</p>
         <h3 className="mt-1 text-[15px] font-semibold leading-snug text-ink">
           {product.name[lang === 'fa' ? 1 : 0]}
         </h3>
@@ -219,7 +252,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             </p>
           )}
         </div>
-        <AddButton product={product} compact />
+        <AddButton product={product} compact index={index} />
       </div>
     </article>
   );

@@ -28,14 +28,14 @@ export default function AccountAddresses() {
           <article key={a.id} className={`rounded-(--r-lg) border p-5 transition-colors ${a.isDefault ? 'border-accent bg-surface' : 'border-rule bg-surface'}`}>
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-(--r-sm) border border-rule bg-bg text-accent">
+                <span className="sig-plate sig-plate-green grid h-10 w-10 place-items-center rounded-(--r-sm)">
                   <IconPin size={19} />
                 </span>
                 <div>
                   <p className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
                     {a.label[li]}
                     {a.isDefault && (
-                      <span className="rounded-(--r-xs) border border-accent px-1.5 py-0.5 text-[10px] font-medium text-accent">{t('acc.default')}</span>
+                      <span className="sig-plate sig-plate-blue rounded-(--r-xs) px-1.5 py-0.5 text-[10px] font-medium">{t('acc.default')}</span>
                     )}
                   </p>
                   <p className="num mt-0.5 text-[11.5px] text-ink-3">{a.phone}</p>

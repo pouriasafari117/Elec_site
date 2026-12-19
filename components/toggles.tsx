@@ -21,11 +21,11 @@ export function ThemeToggle() {
       <span className="relative block h-[18px] w-[18px]">
         <IconSun
           size={18}
-          className={`absolute inset-0 transition-all duration-500 [transition-timing-function:var(--ease-spring)] ${theme === 'light' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0'}`}
+          className={`sig-yellow absolute inset-0 transition-all duration-500 [transition-timing-function:var(--ease-spring)] ${theme === 'light' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0'}`}
         />
         <IconMoon
           size={18}
-          className={`absolute inset-0 transition-all duration-500 [transition-timing-function:var(--ease-spring)] ${theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-50 opacity-0'}`}
+          className={`sig-blue absolute inset-0 transition-all duration-500 [transition-timing-function:var(--ease-spring)] ${theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-50 opacity-0'}`}
         />
       </span>
     </button>

@@ -109,6 +109,10 @@ export function Logo({ size = 30 }: { size?: number }) {
       <rect x="1" y="1" width="30" height="30" rx="9" stroke="currentColor" strokeWidth="1.8" opacity=".28" />
       <path d="M17 9.5v13M17 16h6M17 16h-5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       <path d="M9.5 11.5l6 4.5-6 4.5V11.5z" fill="currentColor" />
+      <circle cx="23.2" cy="8.6" r="1.5" fill="var(--blue)" />
+      <circle cx="26.2" cy="12.4" r="1.5" fill="var(--green)" />
+      <circle cx="26.2" cy="19.6" r="1.5" fill="var(--yellow)" />
+      <circle cx="23.2" cy="23.4" r="1.5" fill="var(--red)" />
     </svg>
   );
 }

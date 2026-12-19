@@ -6,6 +6,7 @@ import { PanelShell, panelNav } from '@/components/panel-shell';
 import { IconArrow, IconBox, IconCheck, IconPin, IconTruck } from '@/components/icons';
 import { StatusPill } from '@/components/ui';
 import { ADDRESSES, ORDERS, PRODUCTS } from '@/lib/data';
+import { SIGNALS, catSignal, cycleSignal } from '@/lib/signal';
 import { fmtDate } from '@/lib/i18n';
 
 export default function AccountOverview() {
@@ -20,15 +21,20 @@ export default function AccountOverview() {
     <PanelShell kind="account" nav={panelNav('account', t)} title={t('acc.overview')}
       subtitle={lang === 'fa' ? 'خوش آمدی، سارا. نگاهی به سفارش‌ها و نشانی‌هایت.' : 'Good to see you, Sara. Here are your orders and addresses.'}>
       {/* stat strip — receipts, not cards */}
-      <div className="grid gap-px overflow-hidden rounded-(--r-lg) border border-rule bg-rule sm:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-(--r-lg) border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
         {[
           { label: t('acc.spent'), value: lang === 'fa' ? spent.toLocaleString('fa-IR') + ' ت' : spent.toLocaleString('en-US') + ' T', hint: t('foot.shop') },
           { label: t('acc.count'), value: lang === 'fa' ? myOrders.length.toLocaleString('fa-IR') : myOrders.length, hint: t('acc.orders') },
           { label: t('acc.open_ship'), value: lang === 'fa' ? activeOrders.toLocaleString('fa-IR') : activeOrders, hint: t('acc.orders') },
+          { label: t('acc.items'), value: lang === 'fa' ? myOrders.reduce((n, o) => n + o.items.length, 0).toLocaleString('fa-IR') : myOrders.reduce((n, o) => n + o.items.length, 0), hint: t('acc.orders') },
         ].map((s, i) => (
           <div key={s.label} className="bg-surface px-5 py-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-ink-3">{String(i + 1).padStart(2, '0')} · {s.label}</p>
-            <p className="num mt-2 text-[26px] font-medium leading-none text-ink">{s.value}</p>
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-ink-3">
+              <span className={`sig-dot-${cycleSignal(i)} inline-block h-1.5 w-1.5 rounded-full`} />
+              {String(i + 1).padStart(2, '0')} · {s.label}
+            </p>
+            <p className={`num mt-2 text-[26px] font-medium leading-none sig-${cycleSignal(i)}`}>{s.value}</p>
+            <p className="mt-1.5 text-[11.5px] text-ink-3">{s.hint}</p>
           </div>
         ))}
       </div>
@@ -43,11 +49,11 @@ export default function AccountOverview() {
             </Link>
           </div>
           <ul className="divide-y divide-rule">
-            {myOrders.slice(0, 4).map(o => (
+            {myOrders.slice(0, 4).map((o, i) => (
               <li key={o.number}>
                 <Link href={`/account/orders/${o.number}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 transition-colors hover:bg-surface-2">
                   <div className="min-w-0 flex-1">
-                    <p className="mpn text-[12.5px] font-medium text-accent">{o.number}</p>
+                    <p className={`mpn text-[12.5px] font-medium sig-${cycleSignal(i)}`}>{o.number}</p>
                     <p className="mt-1 truncate text-[13.5px] text-ink-2">
                       {o.items.map(it => it.name[li]).join(' · ')}
                     </p>
@@ -90,7 +96,7 @@ export default function AccountOverview() {
             <ul className="mt-3 space-y-2.5">
               {(lang === 'fa' ? ['کنترلر دم موتور', 'برد سنسور رطوبت'] : ['Motor temp controller', 'Humidity sensor node']).map((name, i) => (
                 <li key={name} className="flex items-center gap-3 rounded-(--r-md) border border-rule bg-bg px-3.5 py-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-(--r-sm) border border-rule bg-surface text-ink-2">
+                  <span className={`sig-plate sig-plate-${SIGNALS[i % 4]} grid h-9 w-9 shrink-0 place-items-center rounded-(--r-sm)`}>
                     <IconBox size={16} />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -102,13 +108,13 @@ export default function AccountOverview() {
               ))}
             </ul>
             <p className="mt-3 flex items-center gap-2 text-[11.5px] text-ink-3">
-              <IconCheck size={13} className="text-ok" />
+              <IconCheck size={13} className="sig-green" />
               {lang === 'fa' ? 'خروجی BOM بعد از تأیید طراحی اضافه می‌شود' : 'BOM reorder ships after design approval'}
             </p>
           </section>
 
           <div className="flex items-center gap-3 rounded-(--r-lg) border border-rule bg-surface p-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-(--r-sm) bg-accent-soft text-accent"><IconTruck size={18} /></span>
+            <span className="sig-plate sig-plate-red grid h-10 w-10 shrink-0 place-items-center rounded-(--r-sm)"><IconTruck size={18} /></span>
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-medium text-ink">{lang === 'fa' ? 'سفارش در مسیر' : 'Order on the way'}</p>
               <p className="mpn text-[11.5px] text-ink-3">{ORDERS.find(o => o.tracking)?.tracking} · {t('acc.track_code')}</p>

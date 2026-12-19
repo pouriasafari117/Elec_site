@@ -7,6 +7,7 @@ import { IconArrow, IconBox, IconCheck, IconWarn } from '@/components/icons';
 import { StatusPill } from '@/components/ui';
 import { MOVEMENTS, ORDERS, PRODUCTS, SALES_SERIES } from '@/lib/data';
 import { fmtDate } from '@/lib/i18n';
+import { cycleSignal } from '@/lib/signal';
 
 function Sparkbars() {
   const { lang } = useApp();
@@ -26,8 +27,8 @@ function Sparkbars() {
               {lang === 'fa' ? v.toLocaleString('fa-IR') : v}
             </span>
             <div
-              className={`w-full rounded-t-(--r-xs) transition-all duration-300 ${last ? 'bg-accent' : 'bg-rule-strong opacity-60 group-hover:opacity-100'}`}
-              style={{ height: `${h}px` }}
+              className="w-full rounded-t-(--r-xs) opacity-70 transition-all duration-300 group-hover:opacity-100"
+              style={{ height: `${h}px`, backgroundColor: `var(--${cycleSignal(i)})`, opacity: last ? 1 : 0.82 }}
             />
             <span className="num text-[10px] leading-none text-ink-3">{months[i]}</span>
           </div>
@@ -56,14 +57,17 @@ export default function AdminDashboard() {
       {/* stat strip */}
       <div className="grid gap-px overflow-hidden rounded-(--r-lg) border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: t('adm.revenue'), value: lang === 'fa' ? (revenue / 1000000).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' م' : (revenue / 1000000).toFixed(1) + ' M', hint: lang === 'fa' ? 'پرداخت‌شده' : 'paid orders', tone: 'accent' },
-          { label: t('adm.new_orders'), value: lang === 'fa' ? openOrders.length.toLocaleString('fa-IR') : openOrders.length, hint: lang === 'fa' ? 'در صف' : 'in the queue', tone: 'ink' },
-          { label: t('adm.needs_action'), value: lang === 'fa' ? queue.length.toLocaleString('fa-IR') : queue.length, hint: lang === 'fa' ? 'اقلام' : 'items', tone: 'live' },
-          { label: t('adm.low_stock'), value: lang === 'fa' ? lowStock.length.toLocaleString('fa-IR') : lowStock.length, hint: lang === 'fa' ? 'قطعه' : 'parts', tone: 'err' },
+          { label: t('adm.revenue'), value: lang === 'fa' ? (revenue / 1000000).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' م' : (revenue / 1000000).toFixed(1) + ' M', hint: lang === 'fa' ? 'پرداخت‌شده' : 'paid orders' },
+          { label: t('adm.new_orders'), value: lang === 'fa' ? openOrders.length.toLocaleString('fa-IR') : openOrders.length, hint: lang === 'fa' ? 'در صف' : 'in the queue' },
+          { label: t('adm.needs_action'), value: lang === 'fa' ? queue.length.toLocaleString('fa-IR') : queue.length, hint: lang === 'fa' ? 'اقلام' : 'items' },
+          { label: t('adm.low_stock'), value: lang === 'fa' ? lowStock.length.toLocaleString('fa-IR') : lowStock.length, hint: lang === 'fa' ? 'قطعه' : 'parts' },
         ].map((s, i) => (
           <div key={s.label} className="bg-surface px-5 py-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-ink-3">{String(i + 1).padStart(2, '0')} · {s.label}</p>
-            <p className={`num mt-2 text-[30px] font-medium leading-none ${s.tone === 'accent' ? 'text-accent' : s.tone === 'live' ? 'text-live' : s.tone === 'err' ? 'text-err' : 'text-ink'}`}>{s.value}</p>
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-ink-3">
+              <span className={`sig-dot-${cycleSignal(i)} inline-block h-1.5 w-1.5 rounded-full`} />
+              {String(i + 1).padStart(2, '0')} · {s.label}
+            </p>
+            <p className={`num mt-2 text-[30px] font-medium leading-none sig-${cycleSignal(i)}`}>{s.value}</p>
             <p className="mt-1.5 text-[11.5px] text-ink-3">{s.hint}</p>
           </div>
         ))}
@@ -93,18 +97,18 @@ export default function AdminDashboard() {
           <ul className="divide-y divide-rule">
             {queue.map((q, i) => (
               <li key={i} className="flex items-center gap-3 px-5 py-3.5">
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-(--r-sm) border ${q.kind === 'pay' ? 'border-warn bg-surface-2 text-warn' : q.kind === 'restock' ? 'border-rule bg-surface-2 text-ink-3' : 'border-accent bg-accent-soft text-accent'}`}>
+                <span className={`sig-plate grid h-8 w-8 shrink-0 place-items-center rounded-(--r-sm) ${q.kind === 'pay' ? 'sig-plate-yellow' : q.kind === 'restock' ? 'sig-plate-red' : 'sig-plate-green'}`}>
                   {q.kind === 'pay' ? <IconWarn size={15} /> : q.kind === 'restock' ? <IconBox size={15} /> : <IconCheck size={15} />}
                 </span>
                 <div className="min-w-0 flex-1">
                   {q.kind === 'restock' ? (
                     <>
-                      <p className="mpn truncate text-[12px] font-medium text-accent">{q.p.mpn}</p>
+                      <p className={`mpn truncate text-[12px] font-medium sig-${cycleSignal(i)}`}>{q.p.mpn}</p>
                       <p className="truncate text-[12.5px] text-ink-2">{q.p.name[li]} · {lang === 'fa' ? q.p.stock.toLocaleString('fa-IR') : q.p.stock} {t('adm.stock')}</p>
                     </>
                   ) : (
                     <>
-                      <p className="mpn truncate text-[12px] font-medium text-accent">{q.o.number}</p>
+                      <p className={`mpn truncate text-[12px] font-medium sig-${cycleSignal(i)}`}>{q.o.number}</p>
                       <p className="truncate text-[12.5px] text-ink-2">{q.o.customer[li]} · {fmtDate(q.o.date, lang)}</p>
                     </>
                   )}
@@ -129,11 +133,11 @@ export default function AdminDashboard() {
             </Link>
           </div>
           <ul className="divide-y divide-rule">
-            {ORDERS.slice(0, 5).map(o => (
+            {ORDERS.slice(0, 5).map((o, i) => (
               <li key={o.number}>
                 <Link href={`/admin/orders/${o.number}`} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-3.5 transition-colors hover:bg-surface-2">
                   <div className="min-w-0 flex-1">
-                    <p className="mpn text-[12.5px] font-medium text-accent">{o.number}</p>
+                    <p className={`mpn text-[12.5px] font-medium sig-${cycleSignal(i)}`}>{o.number}</p>
                     <p className="mt-0.5 truncate text-[13px] text-ink-2">{o.customer[li]} · {o.city[li]}</p>
                   </div>
                   <StatusPill kind="order" value={o.status} />

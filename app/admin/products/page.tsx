@@ -5,6 +5,7 @@ import { useApp } from '@/components/app-provider';
 import { PanelShell, panelNav } from '@/components/panel-shell';
 import { IconClose, IconPencil, IconPlus, IconSearch } from '@/components/icons';
 import { CatGlyph, StockBadge } from '@/components/ui';
+import { catSignal } from '@/lib/signal';
 import { CATEGORIES, PRODUCTS, type CategoryId, type Product } from '@/lib/data';
 import { fmtNum } from '@/lib/i18n';
 
@@ -54,7 +55,7 @@ function EditorDrawer({ product, onClose, isNew }: { product: Product | null; on
         <form onSubmit={save} className="flex-1 space-y-6 overflow-y-auto p-5">
           {/* basic info */}
           <div>
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{t('adm.basic')}</p>
+            <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] sig-blue"><span className="sig-dot-blue inline-block h-1.5 w-1.5 rounded-full" />{t('adm.basic')}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block sm:col-span-2">
                 <span className={labelCls}>{t('adm.mpn')}</span>
@@ -123,7 +124,7 @@ function EditorDrawer({ product, onClose, isNew }: { product: Product | null; on
           {/* specs */}
           <div>
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{t('adm.specs')}</p>
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] sig-yellow"><span className="sig-dot-yellow inline-block h-1.5 w-1.5 rounded-full" />{t('adm.specs')}</p>
               <button type="button" onClick={() => setSpecs(s => [...s, { label: '', value: '', unit: '' }])}
                 className="inline-flex items-center gap-1 text-[12px] font-medium text-accent hover:underline">
                 <IconPlus size={13} /> {lang === 'fa' ? 'ویژگی' : 'Attribute'}
@@ -217,7 +218,7 @@ export default function AdminProducts() {
           </button>
           {CATEGORIES.slice(0, 5).map(c => (
             <button key={c.id} type="button" onClick={() => setCat(c.id)} aria-pressed={cat === c.id}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-(--r-sm) border px-3 text-[12.5px] font-medium transition-colors ${cat === c.id ? 'border-accent bg-accent-soft text-accent' : 'border-rule bg-surface text-ink-2 hover:border-rule-strong'}`}>
+              className={`inline-flex h-10 items-center gap-1.5 rounded-(--r-sm) border px-3 text-[12.5px] font-medium transition-colors ${cat === c.id ? `sig-plate sig-plate-${catSignal(c.id)}` : `border-rule bg-surface text-ink-2 hover:border-${catSignal(c.id)} hover:text-${catSignal(c.id)}`}`}>
               <CatGlyph cat={c.id} size={14} /> {c.name[li]}
             </button>
           ))}
@@ -240,9 +241,9 @@ export default function AdminProducts() {
             </tr>
           </thead>
           <tbody>
-            {list.map(p => (
+            {list.map((p, i) => (
               <tr key={p.id} className="border-b border-rule last:border-b-0 transition-colors hover:bg-surface-2">
-                <td className="px-3 py-3"><span className="mpn text-[12px] font-medium text-accent">{p.mpn}</span></td>
+                <td className="px-3 py-3"><span className={`mpn text-[12px] font-medium sig-${catSignal(p.category)}`}>{p.mpn}</span></td>
                 <td className="max-w-[190px] px-3 py-3"><span className="block truncate text-[13px] text-ink">{p.name[li]}</span></td>
                 <td className="px-3 py-3 text-[12.5px] text-ink-2">{CATEGORIES.find(c => c.id === p.category)?.name[li]}</td>
                 <td className="num px-3 py-3 text-[12px] whitespace-nowrap text-ink-2">{p.package} · {p.mounting}</td>

@@ -8,6 +8,7 @@ import { IconArrow, IconCheck, IconTruck } from '@/components/icons';
 import { StatusPill } from '@/components/ui';
 import { ORDERS, type OrderStatus, type PaymentStatus } from '@/lib/data';
 import { fmtDate } from '@/lib/i18n';
+import { cycleSignal } from '@/lib/signal';
 
 const NEXT: Record<OrderStatus, { to: OrderStatus; key: string } | null> = {
   pending_payment: { to: 'confirmed', key: 'adm.mark_paid' },
@@ -103,10 +104,10 @@ export function AdminOrderDetail({ number }: { number: string }) {
               <span className="num text-[11.5px] text-ink-3">{base.items.length} {lang === 'fa' ? 'قلم' : 'lines'}</span>
             </div>
             <ul className="divide-y divide-rule">
-              {base.items.map(it => (
+              {base.items.map((it, i) => (
                 <li key={it.mpn} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5">
                   <div className="min-w-0 flex-1">
-                    <p className="mpn text-[12.5px] font-medium text-accent">{it.mpn}</p>
+                    <p className={`mpn text-[12.5px] font-medium sig-${cycleSignal(i)}`}>{it.mpn}</p>
                     <p className="mt-0.5 truncate text-[13.5px] text-ink">{it.name[li]}</p>
                   </div>
                   <span className="num text-[12.5px] text-ink-3">{lang === 'fa' ? it.qty.toLocaleString('fa-IR') : it.qty} × {lang === 'fa' ? it.unit.toLocaleString('fa-IR') : it.unit.toLocaleString('en-US')} T</span>
@@ -162,7 +163,7 @@ export function AdminOrderDetail({ number }: { number: string }) {
                 { at: '10:02', txt: lang === 'fa' ? 'در صف بسته‌بندی' : 'Queued for packing' },
               ].map((h, i) => (
                 <li key={i} className="relative">
-                  <span className="absolute -start-[21px] top-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
+                  <span className={`sig-dot-${cycleSignal(i)} absolute -start-[21px] top-1.5 h-1.5 w-1.5 rounded-full`} />
                   <p className="text-ink">{h.txt}</p>
                   <p className="num text-[11px] text-ink-3">{base.date} · {h.at}</p>
                 </li>

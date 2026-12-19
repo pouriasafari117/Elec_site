@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useApp } from '@/components/app-provider';
 import { IconClose, IconSearch } from '@/components/icons';
 import { AddButton, Bread, CatGlyph, DemoTag, Kicker, PartArt, Price, StockBadge } from '@/components/ui';
+import { catSignal, cycleSignal } from '@/lib/signal';
 import { BRANDS, CATEGORIES, PRODUCTS, type CategoryId, type Product } from '@/lib/data';
 
 type SortKey = 'new' | 'price_asc' | 'price_desc' | 'stock';
@@ -76,8 +77,8 @@ function CatalogInner() {
             const on = cats.includes(c.id);
             return (
               <button key={c.id} type="button" onClick={() => toggleCat(c.id)} aria-pressed={on}
-                className={`flex w-full items-center gap-2.5 rounded-(--r-sm) px-2.5 py-2 text-start text-[13.5px] transition-colors ${on ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface hover:text-ink'}`}>
-                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-(--r-xs) border ${on ? 'border-accent bg-surface text-accent' : 'border-rule bg-surface text-ink-3'}`}>
+                className={`flex w-full items-center gap-2.5 rounded-(--r-sm) px-2.5 py-2 text-start text-[13.5px] transition-colors ${on ? `sig-plate sig-plate-${catSignal(c.id)}` : 'text-ink-2 hover:bg-surface-2 hover:text-ink'}`}>
+                <span className={`sig-plate sig-plate-${catSignal(c.id)} grid h-7 w-7 shrink-0 place-items-center rounded-(--r-xs)`}>
                   <CatGlyph cat={c.id} size={15} />
                 </span>
                 <span className="flex-1 truncate">{c.name[li]}</span>
@@ -97,8 +98,8 @@ function CatalogInner() {
             const on = brands.includes(b.name);
             return (
               <button key={b.id} type="button" onClick={() => toggleBrand(b.name)} aria-pressed={on}
-                className={`flex w-full items-center gap-2.5 rounded-(--r-sm) px-2.5 py-1.5 text-start text-[13.5px] transition-colors ${on ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface hover:text-ink'}`}>
-                <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-(--r-xs) border ${on ? 'border-accent bg-accent text-accent-ink' : 'border-rule-strong'}`}>
+                className={`flex w-full items-center gap-2.5 rounded-(--r-sm) px-2.5 py-1.5 text-start text-[13.5px] transition-colors ${on ? 'sig-plate sig-plate-blue' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'}`}>
+                <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-(--r-xs) border ${on ? 'border-blue bg-blue text-white' : 'border-rule-strong'}`}>
                   {on && <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M2 6.5l2.5 2.5L10 3" /></svg>}
                 </span>
                 <span className="flex-1 truncate">{b.name}</span>
@@ -141,7 +142,7 @@ function CatalogInner() {
 
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Kicker>{t('cat.title')}</Kicker>
+          <Kicker signal="blue">{t('cat.title')}</Kicker>
           <h1 className="font-display text-[clamp(30px,4.4vw,52px)] font-bold leading-none tracking-[-0.015em]">{t('cat.title')}</h1>
           <p className="mt-3 max-w-[56ch] text-[15px] text-ink-2">{t('cat.sub')}</p>
         </div>
@@ -197,7 +198,7 @@ function CatalogInner() {
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => setOpenFilters(true)}
                 className="inline-flex h-9 items-center gap-2 rounded-(--r-sm) border border-rule bg-surface px-3 text-[12.5px] font-medium text-ink-2 lg:hidden">
-                {t('cat.filters')}{activeCount > 0 && <span className="num grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] text-accent-ink">{activeCount}</span>}
+                {t('cat.filters')}{activeCount > 0 && <span className="num grid h-4 min-w-4 place-items-center rounded-full bg-blue px-1 text-[10px] text-white">{activeCount}</span>}
               </button>
               <label className="flex items-center gap-2 text-[12.5px] text-ink-3">
                 <span className="hidden sm:inline">{t('cat.sort')}</span>
@@ -217,7 +218,7 @@ function CatalogInner() {
             <div className="mt-4 flex flex-wrap gap-1.5">
               {cats.map(c => (
                 <button key={c} type="button" onClick={() => toggleCat(c)}
-                  className="inline-flex items-center gap-1.5 rounded-(--r-xs) border border-rule bg-surface px-2 py-1 text-[12px] text-ink-2 hover:border-rule-strong">
+                  className={`sig-plate sig-plate-${catSignal(c)} inline-flex items-center gap-1.5 rounded-(--r-xs) px-2 py-1 text-[12px] font-medium`}>
                   {CATEGORIES.find(x => x.id === c)?.name[li]} <IconClose size={12} />
                 </button>
               ))}
@@ -262,12 +263,12 @@ function CatalogInner() {
                     <span className="num absolute end-2.5 top-2.5 hidden" aria-hidden="true" />
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2 px-0.5">
-                    <span className="num text-[11px] text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+                    <span className={`num text-[11px] sig-${cycleSignal(i)}`}>{String(i + 1).padStart(2, '0')}</span>
                     <StockBadge product={p} />
                   </div>
                   <div className="mt-1.5 flex-1 px-0.5">
                     <Link href={`/product/${p.mpn}/`} className="block">
-                      <p className="mpn text-[12.5px] font-medium text-accent transition-colors hover:underline">{p.mpn}</p>
+                      <p className={`mpn text-[12.5px] font-medium sig-${catSignal(p.category)} transition-opacity hover:underline`}>{p.mpn}</p>
                       <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{p.name[li]}</h3>
                     </Link>
                     <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink-2">{p.brief[li]}</p>
@@ -287,7 +288,7 @@ function CatalogInner() {
                         {t('prod.moq')}: <span className="num">{lang === 'fa' ? p.moq.toLocaleString('fa-IR') : p.moq}</span>
                       </p>
                     </div>
-                    <AddButton product={p} compact />
+                    <AddButton product={p} compact index={i} />
                   </div>
                 </article>
               ))}

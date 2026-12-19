@@ -12,8 +12,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <header className="sticky top-0 z-50 border-b border-rule bg-bg" style={{ backgroundColor: 'var(--bg-a88)', backdropFilter: 'blur(10px)' }}>
         <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5 text-ink" aria-label="Dala home">
-            <span className="text-accent"><Logo size={28} /></span>
+            <span className="text-ink"><Logo size={28} /></span>
             <span className="font-display text-[20px] font-bold leading-none">Dala</span>
+            <span className="sig-quad mt-0.5" aria-hidden="true"><i /><i /><i /><i /></span>
           </Link>
           <span className="hidden h-5 w-px bg-rule sm:block" />
           <span className="hidden items-center gap-2 sm:flex">
@@ -28,7 +29,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </span>
             <LangToggle />
             <ThemeToggle />
-            <Link href="/" className="inline-flex h-9 items-center gap-1.5 rounded-(--r-sm) border border-accent bg-accent-soft px-3 text-[12.5px] font-semibold text-accent">
+            <Link href="/" className="sig-plate sig-plate-blue inline-flex h-9 items-center gap-1.5 rounded-(--r-sm) px-3 text-[12.5px] font-semibold">
               {t('adm.view_shop')}
               <IconArrow size={14} className="rtl:-scale-x-100" />
             </Link>

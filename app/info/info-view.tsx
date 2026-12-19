@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useApp } from '@/components/app-provider';
 import { IconArrow, IconDoc, IconPin, IconTruck, IconWarn } from '@/components/icons';
 import { Kicker } from '@/components/ui';
+import { cycleSignal } from '@/lib/signal';
 
 type Slide = { id: string; icon: React.ReactNode; title: string; sub: string; body: string[] };
 
@@ -65,11 +66,11 @@ export function InfoView({ slug }: { slug: string }) {
 
   return (
     <div className="mx-auto max-w-[1040px] px-4 py-12 sm:px-6 lg:px-8">
-      <Kicker>{t('foot.help')}</Kicker>
+      <Kicker signal="yellow">{t('foot.help')}</Kicker>
       <div className="mt-4 flex flex-wrap gap-1.5">
-        {slides.map(s => (
+        {slides.map((s, i) => (
           <Link key={s.id} href={`/info/${s.id}`}
-            className={`inline-flex h-9 items-center rounded-(--r-sm) border px-3 text-[12.5px] font-medium transition-colors ${s.id === slide.id ? 'border-accent bg-accent-soft text-accent' : 'border-rule bg-surface text-ink-2 hover:border-rule-strong hover:text-ink'}`}>
+            className={`inline-flex h-9 items-center rounded-(--r-sm) border px-3 text-[12.5px] font-medium transition-colors ${s.id === slide.id ? `sig-plate sig-plate-${cycleSignal(i)}` : 'border-rule bg-surface text-ink-2 hover:border-rule-strong hover:text-ink'}`}>
             {s.title}
           </Link>
         ))}
@@ -77,7 +78,7 @@ export function InfoView({ slug }: { slug: string }) {
 
       <article className="mt-6 rounded-(--r-xl) border border-rule bg-surface p-6 sm:p-10">
         <div className="flex items-start gap-4">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-(--r-md) border border-accent bg-accent-soft text-accent">
+          <span className="sig-plate sig-plate-blue grid h-12 w-12 shrink-0 place-items-center rounded-(--r-md)">
             {slide.icon}
           </span>
           <div>
@@ -88,7 +89,7 @@ export function InfoView({ slug }: { slug: string }) {
         <ul className="mt-8 space-y-3.5">
           {slide.body.map((line, i) => (
             <li key={i} className="flex gap-3.5 border-t border-rule pt-3.5 text-[14px] leading-relaxed text-ink-2 first:border-t-0 first:pt-0">
-              <span className="num mt-0.5 shrink-0 text-[11px] text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className={`num mt-0.5 shrink-0 text-[11px] sig-${cycleSignal(i)}`}>{String(i + 1).padStart(2, '0')}</span>
               <span>{line}</span>
             </li>
           ))}

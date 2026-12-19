@@ -9,6 +9,7 @@ import {
 } from './icons';
 import { LangToggle, ThemeToggle } from './toggles';
 import { CATEGORIES } from '@/lib/data';
+import { catSignal, cycleSignal } from '@/lib/signal';
 
 function Header() {
   const { t, lang, cartCount } = useApp();
@@ -66,12 +67,13 @@ function Header() {
       >
         <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="group flex items-center gap-2.5 text-ink" aria-label="Dala home">
-            <span className="text-accent transition-transform duration-500 group-hover:rotate-[-8deg]">
+            <span className="text-ink transition-transform duration-500 group-hover:rotate-[-8deg]">
               <Logo size={30} />
             </span>
             <span className="font-display text-[22px] font-bold leading-none tracking-[-0.01em]">
               Dala
             </span>
+            <span className="sig-quad mt-0.5" aria-hidden="true"><i /><i /><i /><i /></span>
             <span className="mt-0.5 hidden text-[11px] font-medium uppercase tracking-[0.16em] text-ink-3 sm:inline">
               {lang === 'fa' ? 'دالا' : 'schematic supply'}
             </span>
@@ -202,7 +204,7 @@ function Header() {
                   {n.label}
                 </span>
                 {isActive(n.href)
-                  ? <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  ? <span className={`sig-dot-${cycleSignal(i)} h-1.5 w-1.5 rounded-full`} />
                   : <IconArrow size={16} className="text-ink-3 rtl:-scale-x-100" />}
               </Link>
             ))}
@@ -220,7 +222,7 @@ function Header() {
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-2 rounded-(--r-sm) border border-transparent px-2 py-1.5 text-[13px] text-ink-2 transition-colors hover:border-rule hover:bg-surface hover:text-ink"
                 >
-                  <span className="num w-5 text-[10.5px] text-accent">{c.code}</span>
+                  <span className={`num w-5 text-[10.5px] sig-${catSignal(c.id)}`}>{c.code}</span>
                   <span className="truncate">{c.name[lang === 'fa' ? 1 : 0]}</span>
                 </Link>
               ))}
@@ -267,11 +269,13 @@ function Footer() {
   ];
   return (
     <footer className="mt-20 border-t border-rule bg-bg">
+      <div className="h-[3px] w-full sig-rule" aria-hidden="true" />
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="text-accent"><Logo size={28} /></span>
+            <span className="text-ink"><Logo size={28} /></span>
             <span className="font-display text-[21px] font-bold">Dala</span>
+            <span className="sig-quad ml-1" aria-hidden="true"><i /><i /><i /><i /></span>
           </div>
           <p className="mt-3 max-w-[30ch] text-[14px] leading-relaxed text-ink-2">{t('foot.tag')}</p>
           <p className="mt-5 inline-flex items-center gap-2 rounded-(--r-sm) border border-rule px-2.5 py-1.5 text-[12px] text-ink-3">
@@ -297,7 +301,17 @@ function Footer() {
       <div className="border-t border-rule">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-1.5 px-4 py-4 text-[12px] text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <span>© 2026 Dala · {t('foot.preview')}</span>
-          <span className="num">EN / FA · Rev 0.1</span>
+          <span className="inline-flex items-center gap-3">
+            <span className="hidden items-center gap-1.5 sm:inline-flex">
+              {(['blue', 'green', 'yellow', 'red'] as const).map(c => (
+                <span key={c} className="inline-flex items-center gap-1">
+                  <span className={`sig-dot-${c} inline-block h-1.5 w-1.5 rounded-full`} />
+                  <span className="text-[10.5px] uppercase tracking-[0.1em]">{c}</span>
+                </span>
+              ))}
+            </span>
+            <span className="num">EN / FA · Rev 0.1</span>
+          </span>
         </div>
       </div>
     </footer>

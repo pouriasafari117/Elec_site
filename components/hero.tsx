@@ -83,7 +83,7 @@ export function Hero() {
           {/* copy — only interactive bits re-enable pointer events */}
           <div className="pointer-events-none">
             <p className="mb-5 inline-flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.18em] text-ink-2">
-              <span className="inline-block h-[9px] w-[9px] rotate-45 border border-accent bg-accent-soft" />
+              <span className="sig-quad" aria-hidden="true"><i /><i /><i /><i /></span>
               {t('hero.kicker')}
             </p>
             <h1 className="font-display text-[clamp(46px,7.4vw,88px)] font-bold leading-[0.94] tracking-[-0.02em] text-ink">
@@ -92,8 +92,16 @@ export function Hero() {
               <span className="relative inline-block">
                 {t('hero.title2')}
                 {/* hand-drawn underline, like a schematic trace */}
-                <svg className="absolute -bottom-2 start-0 h-[10px] w-full text-accent" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M2 7 C 40 2, 80 2, 120 6 S 200 9, 238 4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                <svg className="absolute -bottom-2 start-0 h-[10px] w-full" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hero-trace" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stopColor="var(--blue)" />
+                      <stop offset="0.34" stopColor="var(--green)" />
+                      <stop offset="0.67" stopColor="var(--yellow)" />
+                      <stop offset="1" stopColor="var(--red)" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M2 7 C 40 2, 80 2, 120 6 S 200 9, 238 4" fill="none" stroke="url(#hero-trace)" strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
               </span>
             </h1>
@@ -148,8 +156,8 @@ export function Hero() {
               { k: 18, s: '+', label: t('hero.stat_parts') },
               { k: 11, s: '', label: t('hero.stat_brands') },
               { k: 236, s: '', label: t('hero.stat_ship') },
-            ].map(st => (
-              <div key={st.label} className="border-s-2 border-accent ps-3">
+            ].map((st, i) => (
+              <div key={st.label} className="ps-3" style={{ borderInlineStartWidth: 2, borderInlineStartStyle: 'solid', borderInlineStartColor: `var(--${['blue','green','yellow'][i]})` }}>
                 <dt className="sr-only">{st.label}</dt>
                 <dd className="num ltr text-[26px] font-medium leading-none text-ink" dir="ltr">
                   {lang === 'fa' ? st.k.toLocaleString('fa-IR') : st.k}{st.s}

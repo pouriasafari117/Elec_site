@@ -6,6 +6,7 @@ import { IconArrow, IconCart, IconPlus, IconTrash } from '@/components/icons';
 import { Bread, DemoTag, Kicker, PartArt, Price, QtyStepper } from '@/components/ui';
 import { fmtNum, fmtPrice } from '@/lib/i18n';
 import { VIZ_LABEL } from '@/lib/data';
+import { catSignal } from '@/lib/signal';
 
 export default function CartPage() {
   const { t, lang, cartLines, cartSubtotal, setQty, removeFromCart, clearCart, hydrated } = useApp();
@@ -39,7 +40,7 @@ export default function CartPage() {
       <Bread items={[{ label: t('nav.shop'), href: '/' }, { label: t('cart.title') }]} />
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Kicker>{t('cart.title')}</Kicker>
+          <Kicker signal="blue">{t('cart.title')}</Kicker>
           <h1 className="font-display text-[clamp(30px,4.4vw,52px)] font-bold leading-none tracking-[-0.015em]">
             {t('cart.title')}
           </h1>
@@ -66,7 +67,7 @@ export default function CartPage() {
                 </Link>
                 <div className="min-w-0 lg:col-start-2">
                   <Link href={`/product/${p.mpn}/`} className="block">
-                    <p className="mpn text-[12px] font-medium text-accent">{p.mpn}</p>
+                    <p className={`mpn text-[12px] font-medium sig-${catSignal(p.category)}`}>{p.mpn}</p>
                     <p className="mt-0.5 truncate text-[14.5px] font-semibold text-ink">{p.name[li]}</p>
                     <p className="mt-0.5 text-[11.5px] text-ink-3">
                       {p.package} · {p.mounting} · {VIZ_LABEL[p.viz][li]}

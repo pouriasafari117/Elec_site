@@ -8,6 +8,7 @@ import { IconArrow } from '@/components/icons';
 import { StatusPill } from '@/components/ui';
 import { ORDERS, type OrderStatus } from '@/lib/data';
 import { fmtDate } from '@/lib/i18n';
+import { cycleSignal } from '@/lib/signal';
 
 const TABS: { id: 'all' | OrderStatus; label: string }[] = [
   { id: 'all', label: 'cat.all' },
@@ -29,11 +30,13 @@ export default function AdminOrders() {
   return (
     <PanelShell kind="admin" nav={panelNav('admin', t)} title={t('adm.orders_title')} subtitle={lang === 'fa' ? 'همه‌ی سفارش‌ها با وضعیت پرداخت و ارسال.' : 'All orders with payment and fulfilment state.'}>
       <div className="flex flex-wrap gap-1.5">
-        {TABS.map(x => {
+        {TABS.map((x, i) => {
           const n = x.id === 'all' ? ORDERS.length : ORDERS.filter(o => o.status === x.id).length;
+          const sig = cycleSignal(i);
           return (
             <button key={x.id} type="button" onClick={() => setTab(x.id)} aria-pressed={tab === x.id}
-              className={`inline-flex items-center gap-1.5 rounded-(--r-sm) border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${tab === x.id ? 'border-accent bg-accent-soft text-accent' : 'border-rule bg-surface text-ink-2 hover:border-rule-strong hover:text-ink'}`}>
+              className={`inline-flex items-center gap-1.5 rounded-(--r-sm) border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${tab === x.id ? `sig-plate sig-plate-${sig}` : 'border-rule bg-surface text-ink-2 hover:border-rule-strong hover:text-ink'}`}>
+              <span className={`sig-dot-${sig} inline-block h-1.5 w-1.5 rounded-full`} />
               {t(x.label)}
               <span className="num text-[11px] opacity-70">{lang === 'fa' ? n.toLocaleString('fa-IR') : n}</span>
             </button>
@@ -55,9 +58,9 @@ export default function AdminOrders() {
             </tr>
           </thead>
           <tbody>
-            {list.map(o => (
+            {list.map((o, i) => (
               <tr key={o.number} className="border-b border-rule last:border-b-0 transition-colors hover:bg-surface-2">
-                <td className="px-4 py-3"><span className="mpn text-[12.5px] font-medium text-accent">{o.number}</span></td>
+                <td className="px-4 py-3"><span className={`mpn text-[12.5px] font-medium sig-${cycleSignal(i)}`}>{o.number}</span></td>
                 <td className="px-4 py-3">
                   <p className="text-[13px] font-medium text-ink">{o.customer[li]}</p>
                   <p className="text-[11.5px] text-ink-3">{o.city[li]}</p>
