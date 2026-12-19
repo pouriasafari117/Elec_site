@@ -69,7 +69,7 @@
   --ink-a30: #0d1a2b4d;
 
   /* viz tokens — blue / green / yellow / red, no amber-copper */
-  --viz-ink: #16263d;
+  --viz-ink: var(--blue);
   --viz-signal: var(--blue);
   --viz-live: var(--green);
   --viz-warn: var(--yellow);
@@ -82,11 +82,11 @@
   --shadow-pop: 0 1px 0 rgba(13,26,43,.04), 0 12px 32px -16px rgba(13,26,43,.2);
   --shadow-lift: 0 1px 0 rgba(13,26,43,.05), 0 20px 48px -22px rgba(13,26,43,.28);
 
-  --r-xs: 4px;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 18px;
-  --r-xl: 26px;
+  --r-xs: 6px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 36px;
 
   --font-ui: "IBM Plex Sans Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-ar: "IBM Plex Sans Arabic", "IBM Plex Sans Variable", system-ui, sans-serif;
@@ -147,7 +147,7 @@
   --bg-a88: #000000e0;
   --ink-a30: #00000073;
 
-  --viz-ink: #e9eef5;
+  --viz-ink: var(--blue);
   --viz-signal: var(--blue);
   --viz-live: var(--green);
   --viz-warn: var(--yellow);
@@ -242,7 +242,7 @@ body {
 .theme-vt *, .theme-vt *::before, .theme-vt *::after { transition: none !important; }
 
 /* hero: the live object bleeds to the edge behind the copy; a soft veil keeps text readable */
-.hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%); }
+.hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%); pointer-events: auto; }
 .hero-veil {
   background:
     radial-gradient(95% 90% at 0% 42%, var(--bg) 30%, transparent 64%),
@@ -470,4 +470,24 @@ body {
 }
 @container (max-width: 170px) {
   .part-art .pa-glyph { max-width: 54px; max-height: 54px; min-width: 38px; min-height: 38px; }
+}
+
+/* hero headline: animated four-signal gradient — blue / green / yellow / red, never white */
+.hero-title-grad {
+  background-image: linear-gradient(100deg, var(--blue) 0%, var(--green) 28%, var(--yellow) 55%, var(--red) 82%, var(--blue) 100%);
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: dala-title-slide 11s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+@keyframes dala-title-slide {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-grad { animation: none; background-position: 35% 50%; }
 }

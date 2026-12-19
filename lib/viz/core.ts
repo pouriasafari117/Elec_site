@@ -19,28 +19,27 @@ export interface RawPoint {
   a: number;
 }
 
-/* Balanced body colours: each of the four signals gets the same share (17.5%),
-   with 30% ink structure so the object still reads as a drawing, not confetti. */
+/* Balanced body colours: only the four signals, 25% each — no white / black ink
+   in the objects.  Objects read as saturated drawings rather than confetti. */
 export function pickColor(): Tok {
   const r = Math.random();
-  if (r < 0.30) return 'I';
-  if (r < 0.475) return 'G';   /* blue */
-  if (r < 0.65) return 'A';    /* green */
-  if (r < 0.825) return 'C';   /* yellow */
-  return 'K';                  /* red */
+  if (r < 0.25) return 'G';   /* blue */
+  if (r < 0.50) return 'A';   /* green */
+  if (r < 0.75) return 'C';   /* yellow */
+  return 'K';                 /* red */
 }
 
 export const AMBER: Tok = 'A';
 
 export function mkPush(P: RawPoint[]) {
   return (x: number, y: number, z: number, c: string, s: number, g?: boolean) => {
-    const tok: Tok = c === 'A' || c === 'G' || c === 'I' || c === 'C' ? (c as Tok) : 'I';
+    const tok: Tok = c === 'A' || c === 'G' || c === 'I' || c === 'C' || c === 'K' ? (c as Tok) : 'G';
     P.push({
       x, y, z,
       c: tok,
       s,
       g: !!g,
-      a: g ? rand(0.7, 0.95) : rand(0.36, 0.9),
+      a: g ? rand(0.85, 1) : rand(0.62, 0.98),
     });
   };
 }
@@ -95,8 +94,8 @@ const TOKEN_VAR: Record<Tok, string> = {
   K: '--viz-err',           /* red */
 };
 const FALLBACK: Record<'light' | 'dark', Record<Tok, string>> = {
-  light: { A: '#0b7f57', G: '#1a5fd0', I: '#16263d', C: '#9a6500', K: '#c0392b' },
-  dark: { A: '#34d399', G: '#5b95ff', I: '#e9eef5', C: '#f2c14b', K: '#f0786a' },
+  light: { A: '#0b8f62', G: '#1a5fd0', I: '#1a5fd0', C: '#a86d00', K: '#c0392b' },
+  dark: { A: '#34d399', G: '#5b95ff', I: '#5b95ff', C: '#f2c14b', K: '#f0786a' },
 };
 export function resolveColor(tok: Tok, theme: 'light' | 'dark', root?: Element | null): string {
   if (typeof window !== 'undefined') {
@@ -243,7 +242,7 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
   if (o.lighten) {
     /* Lighter = fewer, calmer particles — not blurrier ones. Keep the sprite size crisp;
        only ease the depth alpha so the model reads as texture behind the copy. */
-    for (let i = 0; i < n; i++) P[i].a *= 0.92;
+    for (let i = 0; i < n; i++) P[i].a = Math.min(1, P[i].a * 1.06);
   }
 
   const mode = opts.mode || 'spin';
@@ -333,7 +332,7 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
 
       const depth = clamp((z2 + R) / (2 * R), 0, 1);
       p.sx = sx; p.sy = sy; p.z2 = z2;
-      p.sa = clamp(p.a * (0.26 + 0.74 * depth) * (0.78 + 0.22 * p.wy), 0, 1);
+      p.sa = clamp(p.a * (0.42 + 0.58 * depth) * (0.86 + 0.14 * p.wy), 0, 1);
       p.sc = persp * fitS;
       let b = (depth * BN) | 0; if (b >= BN) b = BN - 1;
       binOf[i] = b;

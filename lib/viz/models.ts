@@ -88,7 +88,7 @@ export function genMeter(): RawPoint[] {
     for (let i = 0; i <= n; i++) {
       const t = i / n;
       push(x1 + (x2 - x1) * t + rand(-.6, .6), y1 + (y2 - y1) * t + rand(-.6, .6),
-        z, '#ffffff', rand(s0, s1), Math.random() < .15);
+        z, ['G', 'A', 'C', 'K'][Math.floor(Math.random() * 4)], rand(s0, s1), Math.random() < .15);
     }
   };
   /* 4 bezel screws with slots */
@@ -422,14 +422,21 @@ export function genBoard(): RawPoint[] {
         z + rand(-1.2, 1.2), col || pc(), rand(s0, s1), Math.random() < (gw || .06));
   };
   /* white silkscreen strokes (palette white) */
-  const wline = (x1: number, y1: number, x2: number, y2: number, z: number, s0: number, s1: number) => {
-    const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / 5));
+  /* Silkscreen strokes: picked from the four-colour palette (never white). */
+  const silk = ['G', 'A', 'C', 'K'][Math.floor(Math.random() * 4)];
+  const stroke = (x1: number, y1: number, x2: number, y2: number, z: number, s0: number, s1: number, step: number) => {
+    const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / step));
     for (let i = 0; i <= n; i++) {
       const t = i / n;
       push(x1 + (x2 - x1) * t + rand(-.7, .7), y1 + (y2 - y1) * t + rand(-.7, .7),
-        z, '#ffffff', rand(s0, s1), Math.random() < .14);
+        z, silk, rand(s0, s1), Math.random() < .14);
     }
   };
+  const wline = (x1: number, y1: number, x2: number, y2: number, z: number, s0: number, s1: number) =>
+    stroke(x1, y1, x2, y2, z, s0, s1, 5);
+  /* + / − marks: 20% more particles than the base stroke density */
+  const wlinePM = (x1: number, y1: number, x2: number, y2: number, z: number, s0: number, s1: number) =>
+    stroke(x1, y1, x2, y2, z, s0, s1, 5 / 1.2);
   /* --- board outline: coarse, silhouette only --- */
   line(-hw + rad, -hh, hw - rad, -hh, 0, 4.4, 6.8, .12, 12);
   line(-hw + rad,  hh, hw - rad,  hh, 0, 4.4, 6.8, .12, 12);
@@ -468,11 +475,11 @@ export function genBoard(): RawPoint[] {
     line(qx - qs - 12, qy + t, qx - qs - 3, qy + t, 1.5, 3.2, 5, .05, 5);
     line(qx + qs + 3, qy + t, qx + qs + 12, qy + t, 1.5, 3.2, 5, .05, 5);
   }
-  /* pin-1 marked with + (white silkscreen) */
+  /* pin-1 marked with + */
   {
     const tx = qx - qs + 15, ty = qy - qs + 16, s = 10;
-    wline(tx - s, ty, tx + s, ty, qh + 1, 4.4, 6.4);
-    wline(tx, ty - s, tx, ty + s, qh + 1, 4.4, 6.4);
+    wlinePM(tx - s, ty, tx + s, ty, qh + 1, 4.4, 6.4);
+    wlinePM(tx, ty - s, tx, ty + s, qh + 1, 4.4, 6.4);
   }
   /* --- SOIC-8 --- */
   const sx0 = 135, sy0 = -100, sw = 40, sh = 24, shz = 13;
@@ -529,23 +536,23 @@ export function genBoard(): RawPoint[] {
   /* --- power pads with + and − (white silkscreen) --- */
   arc(-196, 96, 14, 0, TAU, 1.5, .3, 3.8, 5.8, .1);
   arc(-156, 96, 14, 0, TAU, 1.5, .3, 3.8, 5.8, .1);
-  wline(-205, 96, -187, 96, 2, 4.6, 6.6);          /* + horizontal */
-  wline(-196, 87, -196, 105, 2, 4.6, 6.6);         /* + vertical */
-  wline(-165, 96, -147, 96, 2, 4.6, 6.6);          /* − */
+  wlinePM(-205, 96, -187, 96, 2, 4.6, 6.6);        /* + horizontal */
+  wlinePM(-196, 87, -196, 105, 2, 4.6, 6.6);       /* + vertical */
+  wlinePM(-165, 96, -147, 96, 2, 4.6, 6.6);        /* − */
   /* --- polarity test points: + and − rings (white) --- */
   {
     const dy0 = 62;
     arc(134, dy0, 12, 0, TAU, 2, .34, 3.6, 5.6, .1);
-    wline(127, dy0, 141, dy0, 2, 4.4, 6.4);
-    wline(134, dy0 - 7, 134, dy0 + 7, 2, 4.4, 6.4);
+    wlinePM(127, dy0, 141, dy0, 2, 4.4, 6.4);
+    wlinePM(134, dy0 - 7, 134, dy0 + 7, 2, 4.4, 6.4);
     arc(172, dy0, 12, 0, TAU, 2, .34, 3.6, 5.6, .1);
-    wline(165, dy0, 179, dy0, 2, 4.4, 6.4);
+    wlinePM(165, dy0, 179, dy0, 2, 4.4, 6.4);
   }
   /* --- electrolytic cap footprint with polarity + --- */
   arc(196, -44, 24, 0, TAU, 1.5, .3, 3.4, 5.4, .07);
   line(174, -44, 218, -44, 1.5, 3, 4.6, .04, 6);
-  wline(174, -76, 188, -76, 2, 4.2, 6);            /* + near positive leg */
-  wline(181, -83, 181, -69, 2, 4.2, 6);
+  wlinePM(174, -76, 188, -76, 2, 4.2, 6);          /* + near positive leg */
+  wlinePM(181, -83, 181, -69, 2, 4.2, 6);
   /* --- one SMD part --- */
   {
     const mx = 62, my = 116, L = 16, Wd = 8;

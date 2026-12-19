@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useApp } from './app-provider';
 import { VizObject } from './viz-object';
-import { IconArrow, IconPause, IconPlay } from './icons';
+import { IconArrow } from './icons';
 import { PRODUCTS, VIZ_LABEL, type VizId } from '@/lib/data';
 
 const HERO_MODELS: VizId[] = ['meter', 'chip', 'capacitor', 'led', 'crystal', 'board'];
@@ -41,7 +41,6 @@ export function Hero() {
   const router = useRouter();
   const [q, setQ] = useState('');
   const [model, setModel] = useState<VizId | null>(null);
-  const [paused, setPaused] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -65,7 +64,6 @@ export function Hero() {
           <VizObject
             key={activeModel}
             model={activeModel}
-            paused={paused}
             align="end"
             density={0.88}
             lighten
@@ -78,7 +76,7 @@ export function Hero() {
       {/* soft paper veil so the copy stays readable on top of the particles */}
       <div className="hero-veil pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
+      <div className="pointer-events-none relative z-10 mx-auto max-w-[1280px] px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
         <div className="pointer-events-none max-w-[640px]">
           {/* copy — only interactive bits re-enable pointer events */}
           <div className="pointer-events-none">
@@ -86,11 +84,11 @@ export function Hero() {
               <span className="sig-quad" aria-hidden="true"><i /><i /><i /><i /></span>
               {t('hero.kicker')}
             </p>
-            <h1 className="font-display text-[clamp(46px,7.4vw,88px)] font-bold leading-[0.94] tracking-[-0.02em] text-ink">
-              {t('hero.title1')}
+            <h1 className="font-display text-[clamp(46px,7.4vw,88px)] font-bold leading-[0.94] tracking-[-0.02em]">
+              <span className="hero-title-grad">{t('hero.title1')}</span>
               <br />
               <span className="relative inline-block">
-                {t('hero.title2')}
+                <span className="hero-title-grad">{t('hero.title2')}</span>
                 {/* hand-drawn underline, like a schematic trace */}
                 <svg className="absolute -bottom-2 start-0 h-[10px] w-full" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true">
                   <defs>
@@ -193,39 +191,6 @@ export function Hero() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('hero.model_label')}>
-              {HERO_MODELS.map(m => {
-                const on = m === activeModel;
-                return (
-                  <button
-                    key={m}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    onClick={() => setModel(m)}
-                    className={`rounded-(--r-sm) border px-2.5 py-1.5 text-[11.5px] font-medium leading-tight transition-colors duration-200 ${
-                      on
-                        ? 'border-accent bg-accent-soft text-accent'
-                        : 'border-rule bg-surface text-ink-2 hover:border-rule-strong hover:text-ink'
-                    }`}
-                  >
-                    {VIZ_LABEL[m][lang === 'fa' ? 1 : 0]}
-                  </button>
-                );
-              })}
-            </div>
-            <button
-              type="button"
-              onClick={() => setPaused(v => !v)}
-              aria-pressed={paused}
-              aria-label={paused ? (lang === 'fa' ? 'ادامه' : 'Resume') : (lang === 'fa' ? 'توقف' : 'Pause')}
-              title={paused ? (lang === 'fa' ? 'ادامه' : 'Resume') : (lang === 'fa' ? 'توقف' : 'Pause')}
-              className="grid h-8 w-8 place-items-center rounded-(--r-sm) border border-rule bg-surface text-ink-2 transition-colors hover:border-rule-strong hover:text-ink"
-            >
-              {paused ? <IconPlay size={14} /> : <IconPause size={14} />}
-            </button>
-          </div>
         </div>
       </div>
       <Rail />
