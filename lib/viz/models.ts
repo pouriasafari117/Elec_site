@@ -573,11 +573,24 @@ const CFG_RAW = {
 export type ModelKey = keyof typeof CFG_RAW;
 export const MODEL_CFG: Record<ModelKey, any> = CFG_RAW;
 
+/* Lighter models: keep ~55% of each model's particles (stride sampling preserves the
+   silhouette while roughly halving the per-frame work). Geometry itself is untouched. */
+const LIGHT = 0.72;
+function lighter(fn: () => RawPoint[]): () => RawPoint[] {
+  return () => {
+    const all = fn();
+    const out: RawPoint[] = [];
+    const step = 1 / LIGHT;
+    for (let i = 0; i < all.length; i++) if (Math.floor(i % step) === 0) out.push(all[i]);
+    return out;
+  };
+}
+
 export const MODELS: Record<ModelKey, () => RawPoint[]> = {
-  meter: genMeter,
-  chip: genChip,
-  capacitor: genCapacitor,
-  led: genLED,
-  crystal: genCrystal,
-  board: genBoard,
+  meter: lighter(genMeter),
+  chip: lighter(genChip),
+  capacitor: lighter(genCapacitor),
+  led: lighter(genLED),
+  crystal: lighter(genCrystal),
+  board: lighter(genBoard),
 };

@@ -40,7 +40,7 @@ export function CatGlyph({ cat, size = 22 }: { cat: CategoryId; size?: number })
 export function PartArt({ product, tall = false }: { product: Product; tall?: boolean }) {
   const { lang } = useApp();
   const cat = CATEGORIES.find(c => c.id === product.category);
-  const tone = product.status === 'out' ? 'text-ink-3' : product.viz === 'led' ? 'text-amber' : 'text-accent';
+  const tone = product.status === 'out' ? 'text-ink-3' : product.viz === 'led' ? 'text-live' : 'text-accent';
   return (
     <div className={`relative overflow-hidden rounded-(--r-md) border border-rule bg-surface-2 ${tall ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
       <svg className="absolute inset-0 h-full w-full opacity-[0.5]" aria-hidden="true">
@@ -229,7 +229,7 @@ export function DemoTag() {
   const { t } = useApp();
   return (
     <span className="inline-flex items-center gap-1.5 rounded-(--r-xs) border border-rule px-2 py-1 text-[11px] font-medium text-ink-3">
-      <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-amber probe-dot" />
+      <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-live probe-dot" />
       {t('c.demo')}
     </span>
   );

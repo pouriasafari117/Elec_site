@@ -112,3 +112,10 @@ export function Logo({ size = 30 }: { size?: number }) {
     </svg>
   );
 }
+
+export const IconPause = (p: P) => (
+  <Svg {...p}><path d="M9 5v14M15 5v14" /></Svg>
+);
+export const IconPlay = (p: P) => (
+  <Svg {...p}><path d="M8 5.5l10 6.5-10 6.5V5.5z" /></Svg>
+);

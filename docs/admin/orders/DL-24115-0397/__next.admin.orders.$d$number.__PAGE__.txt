@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:"/Elec_site/_next/static/chunks/3aep9090mxbzh.js"
-3:"/Elec_site/_next/static/chunks/34hl6wfclv21q.js"
+2:"/Elec_site/_next/static/chunks/0j96aw71yd-hw.js"
+3:"/Elec_site/_next/static/chunks/12ij7ea3y3hvt.js"
 4:I[53430,["$2","$3"],"AppProvider"]
 5:I[71939,["$2","$3"],"SiteChrome"]
 6:I[39756,["$2","$3"],"default"]
@@ -9,9 +9,9 @@
 9:I[36768,["$2","$3","$8"],"default"]
 d:"ClientSegmentRoot"
 e:I[92825,["$2","$3"],"$d"]
-f:"/Elec_site/_next/static/chunks/3ukeze7aifsc5.js"
+f:"/Elec_site/_next/static/chunks/3u7vq6x6218j0.js"
 10:I[8374,["$2","$3","$f"],"default"]
-19:"/Elec_site/_next/static/chunks/2h9lv-mk9h98t.js"
+19:"/Elec_site/_next/static/chunks/3-8u-l0kya0nd.js"
 1a:"AdminOrderDetail"
 1b:I[97985,["$2","$3","$f","$19"],"$1a"]
 1c:I[97367,["$2","$3"],"OutletBoundary"]
@@ -20,15 +20,15 @@ f:"/Elec_site/_next/static/chunks/3ukeze7aifsc5.js"
 21:I[97367,["$2","$3"],"$20"]
 22:"MetadataBoundary"
 23:I[97367,["$2","$3"],"$22"]
-:HL["/Elec_site/_next/static/chunks/0j0nz44xomjrl.css","style"]
+:HL["/Elec_site/_next/static/chunks/26i_fk7qrpw_s.css","style"]
 b:X
 15:X
 15:C
-18:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L1b",null,{"number":"DL-24115-0397"}],[["$","script","script-0",{"src":"/Elec_site/_next/static/chunks/2h9lv-mk9h98t.js","async":true}]],["$","$L1c",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]]}],"p":"$@1f","v":null,"s":"$b"}}]]
+18:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L1b",null,{"number":"DL-24115-0397"}],[["$","script","script-0",{"src":"/Elec_site/_next/static/chunks/3-8u-l0kya0nd.js","async":true}]],["$","$L1c",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]]}],"p":"$@1f","v":null,"s":"$b"}}]]
 16:[["children",{"s":{"n":"number","t":"d","k":"DL-24115-0397","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@17","v":"$15","s":"$b"},"c":"$Q18"}]]
 13:[["children",{"s":"orders","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@14","v":"$15","s":"$b"},"c":"$Q16"}]]
-c:[["children",{"s":"admin","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/Elec_site/_next/static/chunks/3ukeze7aifsc5.js","async":true}]],["$","$Le",null,{"Component":"$10","slots":{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]},"serverProvidedParams":{"params":{},"promises":["$@11"]}}]]}],"p":"$@12","v":null,"s":"$b"},"c":"$Q13"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Elec_site/_next/static/chunks/0j0nz44xomjrl.css","precedence":"next"}],["$","script","script-0",{"src":"/Elec_site/_next/static/chunks/3aep9090mxbzh.js","async":true}],["$","script","script-1",{"src":"/Elec_site/_next/static/chunks/34hl6wfclv21q.js","async":true}]],["$","html",null,{"lang":"en","dir":"ltr","data-theme":"light","className":"light","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n(function(){\n  try{\n    var t=JSON.parse(localStorage.getItem('dala:theme')||'null');\n    if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}\n    var e=document.documentElement;\n    e.dataset.theme=t;e.classList.toggle('dark',t==='dark');e.classList.toggle('light',t==='light');\n    var l=JSON.parse(localStorage.getItem('dala:lang')||'null');\n    if(l==='fa'){e.lang='fa';e.dir='rtl';}else{e.lang=l||'en';e.dir='ltr';}\n  }catch(_){}\n})();\n"}}]}],["$","body",null,{"children":["$","$L4",null,{"children":["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L9",null,{}],[]]}]}]}]}]]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L21",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f1e8","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0f1113","media":"(prefers-color-scheme: dark)"}]]}],["$","$L23",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Dala — Electronic components"}],["$","meta","1",{"name":"description","content":"Electronics parts store, kept in order. Search by MPN, compare specs, order from counted stock."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@24","v":null,"s":"$b"}},"u":"$@25","b":"hw1W33uvQAtc816wqN1Kz"}
+c:[["children",{"s":"admin","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/Elec_site/_next/static/chunks/3u7vq6x6218j0.js","async":true}]],["$","$Le",null,{"Component":"$10","slots":{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]},"serverProvidedParams":{"params":{},"promises":["$@11"]}}]]}],"p":"$@12","v":null,"s":"$b"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Elec_site/_next/static/chunks/26i_fk7qrpw_s.css","precedence":"next"}],["$","script","script-0",{"src":"/Elec_site/_next/static/chunks/0j96aw71yd-hw.js","async":true}],["$","script","script-1",{"src":"/Elec_site/_next/static/chunks/12ij7ea3y3hvt.js","async":true}]],["$","html",null,{"lang":"en","dir":"ltr","data-theme":"light","className":"light","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n(function(){\n  try{\n    var t=JSON.parse(localStorage.getItem('dala:theme')||'null');\n    if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}\n    var e=document.documentElement;\n    e.dataset.theme=t;e.classList.toggle('dark',t==='dark');e.classList.toggle('light',t==='light');\n    var l=JSON.parse(localStorage.getItem('dala:lang')||'null');\n    if(l==='fa'){e.lang='fa';e.dir='rtl';}else{e.lang=l||'en';e.dir='ltr';}\n  }catch(_){}\n})();\n"}}]}],["$","body",null,{"children":["$","$L4",null,{"children":["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L9",null,{}],[]]}]}]}]}]]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L21",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f8fafc","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0b1018","media":"(prefers-color-scheme: dark)"}]]}],["$","$L23",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Dala — Electronic components"}],["$","meta","1",{"name":"description","content":"Electronics parts store, kept in order. Search by MPN, compare specs, order from counted stock."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@24","v":null,"s":"$b"}},"u":"$@25","b":"ILq5s8pfDTUDIwTlatytY"}
 11:"$c:0:1:d:r:props:children:1:props:serverProvidedParams:params"
 1e:null
 b:300

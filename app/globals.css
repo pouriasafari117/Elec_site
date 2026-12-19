@@ -8,43 +8,55 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================
+   DALA — Design tokens (revision 2)
+   Light: paper white, cobalt blue, signal green.
+   Dark:  graphite, lifted blue, mint green.
+   Blue is the action colour; green is the live / stock colour.
+   ============================================================ */
+
 :root {
-  /* light — silk-screen paper */
-  --bg: #f4f1e8;
-  --bg-2: #ece8dc;
-  --surface: #fbf9f3;
-  --surface-2: #f0ece1;
-  --ink: #1c1a16;
-  --ink-2: #4d483e;
-  --ink-3: #7a7465;
-  --rule: #d9d3c3;
-  --rule-strong: #b8b19c;
-  --accent: #b4531c;          /* copper signal */
-  --accent-ink: #fff8ef;
+  /* light — clean bench white */
+  --bg: #f8fafc;
+  --bg-2: #eef3f8;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --ink: #0f1b2d;
+  --ink-2: #3f4c60;
+  --ink-3: #6b7889;
+  --rule: #dbe3ec;
+  --rule-strong: #b9c5d4;
+  --accent: #1a5fd0;          /* signal blue — the one action colour */
+  --accent-ink: #ffffff;
   --on-color: #ffffff;
-  --accent-chip: rgba(255, 248, 239, 0.18);
-  --accent-soft: #f2e2d2;
-  --amber: #c97a12;           /* probe amber */
-  --ok: #2f6b4f;
-  --warn: #a86a12;
-  --err: #a63428;
-  --ok-a10: #2f6b4f1a;
-  --ok-a30: #2f6b4f4d;
-  --warn-a10: #a86a121a;
-  --warn-a35: #a86a1259;
-  --accent-a30: #b4531c4d;
-  --bg-a88: #f4f1e8e0;
-  --ink-a30: #1c1a164d;
+  --accent-chip: rgba(255, 255, 255, 0.22);
+  --accent-soft: #e6eefc;
+  --live: #0e9f6e;            /* live / stock green (probe) */
+  --amber: #c77700;           /* caution only */
+  --ok: #0e8a5f;
+  --warn: #b06a00;
+  --err: #c0392b;
+  --ok-a10: #0e8a5f1a;
+  --ok-a30: #0e8a5f4d;
+  --live-a10: #0e9f6e1a;
+  --live-a35: #0e9f6e59;
+  --warn-a10: #b06a001a;
+  --warn-a35: #b06a0059;
+  --accent-a30: #1a5fd04d;
+  --bg-a88: #f8fafce0;
+  --ink-a30: #0f1b2d4d;
 
-  /* viz tokens */
-  --viz-ink: #2a2722;
-  --viz-signal: #1d5fbf;
-  --viz-amber: #c2410c;
-  --viz-copper: #8a5a2b;
+  /* viz tokens — blue / green / ink, no copper */
+  --viz-ink: #16263d;
+  --viz-signal: #1a5fd0;
+  --viz-live: #0e9f6e;
+  --viz-amber: #0e9f6e;       /* model highlights resolve to live green */
+  --viz-copper: #4b6b8f;      /* secondary structure resolves to steel blue */
+  --viz-accent: #1a5fd0;
 
-  --grid-line: rgba(28, 26, 22, 0.055);
-  --shadow-pop: 0 1px 0 rgba(28,26,22,.04), 0 12px 32px -16px rgba(28,26,22,.22);
-  --shadow-lift: 0 1px 0 rgba(28,26,22,.05), 0 20px 48px -22px rgba(28,26,22,.32);
+  --grid-line: rgba(15, 27, 45, 0.06);
+  --shadow-pop: 0 1px 0 rgba(15,27,45,.04), 0 12px 32px -16px rgba(15,27,45,.2);
+  --shadow-lift: 0 1px 0 rgba(15,27,45,.05), 0 20px 48px -22px rgba(15,27,45,.28);
 
   --r-xs: 4px;
   --r-sm: 8px;
@@ -59,44 +71,49 @@
 
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-spring: cubic-bezier(.34, 1.42, .64, 1);
-  --dur-theme: 620ms;
+  --dur-theme: 420ms;
 
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0f1113;
-  --bg-2: #0a0c0e;
-  --surface: #171a1d;
-  --surface-2: #1d2125;
-  --ink: #ece7da;
-  --ink-2: #b3ac9b;
-  --ink-3: #847d6d;
-  --rule: #2a2f34;
-  --rule-strong: #3d444b;
-  --accent: #d9782e;          /* copper signal, lifted for dark */
-  --accent-ink: #1a0f07;
-    --on-color: #ffffff;
-  --accent-chip: rgba(26, 15, 7, 0.16);
---accent-soft: #2b1c12;
-  --amber: #f0a43a;
-  --ok: #5fbf8a;
+  --bg: #0b1018;
+  --bg-2: #070b11;
+  --surface: #111925;
+  --surface-2: #172131;
+  --ink: #e9eef6;
+  --ink-2: #a8b5c6;
+  --ink-3: #7d8b9d;
+  --rule: #233044;
+  --rule-strong: #34455e;
+  --accent: #5b95ff;          /* lifted blue for graphite */
+  --accent-ink: #071120;
+  --on-color: #ffffff;
+  --accent-chip: rgba(7, 17, 32, 0.16);
+  --accent-soft: #14233d;
+  --live: #34d399;
+  --amber: #e0a03a;
+  --ok: #34d399;
   --warn: #e0a03a;
-  --err: #e2685a;
-  --ok-a10: #5fbf8a1f;
-  --ok-a30: #5fbf8a55;
+  --err: #f0786a;
+  --ok-a10: #34d3991f;
+  --ok-a30: #34d39955;
+  --live-a10: #34d3991f;
+  --live-a35: #34d3995c;
   --warn-a10: #e0a03a1f;
   --warn-a35: #e0a03a5c;
-  --accent-a30: #d9782e55;
-  --bg-a88: #0f1113e0;
+  --accent-a30: #5b95ff55;
+  --bg-a88: #0b1018e0;
   --ink-a30: #00000073;
 
-  --viz-ink: #e9e4d6;
-  --viz-signal: #7aa7ff;
-  --viz-amber: #ffb454;
-  --viz-copper: #d9a066;
+  --viz-ink: #e9eef6;
+  --viz-signal: #5b95ff;
+  --viz-live: #34d399;
+  --viz-amber: #34d399;
+  --viz-copper: #8fb2d9;
+  --viz-accent: #5b95ff;
 
-  --grid-line: rgba(236, 231, 218, 0.05);
+  --grid-line: rgba(233, 238, 246, 0.055);
   --shadow-pop: 0 1px 0 rgba(0,0,0,.4), 0 16px 40px -18px rgba(0,0,0,.7);
   --shadow-lift: 0 1px 0 rgba(0,0,0,.45), 0 26px 60px -24px rgba(0,0,0,.85);
 
@@ -117,6 +134,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-amber: var(--amber);
+  --color-live: var(--live);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-err: var(--err);
@@ -148,27 +166,59 @@ body {
   color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
-  transition: background-color var(--dur-theme) var(--ease-out), color var(--dur-theme) var(--ease-out);
 }
 
-/* theme cross-fade: a circular reveal from the toggle */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* theme switch: a GPU-only circular reveal from the toggle (View Transitions),
+   plus a tiny cross-fade overlay for browsers without View Transitions.
+   No per-element colour transitions — that was the lag. */
+@keyframes dala-vt-reveal {
+  from { clip-path: circle(0px at var(--vt-x, calc(100vw - 48px)) var(--vt-y, 28px)); }
+  to   { clip-path: circle(var(--vt-r, 160vmax) at var(--vt-x, calc(100vw - 48px)) var(--vt-y, 28px)); }
 }
-::view-transition-old(root) { animation: none; z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
+@keyframes dala-vt-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* fallback / no-VT cross-fade */
-.theme-fade * {
-  transition: background-color 420ms var(--ease-out), border-color 420ms var(--ease-out),
-    color 420ms var(--ease-out), fill 420ms var(--ease-out), stroke 420ms var(--ease-out) !important;
+.theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 150ms linear;
+  will-change: opacity;
 }
+.theme-veil.is-in { opacity: 1; }
+.theme-veil.is-out { opacity: 0; transition: opacity 280ms var(--ease-out); }
 
-.dala-surface {
-  transition: background-color var(--dur-theme) var(--ease-out),
-    border-color var(--dur-theme) var(--ease-out), color var(--dur-theme) var(--ease-out);
+/* while a View Transition snapshot is being taken, skip per-element colour transitions
+   (the new snapshot must already be the final theme, and the browser handles the animation) */
+.theme-vt *, .theme-vt *::before, .theme-vt *::after { transition: none !important; }
+
+/* hero: the live object bleeds to the edge behind the copy; a soft veil keeps text readable */
+.hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%); }
+.hero-veil {
+  background:
+    radial-gradient(95% 90% at 0% 42%, var(--bg) 30%, transparent 64%),
+    linear-gradient(to bottom, var(--bg) 0%, transparent 5%, transparent 90%, var(--bg) 100%);
+}
+[dir="rtl"] .hero-veil {
+  background:
+    radial-gradient(95% 90% at 100% 42%, var(--bg) 30%, transparent 64%),
+    linear-gradient(to bottom, var(--bg) 0%, transparent 5%, transparent 90%, var(--bg) 100%);
+}
+@media (max-width: 1023px) {
+  .hero-model { opacity: .5; }
+  .hero-veil {
+    background:
+      linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 34%, var(--bg) 100%);
+  }
+}
+@supports not (color: color-mix(in srgb, red, blue)) {
+  @media (max-width: 1023px) {
+    .hero-veil {
+      background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 40%, transparent 70%, var(--bg) 100%);
+    }
+  }
 }
 
 /* schematic grid background */
@@ -293,8 +343,8 @@ body {
   position: absolute;
   inset: -5px;
   border-radius: 999px;
-  border: 1px solid var(--amber);
-  opacity: .5;
+  border: 1px solid var(--live);
+  opacity: .55;
   animation: dala-pulse 2.8s var(--ease-out) infinite;
 }
 

@@ -58,12 +58,12 @@ export default function AdminDashboard() {
         {[
           { label: t('adm.revenue'), value: lang === 'fa' ? (revenue / 1000000).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' م' : (revenue / 1000000).toFixed(1) + ' M', hint: lang === 'fa' ? 'پرداخت‌شده' : 'paid orders', tone: 'accent' },
           { label: t('adm.new_orders'), value: lang === 'fa' ? openOrders.length.toLocaleString('fa-IR') : openOrders.length, hint: lang === 'fa' ? 'در صف' : 'in the queue', tone: 'ink' },
-          { label: t('adm.needs_action'), value: lang === 'fa' ? queue.length.toLocaleString('fa-IR') : queue.length, hint: lang === 'fa' ? 'اقلام' : 'items', tone: 'amber' },
+          { label: t('adm.needs_action'), value: lang === 'fa' ? queue.length.toLocaleString('fa-IR') : queue.length, hint: lang === 'fa' ? 'اقلام' : 'items', tone: 'live' },
           { label: t('adm.low_stock'), value: lang === 'fa' ? lowStock.length.toLocaleString('fa-IR') : lowStock.length, hint: lang === 'fa' ? 'قطعه' : 'parts', tone: 'err' },
         ].map((s, i) => (
           <div key={s.label} className="bg-surface px-5 py-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-ink-3">{String(i + 1).padStart(2, '0')} · {s.label}</p>
-            <p className={`num mt-2 text-[30px] font-medium leading-none ${s.tone === 'accent' ? 'text-accent' : s.tone === 'amber' ? 'text-amber' : s.tone === 'err' ? 'text-err' : 'text-ink'}`}>{s.value}</p>
+            <p className={`num mt-2 text-[30px] font-medium leading-none ${s.tone === 'accent' ? 'text-accent' : s.tone === 'live' ? 'text-live' : s.tone === 'err' ? 'text-err' : 'text-ink'}`}>{s.value}</p>
             <p className="mt-1.5 text-[11.5px] text-ink-3">{s.hint}</p>
           </div>
         ))}

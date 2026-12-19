@@ -10,10 +10,11 @@ const entries = new Set<Entry>();
 let raf = 0;
 let last = 0;
 
+let frozen = false;
 function loop(now: number) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  entries.forEach(e => { if (e.h.active) e.h.draw(now, dt); });
+  if (!frozen) entries.forEach(e => { if (e.h.active) e.h.draw(now, dt); });
   raf = requestAnimationFrame(loop);
 }
 function ensureLoop() {
@@ -29,6 +30,10 @@ function ensureLoop() {
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', ensureLoop);
+  /* theme reveal: stop drawing while the snapshot / veil is on screen, resume after */
+  window.addEventListener('dala:viz-transition', (e) => {
+    frozen = (e as CustomEvent<'start' | 'end'>).detail === 'start';
+  });
 }
 
 interface Props {
@@ -36,9 +41,15 @@ interface Props {
   className?: string;
   label?: string;
   paused?: boolean;
+  /** Where the object sits horizontally inside its canvas. */
+  align?: 'center' | 'end' | 'start';
+  /** Fraction of the source model's particles to keep (0–1). Lower = lighter. */
+  density?: number;
+  /** Slightly thinner / more transparent particles, for models sitting behind text. */
+  lighten?: boolean;
 }
 
-export function VizObject({ model, className = '', label, paused = false }: Props) {
+export function VizObject({ model, className = '', label, paused = false, align = 'center', density = 1, lighten = false }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const handleRef = useRef<VizHandle | null>(null);
   const inViewRef = useRef(true);
@@ -71,7 +82,10 @@ export function VizObject({ model, className = '', label, paused = false }: Prop
         handle = createViz(canvas, MODELS[model](), MODEL_CFG[model], {
           reducedMotion: reduce,
           theme: themeNow,
-          dprCap: small ? 1.25 : 1.5,
+          dprCap: small ? 1.2 : 1.5,
+          align,
+          density,
+          lighten,
         });
       } catch {
         canvas.style.display = 'none';
@@ -121,7 +135,7 @@ export function VizObject({ model, className = '', label, paused = false }: Prop
         ensureLoop();
       }
     };
-  }, [model]);
+  }, [model, align, density, lighten]);
 
   /* recolor particles when the theme changes */
   useEffect(() => {

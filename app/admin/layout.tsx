@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           <div className="ms-auto flex items-center gap-1.5">
             <span className="me-1 hidden items-center gap-2 rounded-(--r-sm) border border-rule bg-surface px-2.5 py-1.5 text-[11.5px] text-ink-3 xl:inline-flex">
-              <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-amber probe-dot" />
+              <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-live probe-dot" />
               {t('adm.demo_banner')}
             </span>
             <LangToggle />

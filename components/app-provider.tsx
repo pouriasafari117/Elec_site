@@ -91,41 +91,81 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     try { window.localStorage.setItem('dala:cart', JSON.stringify(cart)); } catch { /* ignore */ }
   }, [cart, hydrated]);
 
-  /* theme transition: View Transitions API circular reveal from the click point */
+  /* Theme switch — cheap by design:
+     · View Transitions API does a single GPU-only clip-path circle from the toggle.
+       The old page stays as a still image and the new page is revealed on top (no
+       per-element CSS transitions, so 1000+ nodes don't repaint mid-animation).
+     · Browsers without View Transitions get a small full-screen cross-fade veil.
+     · prefers-reduced-motion → instant. */
   const toggleTheme = useCallback((origin?: { x: number; y: number }) => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const root = document.documentElement;
+    const x = origin?.x ?? window.innerWidth - 40;
+    const y = origin?.y ?? 32;
+    const fire = (detail: 'start' | 'end') =>
+      window.dispatchEvent(new CustomEvent('dala:viz-transition', { detail }));
+
+    const apply = () => {
+      setTheme(next);
+      root.dataset.theme = next;
+      root.classList.toggle('dark', next === 'dark');
+      root.classList.toggle('light', next === 'light');
+      try { window.localStorage.setItem('dala:theme', JSON.stringify(next)); } catch { /* ignore */ }
+      window.dispatchEvent(new CustomEvent('dala:theme', { detail: next }));
+    };
+
+    if (reduce) { apply(); return; }
+
     type VT = { finished: Promise<void> };
     const vt = (document as unknown as { startViewTransition?: (cb: () => void) => VT }).startViewTransition;
-    if (typeof vt === 'function' && !reduce) {
-      const x = origin?.x ?? window.innerWidth - 48;
-      const y = origin?.y ?? 24;
-      const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      const styleId = 'dala-vt-style';
-      let s = document.getElementById(styleId) as HTMLStyleElement | null;
-      if (!s) {
-        s = document.createElement('style');
-        s.id = styleId;
-        document.head.appendChild(s);
-      }
-      s.textContent = `
-        ::view-transition-old(root) { animation: none; z-index: 1; }
-        ::view-transition-new(root) { z-index: 2; animation: dala-reveal 640ms cubic-bezier(.22,1,.36,1) both; }
-        @keyframes dala-reveal {
-          from { clip-path: circle(0px at ${x}px ${y}px); }
-          to   { clip-path: circle(${r}px at ${x}px ${y}px); }
-        }
-      `;
-      const transition = vt.call(document, () => setTheme(next));
-      transition.finished.finally(() => {
-        window.dispatchEvent(new CustomEvent('dala:theme', { detail: next }));
-      });
+
+    if (typeof vt !== 'function') {
+      /* Fallback (no View Transitions): one composited veil fades to the page colour,
+         the theme swaps while fully covered, then the veil fades away. No per-node repaints. */
+      const veil = document.createElement('div');
+      veil.className = 'theme-veil';
+      root.appendChild(veil);
+      void veil.offsetWidth; /* commit opacity:0 so the fade-in transitions */
+      fire('start');
+      veil.classList.add('is-in');
+      window.setTimeout(() => {
+        apply();
+        veil.classList.remove('is-in');
+        veil.classList.add('is-out');
+      }, 150);
+      window.setTimeout(() => { veil.remove(); fire('end'); }, 430);
       return;
     }
-    /* fallback: coordinated colour cross-fade */
-    document.documentElement.classList.add('theme-fade');
-    setTheme(next);
-    window.setTimeout(() => document.documentElement.classList.remove('theme-fade'), 480);
+
+    /* View Transitions: the old page stays a still snapshot and the new theme is revealed by a
+       single GPU clip-path circle from the toggle. Particles freeze for the duration, and
+       per-node colour transitions are disabled so the "new" snapshot is already final. */
+    const styleId = 'dala-vt-style';
+    let st = document.getElementById(styleId) as HTMLStyleElement | null;
+    if (!st) {
+      st = document.createElement('style');
+      st.id = styleId;
+      document.head.appendChild(st);
+    }
+    st.textContent = `
+      ::view-transition-old(root) { animation: none; }
+      ::view-transition-new(root) { animation: dala-vt-reveal 480ms cubic-bezier(.22,1,.36,1) both; }
+    `;
+    root.style.setProperty('--vt-x', `${x}px`);
+    root.style.setProperty('--vt-y', `${y}px`);
+    root.style.setProperty('--vt-r', `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 24}px`);
+    root.classList.add('theme-vt');
+
+    fire('start');
+    const transition = vt.call(document, apply);
+    transition.finished.finally(() => {
+      root.classList.remove('theme-vt');
+      root.style.removeProperty('--vt-x');
+      root.style.removeProperty('--vt-y');
+      root.style.removeProperty('--vt-r');
+      fire('end');
+    });
   }, [theme]);
 
   const t = useMemo(() => makeT(lang), [lang]);

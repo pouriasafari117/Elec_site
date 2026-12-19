@@ -84,15 +84,15 @@ export function fit<T extends { x: number; y: number }>(pts: T[], N: number): T[
 
 /* ---------- palette resolution against the active theme ---------- */
 const TOKEN_VAR: Record<Tok, string> = {
-  A: '--viz-amber',
-  G: '--viz-signal',
+  A: '--viz-live',          /* was "amber" — now the live/stock green */
+  G: '--viz-signal',        /* blue */
   I: '--viz-ink',
-  C: '--viz-copper',
+  C: '--viz-copper',        /* steel blue secondary */
   K: '--viz-ink',
 };
 const FALLBACK: Record<'light' | 'dark', Record<Tok, string>> = {
-  light: { A: '#c2410c', G: '#1d5fbf', I: '#2a2722', C: '#8a5a2b', K: '#2a2722' },
-  dark: { A: '#ffb454', G: '#7aa7ff', I: '#e9e4d6', C: '#d9a066', K: '#e9e4d6' },
+  light: { A: '#0e9f6e', G: '#1a5fd0', I: '#16263d', C: '#4b6b8f', K: '#16263d' },
+  dark: { A: '#34d399', G: '#5b95ff', I: '#e9eef6', C: '#8fb2d9', K: '#e9eef6' },
 };
 export function resolveColor(tok: Tok, theme: 'light' | 'dark', root?: Element | null): string {
   if (typeof window !== 'undefined') {
@@ -174,6 +174,12 @@ export interface VizOptions {
   reducedMotion: boolean;
   theme: 'light' | 'dark';
   dprCap?: number;
+  /** Horizontal anchor of the object inside its canvas: center (default), end (right in LTR), start. */
+  align?: 'center' | 'end' | 'start';
+  /** Fraction of the model's particles to keep (0–1]. */
+  density?: number;
+  /** Slightly soften particles so a model can sit behind copy. */
+  lighten?: boolean;
 }
 
 export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: VizCfg, o: VizOptions): VizHandle {
@@ -183,6 +189,16 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
   let w = 0, h = 0, cx = 0, cy = 0;
   let currentTheme = o.theme;
   const fovScale = 3.6;
+
+  const density = clamp(o.density ?? 1, 0.08, 1);
+  if (density < 1) {
+    const stride = 1 / density;
+    const thin: RawPoint[] = [];
+    for (let i = 0; i < model.length; i++) {
+      if (Math.floor(i % stride) === 0) thin.push(model[i]);
+    }
+    model = thin;
+  }
 
   let R = 1;
   for (const p of model) R = Math.max(R, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z));
@@ -220,6 +236,12 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
     order[i] = i;
   }
 
+  if (o.lighten) {
+    /* Lighter = fewer, calmer particles — not blurrier ones. Keep the sprite size crisp;
+       only ease the depth alpha so the model reads as texture behind the copy. */
+    for (let i = 0; i < n; i++) P[i].a *= 0.92;
+  }
+
   const mode = opts.mode || 'spin';
   const autoY = RM ? 0 : (opts.autoY || 0.27);
   const oscY = RM ? 0 : (opts.oscY || 0);
@@ -229,6 +251,7 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
   let phase = opts.phase0 || 0;
   let sRx = 0, sRy = 0;
   let active = false;
+  const align = o.align ?? 'center';
   const mouse = { x: -1e4, y: -1e4, on: false };
 
   function resize() {
@@ -237,7 +260,10 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
     w = rect.width; h = rect.height;
     canvas.width = Math.round(w * DPR);
     canvas.height = Math.round(h * DPR);
-    cx = w / 2; cy = h / 2;
+    /* keep the whole object inside the canvas while hugging the requested edge */
+    const pad = Math.min(w, h) * 0.5;
+    cx = align === 'end' ? w - pad : align === 'start' ? pad : w / 2;
+    cy = h / 2;
   }
 
   function draw(now: number, dt: number) {
@@ -358,19 +384,34 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
   canvas.addEventListener('touchend', scheduleRelease, { passive: true });
   canvas.addEventListener('touchcancel', scheduleRelease, { passive: true });
 
+  let rebuildRaf = 0;
   function rebuild(next: 'light' | 'dark') {
     if (next === currentTheme) return;
     currentTheme = next;
-    for (let i = 0; i < n; i++) {
-      const p = P[i];
-      const spr = sprite(resolveColor(p.tok, currentTheme), Math.round(p.s), p.g, p.minus);
-      p.spr = spr;
-      p.hw2 = spr.width / 2;
-    }
+    /* Chunked: recolor ~90 sprites per frame so the reveal stays 60fps even with 1000+ particles. */
+    if (rebuildRaf) cancelAnimationFrame(rebuildRaf);
+    const colors: Record<Tok, string> = {
+      A: resolveColor('A', currentTheme), G: resolveColor('G', currentTheme),
+      I: resolveColor('I', currentTheme), C: resolveColor('C', currentTheme),
+      K: resolveColor('K', currentTheme),
+    };
+    let i = 0;
+    const step = () => {
+      const end = Math.min(n, i + 90);
+      for (; i < end; i++) {
+        const p = P[i];
+        const spr = sprite(colors[p.tok], Math.round(p.s), p.g, p.minus);
+        p.spr = spr;
+        p.hw2 = spr.width / 2;
+      }
+      rebuildRaf = i < n ? requestAnimationFrame(step) : 0;
+    };
+    step();
   }
 
   function destroy() {
     if (releaseTimer) clearTimeout(releaseTimer);
+    if (rebuildRaf) cancelAnimationFrame(rebuildRaf);
     canvas.removeEventListener('mousemove', onMove);
     canvas.removeEventListener('mouseleave', onLeave);
     canvas.removeEventListener('touchstart', onTouchStart);

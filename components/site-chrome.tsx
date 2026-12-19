@@ -62,7 +62,7 @@ function Header() {
             ? 'border-rule bg-bg backdrop-blur-[10px]'
             : 'border-transparent bg-bg'
         }`}
-        style={scrolled ? { backgroundColor: 'var(--bg-a88)' } : undefined}
+        style={scrolled ? { backgroundColor: 'var(--bg-a88)', viewTransitionName: 'none' } : { viewTransitionName: 'none' }}
       >
         <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="group flex items-center gap-2.5 text-ink" aria-label="Dala home">
@@ -275,7 +275,7 @@ function Footer() {
           </div>
           <p className="mt-3 max-w-[30ch] text-[14px] leading-relaxed text-ink-2">{t('foot.tag')}</p>
           <p className="mt-5 inline-flex items-center gap-2 rounded-(--r-sm) border border-rule px-2.5 py-1.5 text-[12px] text-ink-3">
-            <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-amber probe-dot" />
+            <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-live probe-dot" />
             {t('foot.rights')}
           </p>
         </div>
@@ -315,7 +315,7 @@ function Toast() {
     >
       {toast && (
         <div className="pointer-events-auto flex items-center gap-2.5 rounded-(--r-md) border border-rule-strong bg-ink px-4 py-2.5 text-[13.5px] font-medium text-bg shadow-[var(--shadow-pop)]">
-          <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-amber" />
+          <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-live" />
           {toast}
         </div>
       )}
