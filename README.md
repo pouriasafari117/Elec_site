@@ -9,9 +9,12 @@
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev            # http://localhost:3000
 npm run build && npm start
+npm run build:pages    # خروجی استاتیک GitHub Pages در ./docs
 ```
+
+**پیش‌نمایش آنلاین:** <https://pouriasafari117.github.io/Elec_site/> (از برنچ `arena/b21eb9ed-elec-site`، پوشه‌ی `/docs`).
 
 نیازمندی: Node 20+ (با Node 22 تست شده). هیچ متغیر محیطی یا سکرت لازم نیست.
 
@@ -22,6 +25,7 @@ npm run build && npm start
 | فروشگاه | `/` · `/catalog` · `/product/[mpn]` · `/cart` · `/checkout` · `/order/[number]` |
 | پنل کاربر | `/account` · `/account/orders` · `/account/orders/[number]` · `/account/addresses` · `/account/settings` |
 | پنل مدیریت | `/admin` · `/admin/products` · `/admin/inventory` · `/admin/orders` · `/admin/orders/[number]` · `/admin/settings` |
+| اطلاعات | `/info/faq` · `/info/shipping` · `/info/returns` · `/info/contact` · `/info/about` |
 
 ## ساختار کد
 

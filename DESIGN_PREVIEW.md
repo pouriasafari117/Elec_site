@@ -7,9 +7,12 @@
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # build تولیدی (۱۸ route، همه سبز)
+npm run dev            # http://localhost:3000
+npm run build          # build تولیدی
+npm run build:pages    # خروجی استاتیک برای GitHub Pages → پوشه‌ی ./docs
 ```
+
+**نمایش روی GitHub Pages:** ریپو از `https://pouriasafari117.github.io/Elec_site/` سرو می‌شود؛ Pages روی برنچ همین کار و پوشه‌ی `/docs` تنظیم است. `build:pages` خروجی `output: 'export'` را با `basePath: '/Elec_site'` و `trailingSlash: true` در `docs/` می‌نویسد و یک `.nojekyll` هم می‌گذارد تا فایل‌های `_next/` با Jekyll فیلتر نشوند. صفحات پویا با `generateStaticParams` از داده‌ی Mock از قبل ساخته می‌شوند (۱۸ محصول، ۶ سفارش، ۵ اسلاید `/info`، یک صفحه‌ی نمونه‌ی `/order`).
 
 پشته: Next.js 16.5.3 (App Router) · React 19 · TypeScript 5.9 · Tailwind CSS 4 · فونت‌های IBM Plex با `@fontsource` (self-host، بدون درخواست به CDN).
 هیچ متغیر محیطی، سکرت، دیتابیس یا سرویس خارجی لازم نیست.
@@ -33,6 +36,7 @@ npm run build      # build تولیدی (۱۸ route، همه سبز)
 | `/admin/inventory` | موجودی هر قطعه، دفتر گردش، فرم اصلاح موجودی (در حافظه‌ی صفحه) | ✅ |
 | `/admin/orders` و `/admin/orders/[number]` | سفارش‌ها با تب وضعیت، جزئیات با ارتقای وضعیت/تأیید پرداخت/کد رهگیری | ✅ |
 | `/admin/settings` | تنظیمات فروشگاه (ارز، تماس، ارسال) | ✅ |
+| `/info/faq` · `/info/shipping` · `/info/returns` · `/info/contact` · `/info/about` | صفحات اطلاعاتی فوتر (پرسش‌ها، ارسال، مرجوعی، تماس، درباره) | ✅ |
 
 ## ۳. چه چیزی واقعاً کار می‌کند (تعاملی، اما بدون بک‌اند)
 
@@ -70,6 +74,7 @@ npm run build      # build تولیدی (۱۸ route، همه سبز)
 
 - `npx tsc --noEmit` → بدون خطا.
 - `npm run build` → ۱۸ route: ۱۴ صفحه‌ی static (شامل `/_not-found`) و ۴ dynamic (`/product/[mpn]`، `/order/[number]`، `/admin/orders/[number]`، `/account/orders/[number]`).
+- `npm run build:pages` → ۵۲ فایل HTML در `docs/` (۵.۳MB)؛ مسیرها، کلیک، سبد، تسویه، تم/زبان روی سرور استاتیک با پیشوند `/Elec_site` تست شد: `errors: []` و `bad requests: []`.
 - تست مرورگر (Chromium 111 headless): همه‌ی مسیرها با `console errors: []`، جریان خرید سرتاسری، سوییچ تم/زبان و ماندگاری در `localStorage`.
 - `grep color-mix` → صفر مورد؛ هیچ utility آلفای Tailwind (`bg-x/10`) استفاده نشده و همه‌ی شفافیت‌ها توکن ثابت (`--ok-a10`، `--accent-chip`، …) هستند.
 - بازبینی ۳۹۰px: سرریز افقی صفر در `/`, `/catalog`, `/product/…`, `/cart`, `/checkout`, `/account`, `/admin`, `/admin/products`, `/admin/orders`, `/admin/inventory`.

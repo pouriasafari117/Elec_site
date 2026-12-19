@@ -250,10 +250,10 @@ function Footer() {
     {
       title: t('foot.help'),
       links: [
-        { href: '/faq', label: t('foot.faq') },
-        { href: '/shipping', label: t('foot.ship') },
-        { href: '/returns', label: t('foot.returns') },
-        { href: '/contact', label: t('foot.contact') },
+        { href: '/info/faq', label: t('foot.faq') },
+        { href: '/info/shipping', label: t('foot.ship') },
+        { href: '/info/returns', label: t('foot.returns') },
+        { href: '/info/contact', label: t('foot.contact') },
       ],
     },
     {
@@ -261,7 +261,7 @@ function Footer() {
       links: [
         { href: '/account', label: t('nav.account') },
         { href: '/admin', label: t('nav.admin') },
-        { href: '/about', label: t('foot.about') },
+        { href: '/info/about', label: t('foot.about') },
       ],
     },
   ];

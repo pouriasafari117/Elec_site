@@ -2,12 +2,13 @@
   "name": "elec-site",
   "version": "0.1.0",
   "private": true,
-  "description": "Dala — electronics parts store (design preview)",
+  "description": "Dala \u2014 electronics parts store (design preview)",
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:pages": "GITHUB_PAGES=1 next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.1",
