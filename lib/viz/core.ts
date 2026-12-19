@@ -1,0 +1,389 @@
+/* Schematic-token particle engine — ported from the owner's supplied visualisations.
+   Colors are resolved through `window.__dalaVizColor(token)` so the same particles
+   follow the active light/dark theme. */
+
+export const TAU = Math.PI * 2;
+export const rand = (a: number, b: number) => a + Math.random() * (b - a);
+export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+
+export type Tok = 'A' | 'G' | 'I' | 'C' | 'K';
+
+export interface RawPoint {
+  x: number;
+  y: number;
+  z: number;
+  c: Tok;
+  s: number;
+  g: boolean;
+  a: number;
+}
+
+export function pickColor(): Tok {
+  const r = Math.random();
+  if (r < 0.56) return 'I';
+  if (r < 0.8) return 'G';
+  if (r < 0.93) return 'A';
+  return 'C';
+}
+
+export const AMBER: Tok = 'A';
+
+export function mkPush(P: RawPoint[]) {
+  return (x: number, y: number, z: number, c: string, s: number, g?: boolean) => {
+    const tok: Tok = c === 'A' || c === 'G' || c === 'I' || c === 'C' ? (c as Tok) : 'I';
+    P.push({
+      x, y, z,
+      c: tok,
+      s,
+      g: !!g,
+      a: g ? rand(0.7, 0.95) : rand(0.36, 0.9),
+    });
+  };
+}
+
+interface Pt { x: number; y: number }
+
+export function sampleCanvas(
+  S: number,
+  step: number,
+  painter: (g: CanvasRenderingContext2D, S: number) => void
+): Pt[] {
+  S = Math.max(2, Math.floor(S));
+  const off = document.createElement('canvas');
+  off.width = off.height = S;
+  const g = off.getContext('2d', { willReadFrequently: true })!;
+  painter(g, S);
+  const W = off.width, H = off.height;
+  const d = g.getImageData(0, 0, W, H).data;
+  const pts: Pt[] = [];
+  for (let y = 0; y < H; y += step)
+    for (let x = 0; x < W; x += step)
+      if (d[(y * W + x) * 4 + 3] > 140) pts.push({ x, y });
+  for (let i = pts.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    [pts[i], pts[j]] = [pts[j], pts[i]];
+  }
+  return pts;
+}
+
+export function fit<T extends { x: number; y: number }>(pts: T[], N: number): T[] {
+  const a = pts.slice();
+  if (a.length > N) {
+    const out: T[] = [];
+    const stride = a.length / N;
+    for (let i = 0; i < N; i++) out.push(a[Math.floor(i * stride)]);
+    return out;
+  }
+  const out = a.slice() as T[];
+  while (out.length < N) {
+    const p = a[out.length % a.length] || ({ x: 0, y: 0 } as T);
+    out.push({ ...(p as T), x: p.x + rand(-3, 3), y: p.y + rand(-3, 3) });
+  }
+  return out;
+}
+
+/* ---------- palette resolution against the active theme ---------- */
+const TOKEN_VAR: Record<Tok, string> = {
+  A: '--viz-amber',
+  G: '--viz-signal',
+  I: '--viz-ink',
+  C: '--viz-copper',
+  K: '--viz-ink',
+};
+const FALLBACK: Record<'light' | 'dark', Record<Tok, string>> = {
+  light: { A: '#c2410c', G: '#1d5fbf', I: '#2a2722', C: '#8a5a2b', K: '#2a2722' },
+  dark: { A: '#ffb454', G: '#7aa7ff', I: '#e9e4d6', C: '#d9a066', K: '#e9e4d6' },
+};
+export function resolveColor(tok: Tok, theme: 'light' | 'dark', root?: Element | null): string {
+  if (typeof window !== 'undefined') {
+    const el = root ?? document.documentElement;
+    const v = getComputedStyle(el).getPropertyValue(TOKEN_VAR[tok]).trim();
+    if (v) return v;
+  }
+  return FALLBACK[theme][tok];
+}
+
+/* Pre-rendered plus / minus sprites (from the source visualisations). */
+const spriteCache = new Map<string, HTMLCanvasElement>();
+
+export function sprite(color: string, size: number, glow: boolean, minus: boolean): HTMLCanvasElement {
+  const key = color + '|' + size + '|' + glow + '|' + (minus ? 'm' : 'p');
+  const hit = spriteCache.get(key);
+  if (hit) return hit;
+  const r = size / 2;
+  const pad = glow ? 7 : 3;
+  const c = document.createElement('canvas');
+  const side = Math.ceil(size + pad * 2);
+  c.width = c.height = side;
+  const g = c.getContext('2d')!;
+  g.translate(side / 2, side / 2);
+  if (glow) { g.shadowColor = color; g.shadowBlur = pad * 1.3; }
+  g.beginPath();
+  g.moveTo(-r, 0); g.lineTo(r, 0);
+  if (!minus) { g.moveTo(0, -r); g.lineTo(0, r); }
+  g.lineWidth = Math.max(1.6, size * 0.24);
+  g.lineCap = 'round';
+  g.strokeStyle = color;
+  g.stroke();
+  spriteCache.set(key, c);
+  return c;
+}
+
+export function clearSpriteCache() {
+  spriteCache.clear();
+}
+
+/* ---------- 3D particle object renderer ---------- */
+export interface VizCfg {
+  mode: 'spin' | 'osc';
+  autoY?: number;
+  oscY?: number;
+  oscX?: number;
+  baseRx?: number;
+  wob?: number;
+  phase0?: number;
+}
+
+interface Particle {
+  bx: number; by: number; bz: number;
+  x: number; y: number; z: number;
+  vx: number; vy: number; vz: number; k: number;
+  s: number; g: boolean; a: number;
+  spr: HTMLCanvasElement; tok: Tok; hw2: number; minus: boolean;
+  jx: number; jy: number; cj: number; sj: number;
+  wx: number; wy: number; ct: number; st: number;
+  crot: number; srot: number; cvr: number; svr: number;
+  ox: number; oy: number; ovx: number; ovy: number;
+  sx: number; sy: number; z2: number; sa: number; sc: number;
+}
+
+const SIZE_MUL = 1.35;
+const BN = 64;
+const sortCnt = new Int32Array(BN);
+
+export interface VizHandle {
+  canvas: HTMLCanvasElement;
+  draw: (now: number, dt: number) => void;
+  resize: () => void;
+  rebuild: (theme: 'light' | 'dark') => void;
+  active: boolean;
+  destroy: () => void;
+}
+
+export interface VizOptions {
+  reducedMotion: boolean;
+  theme: 'light' | 'dark';
+  dprCap?: number;
+}
+
+export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: VizCfg, o: VizOptions): VizHandle {
+  const ctx = canvas.getContext('2d')!;
+  const RM = o.reducedMotion;
+  const DPR = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, o.dprCap ?? 1.5);
+  let w = 0, h = 0, cx = 0, cy = 0;
+  let currentTheme = o.theme;
+  const fovScale = 3.6;
+
+  let R = 1;
+  for (const p of model) R = Math.max(R, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z));
+  const fov = R * fovScale;
+
+  const n = model.length;
+  const P: Particle[] = new Array(n);
+  const order: number[] = new Array(n);
+  const binOf = new Int32Array(n);
+
+  for (let i = 0; i < n; i++) {
+    const m = model[i];
+    const sm = m.s * SIZE_MUL;
+    const th = rand(0, TAU), ph = Math.acos(rand(-1, 1)), rr = R * rand(1.5, 2.3);
+    const rot0 = rand(0, TAU), vr = rand(-0.012, 0.012);
+    const jw = rand(0.006, 0.018), jp = rand(0, TAU), ja = RM ? 0 : rand(2.4, 6);
+    const tw = rand(0.02, 0.07);
+    const minus = Math.random() < 0.5;
+    const spr = sprite(resolveColor(m.c, currentTheme), Math.round(sm), m.g, minus);
+    P[i] = {
+      bx: m.x, by: m.y, bz: m.z,
+      x: RM ? m.x : Math.sin(ph) * Math.cos(th) * rr,
+      y: RM ? m.y : Math.cos(ph) * rr,
+      z: RM ? m.z : Math.sin(ph) * Math.sin(th) * rr,
+      vx: 0, vy: 0, vz: 0, k: rand(0.035, 0.065),
+      s: sm, g: m.g, a: m.a, spr, tok: m.c, hw2: spr.width / 2, minus,
+      jx: Math.sin(jp) * ja, jy: Math.cos(jp) * ja,
+      cj: Math.cos(jw), sj: Math.sin(jw),
+      wx: 1, wy: 0, ct: Math.cos(tw), st: Math.sin(tw),
+      crot: Math.cos(rot0), srot: Math.sin(rot0),
+      cvr: Math.cos(vr), svr: Math.sin(vr),
+      ox: 0, oy: 0, ovx: 0, ovy: 0,
+      sx: 0, sy: 0, z2: 0, sa: 0, sc: 1,
+    };
+    order[i] = i;
+  }
+
+  const mode = opts.mode || 'spin';
+  const autoY = RM ? 0 : (opts.autoY || 0.27);
+  const oscY = RM ? 0 : (opts.oscY || 0);
+  const oscX = RM ? 0 : (opts.oscX || 0);
+  const baseRx = opts.baseRx != null ? opts.baseRx : -0.14;
+  const wob = RM ? 0 : (opts.wob != null ? opts.wob : 0.06);
+  let phase = opts.phase0 || 0;
+  let sRx = 0, sRy = 0;
+  let active = false;
+  const mouse = { x: -1e4, y: -1e4, on: false };
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 10) return;
+    w = rect.width; h = rect.height;
+    canvas.width = Math.round(w * DPR);
+    canvas.height = Math.round(h * DPR);
+    cx = w / 2; cy = h / 2;
+  }
+
+  function draw(now: number, dt: number) {
+    if (!w) resize();
+    if (!w) return;
+    const t = now * 0.001;
+
+    const mRy = mouse.on ? ((mouse.x - w / 2) / w) * 0.8 : 0;
+    const mRx = mouse.on ? ((mouse.y - h / 2) / h) * 0.55 : 0;
+    sRy += (mRy - sRy) * 0.05;
+    sRx += (mRx - sRx) * 0.05;
+    if (mode === 'spin') phase += dt * autoY;
+    const ry = (mode === 'spin' ? phase : Math.sin(t * 0.42) * oscY) + sRy;
+    const rx = baseRx + Math.sin(t * 0.55) * wob +
+      (mode === 'spin' ? Math.sin(t * 0.33) * (oscX || 0.05) : Math.sin(t * 0.5) * oscX) + sRx;
+
+    const cosY = Math.cos(ry), sinY = Math.sin(ry);
+    const cosX = Math.cos(rx), sinX = Math.sin(rx);
+    const fitS = Math.min(w, h) / (2.62 * R);
+    const breath = 1 + Math.sin(t * 0.7) * 0.014;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < n; i++) {
+      const p = P[i];
+      p.vx += (p.bx - p.x) * p.k; p.vy += (p.by - p.y) * p.k; p.vz += (p.bz - p.z) * p.k;
+      p.vx *= 0.86; p.vy *= 0.86; p.vz *= 0.86;
+      p.x += p.vx; p.y += p.vy; p.z += p.vz;
+
+      const jx = p.jx * p.cj - p.jy * p.sj;
+      p.jy = p.jx * p.sj + p.jy * p.cj;
+      p.jx = jx;
+      const mx = p.x + p.jx, my = p.y + p.jy, mz = p.z + p.jy * 0.6;
+
+      const y1 = my * cosX - mz * sinX;
+      const z1 = my * sinX + mz * cosX;
+      const x2 = mx * cosY + z1 * sinY;
+      const z2 = -mx * sinY + z1 * cosY;
+
+      const persp = fov / (fov - z2);
+      let sx = cx + x2 * persp * fitS * breath;
+      let sy = cy + y1 * persp * fitS * breath;
+
+      if (mouse.on) {
+        const dx = sx - mouse.x, dy = sy - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 115 * 115) {
+          const d = Math.sqrt(d2) || 1;
+          const f = 1 - d / 115;
+          p.ovx += dx / d * f * f * 2.6;
+          p.ovy += dy / d * f * f * 2.6;
+        }
+      }
+      p.ovx += -p.ox * 0.16; p.ovy += -p.oy * 0.16;
+      p.ovx *= 0.82; p.ovy *= 0.82;
+      p.ox += p.ovx; p.oy += p.ovy;
+      sx += p.ox; sy += p.oy;
+
+      const twx = p.wx * p.ct - p.wy * p.st;
+      p.wy = p.wx * p.st + p.wy * p.ct;
+      p.wx = twx;
+
+      const depth = clamp((z2 + R) / (2 * R), 0, 1);
+      p.sx = sx; p.sy = sy; p.z2 = z2;
+      p.sa = clamp(p.a * (0.26 + 0.74 * depth) * (0.78 + 0.22 * p.wy), 0, 1);
+      p.sc = persp * fitS;
+      let b = (depth * BN) | 0; if (b >= BN) b = BN - 1;
+      binOf[i] = b;
+    }
+
+    sortCnt.fill(0);
+    for (let i = 0; i < n; i++) sortCnt[binOf[i]]++;
+    let acc = 0;
+    for (let b = 0; b < BN; b++) { const c = sortCnt[b]; sortCnt[b] = acc; acc += c; }
+    for (let i = 0; i < n; i++) order[sortCnt[binOf[i]]++] = i;
+
+    for (let q = 0; q < n; q++) {
+      const p = P[order[q]];
+      const d = p.hw2 * 2 * p.sc * DPR;
+      ctx.globalAlpha = p.sa;
+      ctx.drawImage(p.spr, p.sx * DPR - d / 2, p.sy * DPR - d / 2, d, d);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let releaseTimer: ReturnType<typeof setTimeout> | null = null;
+  let lastTouch = -1e6;
+  function setPtr(clientX: number, clientY: number) {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = clientX - r.left;
+    mouse.y = clientY - r.top;
+    mouse.on = true;
+  }
+  function scheduleRelease() {
+    if (releaseTimer) clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(() => { mouse.on = false; mouse.x = -1e4; mouse.y = -1e4; }, 1800);
+  }
+  const onMove = (e: MouseEvent) => {
+    if (performance.now() - lastTouch < 700) return;
+    if (releaseTimer) clearTimeout(releaseTimer);
+    setPtr(e.clientX, e.clientY);
+  };
+  const onLeave = () => { mouse.on = false; mouse.x = -1e4; mouse.y = -1e4; };
+  const onTouchStart = (e: TouchEvent) => {
+    lastTouch = performance.now();
+    if (releaseTimer) clearTimeout(releaseTimer);
+    const t = e.touches[0]; if (t) setPtr(t.clientX, t.clientY);
+  };
+  const onTouchMove = (e: TouchEvent) => {
+    lastTouch = performance.now();
+    const t = e.touches[0]; if (t) { if (releaseTimer) clearTimeout(releaseTimer); setPtr(t.clientX, t.clientY); }
+  };
+  canvas.addEventListener('mousemove', onMove);
+  canvas.addEventListener('mouseleave', onLeave);
+  canvas.addEventListener('touchstart', onTouchStart, { passive: true });
+  canvas.addEventListener('touchmove', onTouchMove, { passive: true });
+  canvas.addEventListener('touchend', scheduleRelease, { passive: true });
+  canvas.addEventListener('touchcancel', scheduleRelease, { passive: true });
+
+  function rebuild(next: 'light' | 'dark') {
+    if (next === currentTheme) return;
+    currentTheme = next;
+    for (let i = 0; i < n; i++) {
+      const p = P[i];
+      const spr = sprite(resolveColor(p.tok, currentTheme), Math.round(p.s), p.g, p.minus);
+      p.spr = spr;
+      p.hw2 = spr.width / 2;
+    }
+  }
+
+  function destroy() {
+    if (releaseTimer) clearTimeout(releaseTimer);
+    canvas.removeEventListener('mousemove', onMove);
+    canvas.removeEventListener('mouseleave', onLeave);
+    canvas.removeEventListener('touchstart', onTouchStart);
+    canvas.removeEventListener('touchmove', onTouchMove);
+    canvas.removeEventListener('touchend', scheduleRelease);
+    canvas.removeEventListener('touchcancel', scheduleRelease);
+  }
+
+  resize();
+
+  return {
+    canvas, draw, resize, rebuild, destroy,
+    get active() { return active; },
+    set active(v: boolean) { active = v; },
+  };
+}
