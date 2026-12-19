@@ -11,7 +11,7 @@
 npm install
 npm run dev            # http://localhost:3000
 npm run build && npm start
-npm run build:pages    # خروجی استاتیک GitHub Pages در ./docs
+npm run build:pages    # خروجی استاتیک GitHub Pages در ./docs (+ scripts/pages-post.mjs)
 ```
 
 **پیش‌نمایش آنلاین:** <https://pouriasafari117.github.io/Elec_site/> (از برنچ `arena/b21eb9ed-elec-site`، پوشه‌ی `/docs`).

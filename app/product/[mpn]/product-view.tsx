@@ -217,7 +217,7 @@ export function ProductView({ mpn }: { mpn: string }) {
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {similar.map(p => (
-              <Link key={p.id} href={`/product/${encodeURIComponent(p.mpn)}`}
+              <Link key={p.id} href={`/product/${p.mpn}/`}
                 className="group flex items-center gap-4 rounded-(--r-lg) border border-rule bg-surface p-3 transition-all duration-300 hover:border-rule-strong">
                 <div className="w-[92px] shrink-0"><PartArt product={p} /></div>
                 <div className="min-w-0">

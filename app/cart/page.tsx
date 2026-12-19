@@ -61,11 +61,11 @@ export default function CartPage() {
           <ul className="divide-y divide-rule">
             {cartLines.map(({ product: p, qty }) => (
               <li key={p.mpn} className="grid grid-cols-[64px_1fr] items-start gap-3 px-1 py-4 sm:grid-cols-[64px_1fr] lg:grid-cols-[64px_1fr_130px_150px_120px_40px] lg:items-center">
-                <Link href={`/product/${encodeURIComponent(p.mpn)}`} className="block w-16">
+                <Link href={`/product/${p.mpn}/`} className="block w-16">
                   <PartArt product={p} />
                 </Link>
                 <div className="min-w-0 lg:col-start-2">
-                  <Link href={`/product/${encodeURIComponent(p.mpn)}`} className="block">
+                  <Link href={`/product/${p.mpn}/`} className="block">
                     <p className="mpn text-[12px] font-medium text-accent">{p.mpn}</p>
                     <p className="mt-0.5 truncate text-[14.5px] font-semibold text-ink">{p.name[li]}</p>
                     <p className="mt-0.5 text-[11.5px] text-ink-3">

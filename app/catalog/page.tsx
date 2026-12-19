@@ -266,7 +266,7 @@ function CatalogInner() {
                     <StockBadge product={p} />
                   </div>
                   <div className="mt-1.5 flex-1 px-0.5">
-                    <Link href={`/product/${encodeURIComponent(p.mpn)}`} className="block">
+                    <Link href={`/product/${p.mpn}/`} className="block">
                       <p className="mpn text-[12.5px] font-medium text-accent transition-colors hover:underline">{p.mpn}</p>
                       <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{p.name[li]}</h3>
                     </Link>

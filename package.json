@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "typecheck": "tsc --noEmit",
-    "build:pages": "GITHUB_PAGES=1 next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll"
+    "build:pages": "GITHUB_PAGES=1 next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll && node scripts/pages-post.mjs"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.1",

@@ -12,7 +12,7 @@ npm run build          # build تولیدی
 npm run build:pages    # خروجی استاتیک برای GitHub Pages → پوشه‌ی ./docs
 ```
 
-**نمایش روی GitHub Pages:** ریپو از `https://pouriasafari117.github.io/Elec_site/` سرو می‌شود؛ Pages روی برنچ همین کار و پوشه‌ی `/docs` تنظیم است. `build:pages` خروجی `output: 'export'` را با `basePath: '/Elec_site'` و `trailingSlash: true` در `docs/` می‌نویسد و یک `.nojekyll` هم می‌گذارد تا فایل‌های `_next/` با Jekyll فیلتر نشوند. صفحات پویا با `generateStaticParams` از داده‌ی Mock از قبل ساخته می‌شوند (۱۸ محصول، ۶ سفارش، ۵ اسلاید `/info`، یک صفحه‌ی نمونه‌ی `/order`).
+**نمایش روی GitHub Pages:** ریپو از `https://pouriasafari117.github.io/Elec_site/` سرو می‌شود؛ Pages روی برنچ همین کار و پوشه‌ی `/docs` تنظیم است. `build:pages` خروجی `output: 'export'` را با `basePath: '/Elec_site'` و `trailingSlash: true` در `docs/` می‌نویسد، یک `.nojekyll` می‌گذارد تا فایل‌های `_next/` با Jekyll فیلتر نشوند، و `scripts/pages-post.mjs` برای MPNهای نقطه‌دار (`AMS1117-3.3`) که Next آن‌ها را پسوند فایل می‌بیند، payload مربوط به prefetch را کنار پوشه کپی می‌کند. صفحات پویا با `generateStaticParams` از داده‌ی Mock از قبل ساخته می‌شوند (۱۸ محصول، ۶ سفارش، ۵ اسلاید `/info`، یک صفحه‌ی نمونه‌ی `/order`).
 
 پشته: Next.js 16.5.3 (App Router) · React 19 · TypeScript 5.9 · Tailwind CSS 4 · فونت‌های IBM Plex با `@fontsource` (self-host، بدون درخواست به CDN).
 هیچ متغیر محیطی، سکرت، دیتابیس یا سرویس خارجی لازم نیست.

@@ -111,14 +111,14 @@ export default function HomePage() {
                     <span className="num text-[11px] text-ink-3">{String(i + 1).padStart(2, '0')}</span>
                     <StockBadge product={p} />
                   </div>
-                  <Link href={`/product/${encodeURIComponent(p.mpn)}`} className="mt-1 block">
+                  <Link href={`/product/${p.mpn}/`} className="mt-1 block">
                     <p className="mpn truncate text-[12.5px] font-medium text-accent">{p.mpn}</p>
                     <h3 className="mt-0.5 truncate text-[15.5px] font-semibold text-ink">{p.name[li]}</h3>
                   </Link>
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <Price value={p.price} />
                     <div className="flex items-center gap-2">
-                      <Link href={`/product/${encodeURIComponent(p.mpn)}`}
+                      <Link href={`/product/${p.mpn}/`}
                         className="hidden rounded-(--r-sm) border border-rule px-2.5 py-1.5 text-[12px] font-medium text-ink-2 transition-colors hover:border-accent hover:text-accent sm:inline-block">
                         {t('prod.view')}
                       </Link>
@@ -138,7 +138,7 @@ export default function HomePage() {
                   <span className="num text-[11px] text-ink-3">{String(i + 5).padStart(2, '0')}</span>
                   <StockBadge product={p} />
                 </div>
-                <Link href={`/product/${encodeURIComponent(p.mpn)}`} className="mt-1.5 block px-0.5">
+                <Link href={`/product/${p.mpn}/`} className="mt-1.5 block px-0.5">
                   <p className="mpn truncate text-[12px] font-medium text-accent">{p.mpn}</p>
                   <h3 className="mt-0.5 line-clamp-2 text-[14px] font-semibold leading-snug text-ink">{p.name[li]}</h3>
                 </Link>

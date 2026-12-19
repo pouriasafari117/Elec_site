@@ -194,7 +194,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
     <article
       className="group relative flex flex-col rounded-(--r-lg) border border-rule bg-surface p-3 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-rule-strong"
     >
-      <Link href={`/product/${encodeURIComponent(product.mpn)}`} className="block" aria-label={product.mpn}>
+      <Link href={`/product/${product.mpn}/`} className="block" aria-label={product.mpn}>
         <PartArt product={product} />
       </Link>
       <div className="flex items-center justify-between gap-2 px-1.5 pt-3">

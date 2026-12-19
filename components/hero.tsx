@@ -185,7 +185,7 @@ export function Hero() {
               <div className="flex items-center justify-between gap-2 px-1 pb-2">
                 <span className="text-[11.5px] text-ink-3">{t('hero.model_hint')}</span>
                 {activePart && (
-                  <Link href={`/product/${encodeURIComponent(activePart.mpn)}`}
+                  <Link href={`/product/${activePart.mpn}/`}
                     className="shrink-0 text-[12px] font-medium text-accent transition-colors hover:underline">
                     {lang === 'fa' ? 'دیدن قطعه' : 'Open part'} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
                   </Link>
