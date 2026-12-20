@@ -319,8 +319,25 @@ body::before {
 .sig-photo:hover { transform: scale(1.03); }
 
 .hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%); }
+
+/* rev 11b — below lg the live model is a backdrop BEHIND the hero copy again:
+   the stage goes full-bleed over the hero, the canvas softens + fades out in a radial
+   mask so the text stays readable, and the frame chrome (crop marks, spec chips,
+   model caption) is hidden because there is no separate frame at this size. */
 @media (max-width: 1023px) {
-  .hero-model { mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
+  .hero-stage {
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-stage .hero-model {
+    inset: 14px;
+    opacity: .34;
+    -webkit-mask-image: radial-gradient(closest-side, #000 42%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 42%, transparent 100%);
+  }
+  .hero-marks,
+  .hero-chips,
+  .hero-caption { display: none; }
 }
 
 /* translucent paper band — lets the plus/minus wallpaper read through a section */

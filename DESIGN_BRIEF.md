@@ -154,6 +154,12 @@
 - **انیمیشن فشردن دکمه‌ها:** بلوک `@media (prefers-reduced-motion: no-preference)` در `app/globals.css` — `button:not(:disabled)`, `[role=button]` و لینک‌های دکمه‌ای با `scale` مستقل (بی‌تعارض با `transform`) تا `0.93`/`0.97` فشرده می‌شوند، `filter: brightness(1.07) saturate(1.05)` و برای `button`ها `box-shadow: inset 0 2px 5px rgba(0,0,0,.18)`؛ ترنزیشن با `var(--ease-spring)` در ۱۹۰ms.
 - **خروجی استاتیک:** `docs/` بعد از هر تغییر هیرو باید با `npm run build:pages` بازتولید و کامیت شود (Rev 9b یک بار بدون این کار مانده بود).
 
+### بازبینی نسخه ۱۱ب (۲۰ دسامبر ۲۰۲۶) — آبجکت در موبایل/تبلت باز پشت متن است
+
+- زیر `lg` (≤1023px) `.hero-stage` دوباره `position:absolute; inset:0` روی کل هیرو است (کلاس `hero-stage absolute inset-0 lg:inset-y-0 lg:start-[52%] lg:end-0 lg:w-auto` در `components/hero.tsx`) و پس‌زمینه‌ی کپی (که `z-10` است) قرار می‌گیرد.
+- `.hero-model` زیر `lg`: `inset:14px; opacity:.34; mask-image: radial-gradient(closest-side, #000 42%, transparent 100%)` — محو و نرم پشت متن.
+- کروم قاب (`.hero-marks` کراپ‌مارک، `.hero-chips` چیپ مشخصات، `.hero-caption` کپشن LIVE MODEL) زیر `lg` `display:none` است؛ در دسکتاپ قاب بزرگ Rev 10b سر جایش است.
+
 ### بازبینی نسخه ۱۱ (۲۰ دسامبر ۲۰۲۶) — تم روز کمی گرم‌تر (کرم روشن)
 
 - در `:root` (`app/globals.css`): `--bg: #fbf9f4`، `--bg-2: #f5f1e8`، `--surface: #fefdfa`، `--surface-2: #f3efe5`، `--bg-a88: #fbf9f4e0` (هدر شیشه‌ای)، `--paper-band: #f2ede199`؛ `themeColor` لایت در `app/layout.tsx` = `#fbf9f4`.

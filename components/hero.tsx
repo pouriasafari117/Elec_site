@@ -124,17 +124,18 @@ export function Hero() {
           {/* ---- live model frame ----
                lg: it fills the whole right side of the hero, up to the edge of the copy column
                (start-[52%] = where the 1.04fr copy column ends), top to bottom of the hero row.
-               below lg: the same frame drops under the copy as its own block. */}
-          <div className="hero-stage relative mx-auto h-[340px] w-full max-w-[620px] sm:h-[400px] lg:absolute lg:inset-y-0 lg:start-[52%] lg:end-0 lg:mx-0 lg:h-auto lg:w-auto lg:max-w-none">
+               below lg: it becomes a soft backdrop BEHIND the copy (absolute, full hero) —
+               see the (max-width: 1023px) block in app/globals.css. */}
+          <div className="hero-stage absolute inset-0 lg:inset-y-0 lg:start-[52%] lg:end-0 lg:w-auto">
             {/* corner registration marks — schematic crop marks around the live model */}
-            <div className="pointer-events-none absolute inset-2" aria-hidden="true">
+            <div className="hero-marks pointer-events-none absolute inset-2" aria-hidden="true">
               <span className="absolute start-0 top-0 h-4 w-4 border-s-2 border-t-2 border-rule-strong" />
               <span className="absolute end-0 top-0 h-4 w-4 border-e-2 border-t-2 border-rule-strong" />
               <span className="absolute bottom-0 start-0 h-4 w-4 border-b-2 border-s-2 border-rule-strong" />
               <span className="absolute bottom-0 end-0 h-4 w-4 border-b-2 border-e-2 border-rule-strong" />
             </div>
             {mounted && (
-              <div className="hero-model absolute inset-0 z-0" aria-hidden="true">
+              <div className="hero-model absolute inset-0 z-0" data-hero-model aria-hidden="true">
                 <VizObject
                   key={activeModel}
                   model={activeModel}
@@ -150,7 +151,7 @@ export function Hero() {
 
             {/* spec chips floating on the model plate */}
             {callouts.length > 0 && (
-              <div className="pointer-events-none absolute bottom-3 start-3 z-10 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-1.5" aria-hidden="true">
+              <div className="hero-chips pointer-events-none absolute bottom-3 start-3 z-10 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-1.5" aria-hidden="true">
                 {callouts.map((sp, i) => (
                   <span key={sp.label[0]}
                     className={`inline-flex items-center gap-1.5 rounded-(--r-xs) border bg-surface px-2 py-1 text-[11px] font-medium shadow-[var(--shadow-pop)] ${`sig-plate sig-plate-${cycleSignal(i)}`}`}>
@@ -163,7 +164,7 @@ export function Hero() {
             )}
 
             {/* model caption — anchored to the model column (shown only where the model has its own column) */}
-            <div className="pointer-events-none absolute start-3 top-3 z-10 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <div className="hero-caption pointer-events-none absolute start-3 top-3 z-10 flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="relative inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-live probe-dot" />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-3">
                 {t('hero.model_label')}
