@@ -123,7 +123,7 @@ export function Hero() {
 
           {/* ---- live model column: sits right next to the copy, no dead gap.
                below lg it is NOT pushed under the copy — it becomes a soft backdrop behind it ---- */}
-          <div className="hero-stage relative mx-auto h-[330px] w-full max-w-[560px] sm:h-[400px] lg:mx-0 lg:h-[540px] lg:max-w-none">
+          <div className="hero-stage relative mx-auto h-[300px] w-full max-w-[560px] sm:h-[360px] lg:mx-0 lg:h-[600px] lg:max-w-none">
             {/* corner registration marks — schematic crop marks around the live model */}
             <div className="pointer-events-none absolute inset-2 hidden lg:block" aria-hidden="true">
               <span className="absolute start-0 top-0 h-4 w-4 border-s-2 border-t-2 border-rule-strong" />

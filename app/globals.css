@@ -334,14 +334,19 @@ body::before {
     margin: 0;
     pointer-events: none;
   }
+  /* the stage is absolute here, so it gets its own breathing room (no edge clipping) */
+  .hero-stage {
+    padding: 14px;
+    box-sizing: border-box;
+  }
   .hero-stage .hero-model {
-    inset: auto;
-    top: 48%;
-    left: 50%;
-    width: min(100%, 520px);
-    height: min(100%, 520px);
-    transform: translate(-50%, -50%);
-    opacity: .42;
+    inset: 14px;
+    top: 14px;
+    left: 14px;
+    width: auto;
+    height: auto;
+    transform: none;
+    opacity: .34;
     -webkit-mask-image: radial-gradient(closest-side, #000 42%, transparent 100%);
     mask-image: radial-gradient(closest-side, #000 42%, transparent 100%);
   }
@@ -377,6 +382,36 @@ body::before {
 }
 
 /* focus */
+/* rev 10 — tactile press feedback: every clickable control dips in with a spring
+   and flashes slightly brighter, using the independent `scale` property so it never
+   fights Tailwind's transform utilities (e.g. -translate-y-1/2 on icon buttons). */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled),
+  [role="button"],
+  a[class*="bg-accent"],
+  a[class*="bg-green"],
+  a[class*="bg-surface"],
+  a[class*="border-rule"] {
+    transition: scale 190ms var(--ease-spring), filter 150ms var(--ease-out),
+                box-shadow 190ms var(--ease-out), background-color 160ms var(--ease-out),
+                border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  button:not(:disabled):active,
+  [role="button"]:active,
+  a[class*="bg-accent"]:active,
+  a[class*="bg-green"]:active {
+    scale: 0.93;
+    filter: brightness(1.07) saturate(1.05);
+  }
+  a[class*="bg-surface"]:active,
+  a[class*="border-rule"]:active {
+    scale: 0.97;
+  }
+  button:not(:disabled):active {
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18);
+  }
+}
+
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

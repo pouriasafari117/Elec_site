@@ -298,7 +298,16 @@ export function createViz(canvas: HTMLCanvasElement, model: RawPoint[], opts: Vi
 
     const cosY = Math.cos(ry), sinY = Math.sin(ry);
     const cosX = Math.cos(rx), sinX = Math.sin(rx);
-    const fitS = (Math.min(w, h) / (2.62 * R)) * objScale;
+    /* fit guard: the object is projected with perspective, so its worst-case radius is
+       R × maxPersp (≈1.45) — the old constant 2.62 assumed a tighter projection and let
+       large scales (1.34) run past the top/bottom of short canvases, clipping particles.
+       Derive the scale from the ACTUAL projected extent every frame and shrink only when
+       it would touch the edge, so every model stays whole in any container. */
+    const Rr = R * 1.15;
+    const maxPersp = fov / (fov - Rr);
+    const spritePad = 12;                    /* css px: half sprite + glow headroom */
+    const safe = (Math.min(w, h) / 2 - spritePad) / (Rr * maxPersp);
+    const fitS = Math.min((Math.min(w, h) / (2.62 * R)) * objScale, safe);
     const breath = 1 + Math.sin(t * 0.7) * 0.014;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
