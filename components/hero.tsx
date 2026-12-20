@@ -121,10 +121,11 @@ export function Hero() {
             </div>
           </div>
 
-          {/* ---- live model column: sits right next to the copy, no dead gap ---- */}
-          <div className="relative mx-auto h-[330px] w-full max-w-[560px] sm:h-[400px] lg:mx-0 lg:h-[540px] lg:max-w-none">
+          {/* ---- live model column: sits right next to the copy, no dead gap.
+               below lg it is NOT pushed under the copy — it becomes a soft backdrop behind it ---- */}
+          <div className="hero-stage relative mx-auto h-[330px] w-full max-w-[560px] sm:h-[400px] lg:mx-0 lg:h-[540px] lg:max-w-none">
             {/* corner registration marks — schematic crop marks around the live model */}
-            <div className="pointer-events-none absolute inset-2" aria-hidden="true">
+            <div className="pointer-events-none absolute inset-2 hidden lg:block" aria-hidden="true">
               <span className="absolute start-0 top-0 h-4 w-4 border-s-2 border-t-2 border-rule-strong" />
               <span className="absolute end-0 top-0 h-4 w-4 border-e-2 border-t-2 border-rule-strong" />
               <span className="absolute bottom-0 start-0 h-4 w-4 border-b-2 border-s-2 border-rule-strong" />
@@ -147,7 +148,7 @@ export function Hero() {
 
             {/* spec chips floating on the model plate */}
             {callouts.length > 0 && (
-              <div className="pointer-events-none absolute bottom-3 start-3 z-10 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-1.5" aria-hidden="true">
+              <div className="pointer-events-none absolute bottom-3 start-3 z-10 hidden max-w-[calc(100%-24px)] flex-wrap items-center gap-1.5 lg:flex" aria-hidden="true">
                 {callouts.map((sp, i) => (
                   <span key={sp.label[0]}
                     className={`inline-flex items-center gap-1.5 rounded-(--r-xs) border bg-surface px-2 py-1 text-[11px] font-medium shadow-[var(--shadow-pop)] ${`sig-plate sig-plate-${cycleSignal(i)}`}`}>
@@ -159,8 +160,8 @@ export function Hero() {
               </div>
             )}
 
-            {/* model caption — anchored to the model column */}
-            <div className="pointer-events-none absolute start-3 top-3 z-10 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            {/* model caption — anchored to the model column (shown only where the model has its own column) */}
+            <div className="pointer-events-none absolute start-3 top-3 z-10 hidden flex-wrap items-center gap-x-2.5 gap-y-1 lg:flex">
               <span className="relative inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-live probe-dot" />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-3">
                 {t('hero.model_label')}
