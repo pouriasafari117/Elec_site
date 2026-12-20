@@ -131,6 +131,15 @@
 - کپشن `LIVE MODEL` و چیپ‌های مشخصات فقط `lg:flex` هستند (در موبایل مدل نقش پس‌زمینه دارد و برچسب ندارد). گوشه‌های کراپ‌مارک هم `hidden lg:block`.
 - مقادیر قابل تنظیم: `opacity` (الان ۰٫۴۲) و `width/height` (۵۲۰px) در بلاک `@media (max-width: 1023px) { .hero-stage … }` در `app/globals.css`.
 
+### بازبینی نسخه ۹ (۲۰ دسامبر ۲۰۲۶) — عکس واقعی قطعه به‌جای مدل ذرات
+
+- در **هیرو** (`components/hero.tsx`) و **صفحه‌ی محصول** (`app/product/[mpn]/product-view.tsx`) دیگر خبری از `VizObject`/کانواس ذرات نیست؛ به‌جایش `PhotoPlate` (`components/photo-plate.tsx`) عکس واقعی `public/products/<id>.jpg` همان قطعه را نشان می‌دهد.
+- هیرو: هر رفرش یکی از ۶ قطعه‌ی `HERO_PARTS` (DMM-117, STM32F103C8T6, GRM188R71H104KA93D, WS2812B, TXO-3225-8M, ESP32-WROOM-32E) را تصادفی برمی‌دارد؛ کپشن «Part photo / تصویر قطعه» + نام + MPN در یک چیپ شیشه‌ای روی گوشه‌ی تصویر. قاب با `rounded-(--r-lg) border-rule bg-surface-2 shadow-pop`. تصویر `object-contain` است تا قطعات بلند (مولتی‌متر) بریده نشوند؛ زیر `lg` همان قاب به پس‌زمینه‌ی محو پشت متن تبدیل می‌شود.
+- صفحه‌ی محصول: قاب `aspect-[4/3]` با `PhotoPlate cover` (object-cover) پر می‌شود؛ برچسب پایین «PART PHOTO · <brand>». اسلات عکس ۷۶px گوشه حذف شد.
+- `PhotoPlate` در نبود/خطای عکس به پلیت گلیف دسته‌بندی برمی‌گردد؛ `.part-photo-in` انیمیشن ورود (fade + scale 1.04→1) است.
+- `VIZ_LABEL` و `VizObject` و `lib/viz/*` هنوز در مخزن هستند (برای کارت‌ها/برچسب‌های دیگر) ولی در هیرو و صفحه‌ی محصول استفاده نمی‌شوند.
+- اسکرین‌شات‌ها: `.arena-preview/…`؛ اسکریپت تست `/tmp/pwtest/r12.mjs` (بدون کانواس در هیرو/محصول، تصاویر p*.jpg با naturalWidth=800).
+
 ## ۵. ترنزیشن تم (لایت ↔ دارک) — سبک و روون
 
 - **روش اصلی (View Transitions API):** از نقطه‌ی کلیک، یک دایره‌ی `clip-path` روی `::view-transition-new(root)` باز می‌شود (۴۸۰ms، `cubic-bezier(.22,1,.36,1)`). فقط یک لایه‌ی GPU جابه‌جا می‌شود.

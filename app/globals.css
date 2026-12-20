@@ -310,6 +310,14 @@ body::before {
     radial-gradient(34% 46% at 4% 82%, var(--glow-yellow) 0%, transparent 72%),
     radial-gradient(26% 38% at 96% 12%, var(--glow-green) 0%, transparent 70%);
 }
+.part-photo-in { animation: part-photo-in 1.2s var(--ease-out) both; }
+@keyframes part-photo-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.sig-photo { transition: transform 1.2s var(--ease-out); }
+.sig-photo:hover { transform: scale(1.03); }
+
 .hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%); }
 @media (max-width: 1023px) {
   .hero-model { mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }

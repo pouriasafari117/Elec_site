@@ -5,9 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useApp } from '@/components/app-provider';
 import { IconArrow, IconCheck, IconDoc, IconDownload, IconMinus, IconPlus, IconWarn } from '@/components/icons';
 import { AddButton, Bread, CatGlyph, DemoTag, PartArt, Price, QtyStepper, StockBadge } from '@/components/ui';
-import { CATEGORIES, PRODUCTS, VIZ_LABEL } from '@/lib/data';
+import { PhotoPlate } from '@/components/photo-plate';
+import { CATEGORIES, PRODUCTS } from '@/lib/data';
 import { catSignal, cycleSignal, onSignal, SIGNALS, type Signal } from '@/lib/signal';
-import { VizObject } from '@/components/viz-object';
 import { useEffect, useMemo, useState } from 'react';
 import { fmtNum } from '@/lib/i18n';
 
@@ -22,8 +22,6 @@ export function ProductView({ mpn }: { mpn: string }) {
   );
 
   const [qty, setQty] = useState(() => product?.moq ?? 1);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
   useEffect(() => { if (product) setQty(product.moq); }, [product]);
 
   if (!product) {
@@ -64,9 +62,8 @@ export function ProductView({ mpn }: { mpn: string }) {
         <div>
           <div className="overflow-hidden rounded-(--r-xl) border border-rule bg-surface">
             <div className="relative aspect-[4/3] w-full">
-              {mounted && (
-                <VizObject model={product.viz} label={VIZ_LABEL[product.viz][li]} scale={1.12} className="h-full w-full" />
-              )}
+              {/* the real part photo is the hero of the product page (rev 9) — no particle model here */}
+              <PhotoPlate product={product} label={product.name[li]} cover className="h-full w-full" />
               <div className="pointer-events-none absolute inset-0 bg-schematic opacity-60" aria-hidden="true" />
               <span className="num absolute start-4 top-4 rounded-(--r-xs) border border-rule bg-surface px-2 py-1 text-[11px] text-ink-2">
                 {cat?.code} · {product.package}
@@ -75,20 +72,8 @@ export function ProductView({ mpn }: { mpn: string }) {
                 {product.mounting}
               </span>
               <span className="absolute bottom-4 start-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                {VIZ_LABEL[product.viz][li]} · {lang === 'fa' ? 'مدل زنده' : 'live model'}
+                {lang === 'fa' ? 'تصویر قطعه' : 'part photo'} · {product.brand}
               </span>
-              {/* real photo strip — the part as it ships, pinned to the plate corner */}
-              {product.photo && (
-                <div className="pointer-events-none absolute end-4 bottom-4 h-[76px] w-[76px] overflow-hidden rounded-(--r-md) border border-rule bg-surface shadow-[var(--shadow-pop)]">
-                  <img
-                    src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}${product.photo}`}
-                    alt={product.name[li]}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              )}
             </div>
 
             {/* spec callouts under the plate */}
