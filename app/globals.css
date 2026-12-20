@@ -19,11 +19,11 @@
    ============================================================ */
 
 :root {
-  /* light — bench white */
-  --bg: #ffffff;
-  --bg-2: #f5f7fa;
-  --surface: #ffffff;
-  --surface-2: #f4f6f9;
+  /* light — warm bench paper (rev 11: a step toward cream instead of pure white) */
+  --bg: #fbf9f4;
+  --bg-2: #f5f1e8;
+  --surface: #fefdfa;
+  --surface-2: #f3efe5;
   --ink: #0d1a2b;
   --ink-2: #3e4c5f;
   --ink-3: #697789;
@@ -66,7 +66,7 @@
   --live-a10: var(--green-a10);
   --live-a35: var(--green-a30);
 
-  --bg-a88: #ffffffe0;
+  --bg-a88: #fbf9f4e0;
   --ink-a30: #0d1a2b4d;
 
   /* viz tokens — blue / green / yellow / red, no amber-copper */
@@ -86,8 +86,8 @@
   --tex-dot: rgba(26, 95, 208, 0.10);
   --tex-dot-green: rgba(11, 127, 87, 0.09);
   --tex-hatch: rgba(13, 26, 43, 0.045);
-  --paper-band: #f3f6fa99;
-  --glow-blue: rgba(26, 95, 208, 0.075);
+  --paper-band: #f2ede199;
+  --glow-blue: rgba(26, 95, 208, 0.07);
   --glow-green: rgba(11, 127, 87, 0.06);
   --glow-yellow: rgba(154, 101, 0, 0.06);
   --glow-red: rgba(192, 57, 43, 0.07);
