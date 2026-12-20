@@ -7,9 +7,11 @@ import { IconArrow, IconCheck, IconTruck } from '@/components/icons';
 import { Kicker } from '@/components/ui';
 import { StatusPill } from '@/components/ui';
 
-export function OrderView({ number }: { number: string }) {
+export function OrderView({ number: routeNumber }: { number: string }) {
   const sp = useSearchParams();
   const paid = sp.get('paid') === '1';
+  /* static export only pre-renders one order number; checkout passes the real one via ?n= */
+  const number = sp.get('n') || routeNumber;
   const { t, lang } = useApp();
 
   return (

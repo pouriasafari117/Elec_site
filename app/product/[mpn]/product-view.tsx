@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useApp } from '@/components/app-provider';
 import { IconArrow, IconCheck, IconDoc, IconDownload, IconMinus, IconPlus, IconWarn } from '@/components/icons';
 import { AddButton, Bread, CatGlyph, DemoTag, PartArt, Price, QtyStepper, StockBadge } from '@/components/ui';
@@ -11,7 +12,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { fmtNum } from '@/lib/i18n';
 
 export function ProductView({ mpn }: { mpn: string }) {
-  const { t, lang } = useApp();
+  const { t, lang, addToCart } = useApp();
+  const router = useRouter();
   const li = lang === 'fa' ? 1 : 0;
 
   const product = useMemo(
@@ -75,6 +77,18 @@ export function ProductView({ mpn }: { mpn: string }) {
               <span className="absolute bottom-4 start-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
                 {VIZ_LABEL[product.viz][li]} · {lang === 'fa' ? 'مدل زنده' : 'live model'}
               </span>
+              {/* real photo strip — the part as it ships, pinned to the plate corner */}
+              {product.photo && (
+                <div className="pointer-events-none absolute end-4 bottom-4 h-[76px] w-[76px] overflow-hidden rounded-(--r-md) border border-rule bg-surface shadow-[var(--shadow-pop)]">
+                  <img
+                    src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}${product.photo}`}
+                    alt={product.name[li]}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              )}
             </div>
 
             {/* spec callouts under the plate */}
@@ -173,6 +187,16 @@ export function ProductView({ mpn }: { mpn: string }) {
               <Link href="/catalog" className="inline-flex h-12 items-center gap-2 rounded-(--r-sm) border border-rule px-4 text-[13.5px] font-medium text-ink-2 transition-colors hover:border-rule-strong hover:text-ink">
                 {t('cart.continue')}
               </Link>
+              <button type="button"
+                onClick={() => { addToCart(product.mpn, qty); router.push('/cart'); }}
+                className="inline-flex h-12 items-center rounded-(--r-sm) border border-rule px-4 text-[13.5px] font-medium text-ink-2 transition-colors hover:border-rule-strong hover:text-ink">
+                {lang === 'fa' ? 'خرید سریع' : 'Buy now'}
+              </button>
+              <button type="button"
+                onClick={() => { setQty(Math.max(product.moq, 10)); }}
+                className="inline-flex h-12 items-center rounded-(--r-sm) border border-rule px-4 text-[13.5px] font-medium text-ink-2 transition-colors hover:border-rule-strong hover:text-ink">
+                {lang === 'fa' ? 'بسته‌ی ۱۰ تایی' : 'Pack of 10'}
+              </button>
             </div>
             <p className="mt-3 flex items-center gap-2 text-[12px] text-ink-3">
               <IconCheck size={14} className="sig-green" />
@@ -244,7 +268,7 @@ function BuyButton({ mpn, qty, signal }: { mpn: string; qty: number; signal: Sig
     <button type="button"
       onClick={() => { addToCart(mpn, qty); toastWith(`${t('prod.added_toast')} · ${mpn}`); }}
       className="group inline-flex h-12 items-center gap-2 rounded-(--r-sm) px-5 text-[14px] font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
-      style={{ backgroundColor: `var(--${signal})`, color: onSignal(signal) }}>
+      style={{ backgroundColor: signal === 'yellow' ? 'var(--yellow-fill)' : `var(--${signal})`, color: onSignal(signal) }}>
       <IconPlus size={18} />
       {t('prod.add')}
       <span className="num rounded-(--r-xs) px-1.5 py-0.5 text-[11px] font-medium" style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}>

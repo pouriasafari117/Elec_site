@@ -36,7 +36,8 @@
   --yellow: #9a6500;
   --red: #c0392b;
 
-  /* semantic aliases */
+  /* solid fill behind white text — the bright yellow of dark mode is too light for white type */
+  --yellow-fill: #9a6500;
   --accent: var(--blue);
   --accent-ink: #ffffff;
   --on-color: #ffffff;
@@ -79,6 +80,17 @@
   --viz-accent: var(--blue);
 
   --grid-line: rgba(13, 26, 43, 0.06);
+  /* paper texture (rev 7) — faint plus / minus / dot / hatch pattern baked at 104px */
+  --tex-plus: rgba(13, 26, 43, 0.085);
+  --tex-minus: rgba(13, 26, 43, 0.055);
+  --tex-dot: rgba(26, 95, 208, 0.10);
+  --tex-dot-green: rgba(11, 127, 87, 0.09);
+  --tex-hatch: rgba(13, 26, 43, 0.045);
+  --paper-band: #f3f6fac0;
+  --glow-blue: rgba(26, 95, 208, 0.10);
+  --glow-green: rgba(11, 127, 87, 0.08);
+  --glow-yellow: rgba(154, 101, 0, 0.09);
+  --glow-red: rgba(192, 57, 43, 0.07);
   --shadow-pop: 0 1px 0 rgba(13,26,43,.04), 0 12px 32px -16px rgba(13,26,43,.2);
   --shadow-lift: 0 1px 0 rgba(13,26,43,.05), 0 20px 48px -22px rgba(13,26,43,.28);
 
@@ -117,6 +129,7 @@
   --yellow: #f2c14b;
   --red: #f0786a;
 
+  --yellow-fill: #a86d00;
   --accent: var(--blue);
   --accent-ink: #04101f;
   --on-color: #ffffff;
@@ -157,6 +170,16 @@
   --viz-accent: var(--blue);
 
   --grid-line: rgba(233, 238, 245, 0.055);
+  --tex-plus: rgba(233, 238, 245, 0.075);
+  --tex-minus: rgba(233, 238, 245, 0.05);
+  --tex-dot: rgba(91, 149, 255, 0.22);
+  --tex-dot-green: rgba(52, 211, 153, 0.16);
+  --tex-hatch: rgba(233, 238, 245, 0.035);
+  --paper-band: #0b1119b8;
+  --glow-blue: rgba(91, 149, 255, 0.16);
+  --glow-green: rgba(52, 211, 153, 0.10);
+  --glow-yellow: rgba(242, 193, 75, 0.10);
+  --glow-red: rgba(240, 120, 106, 0.08);
   --shadow-pop: 0 1px 0 rgba(0,0,0,.4), 0 16px 40px -18px rgba(0,0,0,.7);
   --shadow-lift: 0 1px 0 rgba(0,0,0,.45), 0 26px 60px -24px rgba(0,0,0,.85);
 
@@ -199,7 +222,11 @@
 
 /* ---------------------------------------------------------- */
 html {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M12 16h12M18 10v12' stroke='%23202a3a' stroke-opacity='.085' stroke-width='1.6'/%3E%3Cpath d='M64 20h10' stroke='%23202a3a' stroke-opacity='.055' stroke-width='1.6'/%3E%3Cpath d='M44 56h12M50 50v12' stroke='%23202a3a' stroke-opacity='.07' stroke-width='1.6'/%3E%3Cpath d='M84 62h10' stroke='%23202a3a' stroke-opacity='.05' stroke-width='1.6'/%3E%3Cpath d='M24 88h10' stroke='%23202a3a' stroke-opacity='.06' stroke-width='1.6'/%3E%3Cpath d='M84 20h4M84 96h4M8 60h4' stroke='%231a5fd0' stroke-opacity='.22' stroke-width='1.6'/%3E%3Ccircle cx='72' cy='42' r='1.5' fill='%231a5fd0' fill-opacity='.22'/%3E%3Ccircle cx='30' cy='64' r='1.4' fill='%230b7f57' fill-opacity='.22'/%3E%3Ccircle cx='92' cy='84' r='1.4' fill='%239a6500' fill-opacity='.2'/%3E%3Ccircle cx='6' cy='34' r='1.4' fill='%23c0392b' fill-opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 104px 104px;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
@@ -207,9 +234,13 @@ html {
   scroll-behavior: smooth;
 }
 html[dir="rtl"] { font-family: var(--font-ar); }
+.dark {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M12 16h12M18 10v12' stroke='%23e9eef5' stroke-opacity='.075' stroke-width='1.6'/%3E%3Cpath d='M64 20h10' stroke='%23e9eef5' stroke-opacity='.05' stroke-width='1.6'/%3E%3Cpath d='M44 56h12M50 50v12' stroke='%23e9eef5' stroke-opacity='.065' stroke-width='1.6'/%3E%3Cpath d='M84 62h10' stroke='%23e9eef5' stroke-opacity='.045' stroke-width='1.6'/%3E%3Cpath d='M24 88h10' stroke='%23e9eef5' stroke-opacity='.055' stroke-width='1.6'/%3E%3Cpath d='M84 20h4M84 96h4M8 60h4' stroke='%235b95ff' stroke-opacity='.28' stroke-width='1.6'/%3E%3Ccircle cx='72' cy='42' r='1.5' fill='%235b95ff' fill-opacity='.32'/%3E%3Ccircle cx='30' cy='64' r='1.4' fill='%2334d399' fill-opacity='.28'/%3E%3Ccircle cx='92' cy='84' r='1.4' fill='%23f2c14b' fill-opacity='.26'/%3E%3Ccircle cx='6' cy='34' r='1.4' fill='%23f0786a' fill-opacity='.24'/%3E%3C/g%3E%3C/svg%3E");
+}
 
 body {
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
@@ -241,32 +272,36 @@ body {
    (the new snapshot must already be the final theme, and the browser handles the animation) */
 .theme-vt *, .theme-vt *::before, .theme-vt *::after { transition: none !important; }
 
-/* hero: the live object bleeds to the edge behind the copy; a soft veil keeps text readable */
-.hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%); pointer-events: auto; }
-.hero-veil {
-  background:
-    radial-gradient(95% 90% at 0% 42%, var(--bg) 30%, transparent 64%),
-    linear-gradient(to bottom, var(--bg) 0%, transparent 5%, transparent 90%, var(--bg) 100%);
+/* hero (rev 7): the live object now sits in its own column next to the copy —
+   no dead gap between text and particles. The backdrop is the paper texture plus
+   two soft signal glows so the top of the page never reads as empty white. */
+.hero-backdrop {
+  background-image:
+    radial-gradient(46% 62% at 78% 30%, var(--glow-blue) 0%, transparent 70%),
+    radial-gradient(40% 52% at 96% 82%, var(--glow-yellow) 0%, transparent 72%),
+    radial-gradient(30% 42% at 4% 12%, var(--glow-green) 0%, transparent 70%);
 }
-[dir="rtl"] .hero-veil {
-  background:
-    radial-gradient(95% 90% at 100% 42%, var(--bg) 30%, transparent 64%),
-    linear-gradient(to bottom, var(--bg) 0%, transparent 5%, transparent 90%, var(--bg) 100%);
+[dir="rtl"] .hero-backdrop {
+  background-image:
+    radial-gradient(46% 62% at 22% 30%, var(--glow-blue) 0%, transparent 70%),
+    radial-gradient(40% 52% at 4% 82%, var(--glow-yellow) 0%, transparent 72%),
+    radial-gradient(30% 42% at 96% 12%, var(--glow-green) 0%, transparent 70%);
 }
+.hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%); }
 @media (max-width: 1023px) {
-  .hero-model { opacity: .5; }
-  .hero-veil {
-    background:
-      linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 34%, var(--bg) 100%);
-  }
+  .hero-model { mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
 }
-@supports not (color: color-mix(in srgb, red, blue)) {
-  @media (max-width: 1023px) {
-    .hero-veil {
-      background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 40%, transparent 70%, var(--bg) 100%);
-    }
-  }
+/* faint schematic grid lines behind the hero, fading out at the edges */
+.hero-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(85% 80% at 50% 40%, #000 30%, transparent 100%);
 }
+
+/* translucent paper band — lets the plus/minus wallpaper read through a section */
+.paper-band { background-color: var(--paper-band); }
 
 /* schematic grid background */
 .bg-schematic {

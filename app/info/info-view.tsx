@@ -30,8 +30,8 @@ const COPY: { en: Slide[]; fa: Slide[] } = {
              'Warehouse visits by appointment only — the parts counter is on the ground floor.'] },
     { id: 'about', icon: <IconArrow size={22} />, title: 'About Dala', sub: 'Parts, drawn and counted.',
       body: ['Dala is a component supply desk for people who build boards: a catalog built around part numbers, not marketing copy.',
-             'Every part is drawn on the page from its schematic role — resistor, capacitor, chip, crystal, LED, connector — instead of a stock photo.',
-             'The six live models in the header come from a particle engine that draws each part as it is used, not as it is photographed.'] },
+             'Every part carries a studio photo of the real package, with its schematic role drawn beside it as a live particle model.',
+             'The six live models in the hero come from a particle engine that draws each part as it is used, not as it is photographed.'] },
   ],
   fa: [
     { id: 'faq', icon: <IconDoc size={22} />, title: 'پرسش‌های رایج', sub: 'سفارش، موجودی و شماره‌ی فنی اینجا چطور کار می‌کند.',
@@ -54,7 +54,7 @@ const COPY: { en: Slide[]; fa: Slide[] } = {
              'بازدید انبار فقط با قرار قبلی — پیشخوان قطعات در طبقه‌ی همکف است.'] },
     { id: 'about', icon: <IconArrow size={22} />, title: 'درباره‌ی دالا', sub: 'قطعات، ترسیم‌شده و شمرده‌شده.',
       body: ['دالا یک پیشخوان تأمین قطعه برای کسانی است که برد می‌سازند: کاتالوگی حول شماره‌ی فنی، نه متن تبلیغاتی.',
-             'هر قطعه از نقش شماتیکش ترسیم می‌شود — مقاومت، خازن، تراشه، کریستال، LED، کانکتور — نه از عکس استوک.',
+             'هر قطعه عکس استودیویی بسته‌ی واقعی‌اش را دارد و نقش شماتیکش کنارش به‌شکل مدل زنده‌ی ذراتی رسم می‌شود.',
              'شش مدل زنده‌ی هدر از موتور ذراتی می‌آیند که قطعه را همان‌طور که استفاده می‌شود رسم می‌کند، نه همان‌طور که عکاسی می‌شود.'] },
   ],
 };

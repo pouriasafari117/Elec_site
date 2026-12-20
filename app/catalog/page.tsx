@@ -19,10 +19,11 @@ function CatalogInner() {
 
   const qParam = sp.get('q') ?? '';
   const catParam = sp.get('cat') as CategoryId | null;
+  const brandParam = sp.get('brand') ?? '';
 
   const [q, setQ] = useState(qParam);
   const [cats, setCats] = useState<CategoryId[]>(catParam ? [catParam] : []);
-  const [brands, setBrands] = useState<string[]>([]);
+  const [brands, setBrands] = useState<string[]>(brandParam ? [brandParam] : []);
   const [mount, setMount] = useState<'all' | 'SMD' | 'THT'>('all');
   const [inStock, setInStock] = useState(false);
   const [sort, setSort] = useState<SortKey>('new');
@@ -30,6 +31,7 @@ function CatalogInner() {
 
   useEffect(() => { setQ(qParam); }, [qParam]);
   useEffect(() => { setCats(catParam ? [catParam] : []); }, [catParam]);
+  useEffect(() => { setBrands(brandParam ? [brandParam] : []); }, [brandParam]);
 
   const toggleCat = (c: CategoryId) => setCats(prev => prev.includes(c) ? prev.filter(x => x !== c) : [...prev, c]);
   const toggleBrand = (b: string) => setBrands(prev => prev.includes(b) ? prev.filter(x => x !== b) : [...prev, b]);
@@ -147,6 +149,22 @@ function CatalogInner() {
           <p className="mt-3 max-w-[56ch] text-[15px] text-ink-2">{t('cat.sub')}</p>
         </div>
         <DemoTag />
+      </div>
+
+      {/* quick category chips — one tap to narrow the shelf */}
+      <div className="mt-6 flex flex-wrap gap-2">
+        {CATEGORIES.map((c, i) => {
+          const on = cats.includes(c.id);
+          return (
+            <button key={c.id} type="button" onClick={() => toggleCat(c.id)} aria-pressed={on}
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+                on ? `sig-plate sig-plate-${catSignal(c.id)}` : 'border-rule bg-surface text-ink-2 hover:border-rule-strong hover:text-ink'
+              }`}>
+              <CatGlyph cat={c.id} size={14} />
+              {c.name[li]}
+            </button>
+          );
+        })}
       </div>
 
       {/* search bar */}

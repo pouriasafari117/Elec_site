@@ -36,7 +36,9 @@ export default function CheckoutPage() {
     setTouched(true);
     if (!valid) return;
     clearCart();
-    router.push(`/order/DL-${new Date().getFullYear().toString().slice(2)}${String(new Date().getMonth() + 1).padStart(2, '0')}${String(new Date().getDate()).padStart(2, '0')}-0001?paid=${pay === 0 ? '1' : '0'}`);
+    const num = `DL-${new Date().getFullYear().toString().slice(2)}${String(new Date().getMonth() + 1).padStart(2, '0')}${String(new Date().getDate()).padStart(2, '0')}-0001`;
+    /* static export: the result page is pre-rendered for a fixed number, the real one rides along in the query */
+    router.push(`/order/DL-261219-0001?paid=${pay === 0 ? '1' : '0'}&n=${encodeURIComponent(num)}`);
   };
 
   if (hydrated && cartLines.length === 0) {

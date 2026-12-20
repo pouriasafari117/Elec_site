@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from './app-provider';
 import { VizObject } from './viz-object';
 import { PRODUCTS, VIZ_LABEL, type VizId } from '@/lib/data';
+import { cycleSignal } from '@/lib/signal';
 
 const HERO_MODELS: VizId[] = ['meter', 'chip', 'capacitor', 'led', 'crystal', 'board'];
 const MODEL_PART: Record<VizId, string> = {
@@ -20,7 +21,7 @@ function pickModel(): VizId {
 /* Schematic ticks: the hero's measurement rail — pure decoration, hidden from AT */
 function Rail() {
   return (
-    <div className="pointer-events-none absolute inset-y-0 end-0 hidden w-10 border-s border-rule lg:block" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-y-0 end-0 hidden w-10 border-s border-rule xl:block" aria-hidden="true">
       <div className="relative h-full">
         {Array.from({ length: 14 }).map((_, i) => (
           <span key={i} className="absolute end-0 h-px bg-rule-strong"
@@ -50,37 +51,25 @@ export function Hero() {
 
   const activeModel = model ?? 'meter';
   const activePart = PRODUCTS.find(p => p.mpn === MODEL_PART[activeModel]);
+  const li = lang === 'fa' ? 1 : 0;
+  /* three spec callouts taken from the live part — they hug the model and make the
+     hero feel wired up instead of empty (rev 7) */
+  const callouts = activePart ? activePart.specs.slice(0, 3) : [];
 
   return (
-    <section className="relative overflow-hidden border-b border-rule">
-      {/* the live object sits *behind* the copy, bleeding to the viewport edge — no frame, no card */}
-      <div className="hero-model pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-        {mounted && (
-          <VizObject
-            key={activeModel}
-            model={activeModel}
-            align={lang === 'fa' ? 'start' : 'end'}
-            density={0.88}
-            scale={1.12}
-            lighten
-            label={VIZ_LABEL[activeModel][lang === 'fa' ? 1 : 0]}
-            className="h-full w-full"
-          />
-        )}
-      </div>
+    <section className="hero-backdrop relative overflow-hidden border-b border-rule">
+      {/* faint schematic grid fading at the edges */}
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      {/* soft paper veil so the copy stays readable on top of the particles */}
-      <div className="hero-veil pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
-
-      <div className="pointer-events-none relative z-10 mx-auto max-w-[1280px] px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
-        <div className="pointer-events-none max-w-[640px]">
-          {/* copy — only interactive bits re-enable pointer events */}
-          <div className="pointer-events-none">
+      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="relative grid items-center gap-4 py-9 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-0 lg:py-14">
+          {/* ---- copy column ---- */}
+          <div className="pointer-events-none relative z-10 max-w-[620px]">
             <p className="mb-5 inline-flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.18em] text-ink-2">
               <span className="sig-quad" aria-hidden="true"><i /><i /><i /><i /></span>
               {t('hero.kicker')}
             </p>
-            <h1 className="font-display text-[clamp(46px,7.4vw,88px)] font-bold leading-[0.94] tracking-[-0.02em]">
+            <h1 className="font-display text-[clamp(46px,6.6vw,84px)] font-bold leading-[0.94] tracking-[-0.02em]">
               <span className="hero-title-grad">{t('hero.title1')}</span>
               <br />
               <span className="relative inline-block">
@@ -99,55 +88,116 @@ export function Hero() {
                 </svg>
               </span>
             </h1>
-            <p className="mt-7 max-w-[46ch] text-[16px] leading-[1.75] text-ink-2">
+            <p className="mt-7 max-w-[46ch] text-[15px] leading-[1.75] text-ink-2 sm:text-[16px]">
               {t('hero.sub')}
             </p>
-          </div>
 
-          {/* stats */}
-          <dl className="mt-9 flex flex-wrap gap-x-9 gap-y-4">
-            {[
-              { k: 18, s: '+', label: t('hero.stat_parts') },
-              { k: 11, s: '', label: t('hero.stat_brands') },
-              { k: 236, s: '', label: t('hero.stat_ship') },
-            ].map((st, i) => (
-              <div key={st.label} className="ps-3" style={{ borderInlineStartWidth: 2, borderInlineStartStyle: 'solid', borderInlineStartColor: `var(--${['blue','green','yellow'][i]})` }}>
-                <dt className="sr-only">{st.label}</dt>
-                <dd className="num ltr text-[26px] font-medium leading-none text-ink" dir="ltr">
-                  {lang === 'fa' ? st.k.toLocaleString('fa-IR') : st.k}{st.s}
-                </dd>
-                <dd className="mt-1.5 text-[12px] text-ink-3">{st.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+            {/* stats + search shortcut */}
+            <div className="mt-8 flex flex-wrap items-end gap-x-9 gap-y-5">
+              <dl className="flex flex-wrap gap-x-8 gap-y-4">
+                {[
+                  { k: 18, s: '+', label: t('hero.stat_parts') },
+                  { k: 11, s: '', label: t('hero.stat_brands') },
+                  { k: 236, s: '', label: t('hero.stat_ship') },
+                ].map((st, i) => (
+                  <div key={st.label} className="ps-3" style={{ borderInlineStartWidth: 2, borderInlineStartStyle: 'solid', borderInlineStartColor: `var(--${['blue', 'green', 'yellow'][i]})` }}>
+                    <dt className="sr-only">{st.label}</dt>
+                    <dd className="num ltr text-[24px] font-medium leading-none text-ink sm:text-[26px]" dir="ltr">
+                      {lang === 'fa' ? st.k.toLocaleString('fa-IR') : st.k}{st.s}
+                    </dd>
+                    <dd className="mt-1.5 text-[12px] text-ink-3">{st.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
-        {/* model caption + swap row — floating, no card chrome */}
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 lg:mt-12">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
-            <span className="relative inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-live probe-dot" />
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-              {t('hero.model_label')}
-            </span>
-            <span className="font-display text-[19px] font-bold leading-none text-ink">
-              {VIZ_LABEL[activeModel][lang === 'fa' ? 1 : 0]}
-            </span>
-            {activePart && (
-              <span className="mpn text-[12px] text-ink-2">· {activePart.mpn}</span>
-            )}
-            {activePart && (
-              <Link href={`/product/${activePart.mpn}/`}
-                className="shrink-0 text-[12px] font-medium text-accent transition-colors hover:underline">
-                {lang === 'fa' ? 'دیدن قطعه' : 'Open part'} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
+            <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-2.5">
+              <Link href="/catalog"
+                className="inline-flex h-11 items-center gap-2 rounded-(--r-sm) bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-all hover:brightness-110 active:scale-[0.98]">
+                {t('home.feat_all')}
+                <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
               </Link>
-            )}
-            <span className="hidden items-center gap-1.5 text-[11.5px] text-ink-3 md:inline-flex">
-              · {activePart?.package} · {activePart?.mounting} ·{' '}
-              <span className="num text-ink-2">{lang === 'fa' ? activePart?.stock.toLocaleString('fa-IR') : activePart?.stock.toLocaleString('en-US')}</span> {t('prod.stock_qty')}
-            </span>
+              <Link href="/info/about"
+                className="inline-flex h-11 items-center gap-2 rounded-(--r-sm) border border-rule bg-surface px-4 text-[13.5px] font-medium text-ink-2 transition-colors hover:border-rule-strong hover:text-ink">
+                {lang === 'fa' ? 'درباره‌ی دالا' : 'About Dala'}
+              </Link>
+            </div>
           </div>
 
+          {/* ---- live model column: sits right next to the copy, no dead gap ---- */}
+          <div className="relative mx-auto h-[330px] w-full max-w-[560px] sm:h-[400px] lg:mx-0 lg:h-[540px] lg:max-w-none">
+            {/* corner registration marks — schematic crop marks around the live model */}
+            <div className="pointer-events-none absolute inset-2" aria-hidden="true">
+              <span className="absolute start-0 top-0 h-4 w-4 border-s-2 border-t-2 border-rule-strong" />
+              <span className="absolute end-0 top-0 h-4 w-4 border-e-2 border-t-2 border-rule-strong" />
+              <span className="absolute bottom-0 start-0 h-4 w-4 border-b-2 border-s-2 border-rule-strong" />
+              <span className="absolute bottom-0 end-0 h-4 w-4 border-b-2 border-e-2 border-rule-strong" />
+            </div>
+            {mounted && (
+              <div className="hero-model absolute inset-0 z-0" aria-hidden="true">
+                <VizObject
+                  key={activeModel}
+                  model={activeModel}
+                  align="center"
+                  density={0.92}
+                  scale={1.34}
+                  lighten
+                  label={VIZ_LABEL[activeModel][li]}
+                  className="h-full w-full"
+                />
+              </div>
+            )}
+
+            {/* spec chips floating on the model plate */}
+            {callouts.length > 0 && (
+              <div className="pointer-events-none absolute bottom-3 start-3 z-10 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-1.5" aria-hidden="true">
+                {callouts.map((sp, i) => (
+                  <span key={sp.label[0]}
+                    className={`inline-flex items-center gap-1.5 rounded-(--r-xs) border bg-surface px-2 py-1 text-[11px] font-medium shadow-[var(--shadow-pop)] ${`sig-plate sig-plate-${cycleSignal(i)}`}`}>
+                    <span className={`sig-dot-${cycleSignal(i)} inline-block h-1.5 w-1.5 rounded-full`} />
+                    <span className="text-ink-2">{sp.label[li]}</span>
+                    <span className="num text-ink">{sp.value}{sp.unit ? ` ${sp.unit}` : ''}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* model caption — anchored to the model column */}
+            <div className="pointer-events-none absolute start-3 top-3 z-10 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span className="relative inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-live probe-dot" />
+              <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                {t('hero.model_label')}
+              </span>
+              <span className="font-display text-[16px] font-bold leading-none text-ink sm:text-[18px]">
+                {VIZ_LABEL[activeModel][li]}
+              </span>
+              {activePart && (
+                <span className="mpn text-[12px] text-ink-2">· {activePart.mpn}</span>
+              )}
+            </div>
+          </div>
         </div>
+
+        {/* strip of the live part's identity under the hero body */}
+        {activePart && (
+          <div className="pointer-events-auto relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule py-3.5 text-[12px] text-ink-3">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className={`sig-dot-${cycleSignal(0)} inline-block h-1.5 w-1.5 rounded-full`} />
+              <span className="mpn text-ink-2">{activePart.mpn}</span>
+              <span aria-hidden="true">·</span>
+              <span>{activePart.package}</span>
+              <span aria-hidden="true">·</span>
+              <span>{activePart.mounting}</span>
+              <span aria-hidden="true">·</span>
+              <span><span className="num text-ink-2">{lang === 'fa' ? activePart.stock.toLocaleString('fa-IR') : activePart.stock.toLocaleString('en-US')}</span> {t('prod.stock_qty')}</span>
+            </span>
+            <Link href={`/product/${activePart.mpn}/`}
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-accent transition-colors hover:underline">
+              {lang === 'fa' ? 'دیدن قطعه' : 'Open part'}
+              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
+            </Link>
+          </div>
+        )}
       </div>
       <Rail />
     </section>

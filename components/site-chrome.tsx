@@ -335,7 +335,7 @@ function Footer() {
     },
   ];
   return (
-    <footer className="mt-20 border-t border-rule bg-bg">
+    <footer className="mt-20 border-t border-rule">
       <div className="h-[3px] w-full sig-rule" aria-hidden="true" />
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div>

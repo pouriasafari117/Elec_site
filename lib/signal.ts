@@ -55,9 +55,9 @@ export function catSignal(id: CategoryId): Signal {
   return CAT_SIGNAL[id] ?? 'blue';
 }
 
-/** Readable text colour on a solid signal fill (yellow needs dark ink). */
-export function onSignal(s: Signal): string {
-  return s === 'yellow' ? '#1d1300' : 'var(--on-color)';
+/** Text colour on a solid signal fill — every signal carries white (rev 7: user asked for white on yellow too). */
+export function onSignal(_s: Signal): string {
+  return 'var(--on-color)';
 }
 
 /** Inline style for coloured text. */

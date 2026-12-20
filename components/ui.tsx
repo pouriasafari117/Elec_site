@@ -195,7 +195,7 @@ export function AddButton({ product, compact = false, index }: { product: Produc
   /* In lists, the button rotates through the four signals so no single colour dominates.
      A lone button (product page) stays blue — the primary action. */
   const sig: Signal = index === undefined ? 'blue' : cycleSignal(index);
-  const solid = sig === 'yellow' ? 'var(--yellow)' : `var(--${sig})`;
+  const solid = sig === 'yellow' ? 'var(--yellow-fill)' : `var(--${sig})`;
   return (
     <button
       type="button"
@@ -217,7 +217,7 @@ export function AddButton({ product, compact = false, index }: { product: Produc
       {disabled ? t(`prod.${product.status}`) : t('prod.add')}
       {!disabled && product.moq > 1 && (
         <span className={`num rounded-(--r-xs) px-1.5 py-0.5 text-[10.5px]`}
-          style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}>
+          style={{ backgroundColor: sig === 'yellow' ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.22)' }}>
           ×{fmtNum(product.moq, lang)}
         </span>
       )}
