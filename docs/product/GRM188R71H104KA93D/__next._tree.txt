@@ -1,6 +1,6 @@
-:HL["/Elec_site/_next/static/chunks/3qm3znho2z4yz.css","style"]
+:HL["/Elec_site/_next/static/chunks/19fz2ag_2oh0w.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"mpn","t":"d","k":"GRM188R71H104KA93D","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"product","h":96,"c":"$Q2"}]]
-0:{"b":"9kM7oRq0d4kjvmSZCE53N","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"WwK0g9sXYurm7WoCG4p3E","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

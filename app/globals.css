@@ -126,18 +126,18 @@
 :root[data-pattern="wave"] { --pat: var(--pat-wave); --pat-size: 96px 80px; }
 
 .dark {
-  /* night — pure black, surfaces lifted a step so cards still read */
+  /* night — slightly burnt navy, surfaces lifted a step so cards still read */
   /* ★ PATTERN STRENGTH for dark mode (same knob as in :root) */
   --pat-opacity: 0.36;
-  --bg: #000000;
-  --bg-2: #070a0f;
-  --surface: #0c1118;
-  --surface-2: #141b25;
+  --bg: #0b1420;
+  --bg-2: #0f1a28;
+  --surface: #12202f;
+  --surface-2: #1b2c3f;
   --ink: #e9eef5;
   --ink-2: #a7b4c4;
   --ink-3: #7b8899;
-  --rule: #1e2836;
-  --rule-strong: #2e3b4e;
+  --rule: #253749;
+  --rule-strong: #394f68;
 
   --blue: #5b95ff;
   --green: #34d399;
@@ -172,7 +172,7 @@
   --live-a10: var(--green-a10);
   --live-a35: var(--green-a30);
 
-  --bg-a88: #000000e0;
+  --bg-a88: #0b1420e0;
   --ink-a30: #00000073;
 
   --viz-ink: var(--blue);
@@ -190,7 +190,7 @@
   --tex-dot: rgba(91, 149, 255, 0.22);
   --tex-dot-green: rgba(52, 211, 153, 0.16);
   --tex-hatch: rgba(233, 238, 245, 0.035);
-  --paper-band: #0b111999;
+  --paper-band: #0e1a2899;
   --glow-blue: rgba(91, 149, 255, 0.13);
   --glow-green: rgba(52, 211, 153, 0.10);
   --glow-yellow: rgba(242, 193, 75, 0.10);
