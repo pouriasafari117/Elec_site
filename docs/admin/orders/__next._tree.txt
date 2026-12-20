@@ -1,6 +1,6 @@
-:HL["/Elec_site/_next/static/chunks/389m6x3619462.css","style"]
+:HL["/Elec_site/_next/static/chunks/14odpohk78w7h.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"orders","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"admin","h":96,"c":"$Q2"}]]
-0:{"b":"XL4K3LDCgl6N8YygzeRdw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"k0J4F6sd4pbQTbYC-c0YF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
