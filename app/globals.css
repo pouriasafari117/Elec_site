@@ -113,6 +113,9 @@
      the active one is written to <html data-pattern="…">; --pat / --pat-size follow it */
   --pat: var(--pat-traces);
   --pat-size: 160px 160px;
+  /* ★ PATTERN STRENGTH — the one number to edit: 1 = as drawn, lower = lighter, 0 = off.
+     (light theme; the dark value is further down inside .dark) */
+  --pat-opacity: 0.6;
   --pat-grid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2796%27%20viewBox%3D%270%200%2096%2096%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M0%2024H96M0%2048H96M0%2072H96M24%200V96M48%200V96M72%200V96%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.055%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M0%200H96M0%200V96%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.13%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2748%27%20r%3D%277%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.2%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M48%2038V43M48%2053V58M38%2048H43M53%2048H58%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.2%27%20stroke-width%3D%271%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%271.3%27%20fill%3D%27%231a5fd0%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2724%27%20r%3D%271.3%27%20fill%3D%27%230b7f57%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2772%27%20r%3D%271.3%27%20fill%3D%27%239a6500%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2772%27%20r%3D%271.3%27%20fill%3D%27%23c0392b%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   --pat-traces: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%2032H160%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.085%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M0%20112H24L48%2088H96L120%20112H160%27%20stroke%3D%27%231a5fd0%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M64%200V32L88%2056V104L64%20128V160%27%20stroke%3D%27%230b7f57%27%20stroke-opacity%3D%27.13%27%20stroke-width%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M136%200V160%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.055%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2732%27%20r%3D%274.2%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%27112%27%20cy%3D%2732%27%20r%3D%274.2%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2788%27%20r%3D%274.6%27%20stroke%3D%27%231a5fd0%27%20stroke-opacity%3D%27.36%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2756%27%20r%3D%274.2%27%20stroke%3D%27%230b7f57%27%20stroke-opacity%3D%27.32%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%27104%27%20r%3D%274.2%27%20stroke%3D%27%230b7f57%27%20stroke-opacity%3D%27.32%27%20stroke-width%3D%271.4%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2774%27%20width%3D%279%27%20height%3D%276%27%20rx%3D%271%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%271.2%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%27138%27%20width%3D%279%27%20height%3D%276%27%20rx%3D%271%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%271.2%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2732%27%20r%3D%272.2%27%20fill%3D%27%231a5fd0%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27112%27%20r%3D%272.2%27%20fill%3D%27%230b7f57%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27136%27%20cy%3D%2748%27%20r%3D%272%27%20fill%3D%27%239a6500%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27136%27%20cy%3D%27112%27%20r%3D%272%27%20fill%3D%27%23c0392b%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   --pat-wave: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27192%27%20height%3D%27160%27%20viewBox%3D%270%200%20192%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%2040H192M0%2080H192M0%20120H192%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.06%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M48%200V160M96%200V160M144%200V160%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.06%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M0.0%2080.0L4.8%2076.7L9.6%2073.5L14.4%2070.5L19.2%2067.7L24.0%2065.2L28.8%2063.0L33.6%2061.3L38.4%2060.0L43.2%2059.3L48.0%2059.0L52.8%2059.3L57.6%2060.0L62.4%2061.3L67.2%2063.0L72.0%2065.2L76.8%2067.7L81.6%2070.5L86.4%2073.5L91.2%2076.7L96.0%2080.0L100.8%2083.3L105.6%2086.5L110.4%2089.5L115.2%2092.3L120.0%2094.8L124.8%2097.0L129.6%2098.7L134.4%20100.0L139.2%20100.7L144.0%20101.0L148.8%20100.7L153.6%20100.0L158.4%2098.7L163.2%2097.0L168.0%2094.8L172.8%2092.3L177.6%2089.5L182.4%2086.5L187.2%2083.3L192.0%2080.0%27%20stroke%3D%27%235b95ff%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M0.0%2059.0L4.8%2059.3L9.6%2060.0L14.4%2061.3L19.2%2063.0L24.0%2065.2L28.8%2067.7L33.6%2070.5L38.4%2073.5L43.2%2076.7L48.0%2080.0L52.8%2083.3L57.6%2086.5L62.4%2089.5L67.2%2092.3L72.0%2094.8L76.8%2097.0L81.6%2098.7L86.4%20100.0L91.2%20100.7L96.0%20101.0L100.8%20100.7L105.6%20100.0L110.4%2098.7L115.2%2097.0L120.0%2094.8L124.8%2092.3L129.6%2089.5L134.4%2086.5L139.2%2083.3L144.0%2080.0L148.8%2076.7L153.6%2073.5L158.4%2070.5L163.2%2067.7L168.0%2065.2L172.8%2063.0L177.6%2061.3L182.4%2060.0L187.2%2059.3L192.0%2059.0%27%20stroke%3D%27%2334d399%27%20stroke-opacity%3D%27.14%27%20stroke-width%3D%271.4%27%20stroke-dasharray%3D%273%205%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2780%27%20r%3D%272%27%20fill%3D%27%235b95ff%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2780%27%20r%3D%271.8%27%20fill%3D%27%23f2c14b%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
@@ -124,6 +127,8 @@
 
 .dark {
   /* night — pure black, surfaces lifted a step so cards still read */
+  /* ★ PATTERN STRENGTH for dark mode (same knob as in :root) */
+  --pat-opacity: 0.72;
   --bg: #000000;
   --bg-2: #070a0f;
   --surface: #0c1118;
@@ -236,9 +241,6 @@
 /* ---------------------------------------------------------- */
 html {
   background-color: var(--bg);
-  background-image: var(--pat);
-  background-size: var(--pat-size);
-  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
@@ -252,6 +254,18 @@ body {
   color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
+}
+/* the wallpaper lives on its own fixed layer behind everything, so `--pat-opacity`
+   can fade the whole pattern in one place (see :root / .dark) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--pat);
+  background-size: var(--pat-size);
+  opacity: var(--pat-opacity);
 }
 
 /* theme switch: a GPU-only circular reveal from the toggle (View Transitions),
