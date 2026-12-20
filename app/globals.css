@@ -322,35 +322,6 @@ body::before {
 @media (max-width: 1023px) {
   .hero-model { mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
 }
-/* below lg the live model no longer drops under the copy: it moves BEHIND the hero
-   copy as a soft backdrop, so the hero keeps the compact height of the text block */
-@media (max-width: 1023px) {
-  .hero-stage {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    max-width: none;
-    height: auto;
-    margin: 0;
-    pointer-events: none;
-  }
-  /* the stage is absolute here, so it gets its own breathing room (no edge clipping) */
-  .hero-stage {
-    padding: 14px;
-    box-sizing: border-box;
-  }
-  .hero-stage .hero-model {
-    inset: 14px;
-    top: 14px;
-    left: 14px;
-    width: auto;
-    height: auto;
-    transform: none;
-    opacity: .34;
-    -webkit-mask-image: radial-gradient(closest-side, #000 42%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 42%, transparent 100%);
-  }
-}
 
 /* translucent paper band — lets the plus/minus wallpaper read through a section */
 .paper-band { background-color: var(--paper-band); }
