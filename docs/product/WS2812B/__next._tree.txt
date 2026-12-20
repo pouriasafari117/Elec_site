@@ -1,6 +1,6 @@
-:HL["/Elec_site/_next/static/chunks/436js3jcr3grj.css","style"]
+:HL["/Elec_site/_next/static/chunks/289al60_6bq57.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"mpn","t":"d","k":"WS2812B","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"product","h":96,"c":"$Q2"}]]
-0:{"b":"C2B7LYK1zL0sihjlmQiVz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"tJc_rFQmkbkDhFrU1mvRg","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
