@@ -13,6 +13,11 @@ export const T: Dict = {
   'nav.cart': ['Cart', 'سبد خرید'],
   'nav.search': ['Search parts, MPN…', 'جست‌وجوی قطعه، شماره فنی…'],
   'nav.menu': ['Menu', 'منو'],
+  'pat.label': ['Paper pattern', 'طرح کاغذ'],
+  'pat.traces': ['PCB traces', 'مسیر مسی'],
+  'pat.grid': ['Schematic grid', 'گرید شماتیک'],
+  'pat.wave': ['Signal wave', 'موج سیگنال'],
+  'pat.hint': ['Backdrop pattern — pick the one that feels right', 'طرح پس‌زمینه — هرکدام که بهتر بود همان را نگه دار'],
   'nav.close': ['Close', 'بستن'],
 
   /* hero */

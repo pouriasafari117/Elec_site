@@ -86,10 +86,10 @@
   --tex-dot: rgba(26, 95, 208, 0.10);
   --tex-dot-green: rgba(11, 127, 87, 0.09);
   --tex-hatch: rgba(13, 26, 43, 0.045);
-  --paper-band: #f3f6fac0;
-  --glow-blue: rgba(26, 95, 208, 0.10);
-  --glow-green: rgba(11, 127, 87, 0.08);
-  --glow-yellow: rgba(154, 101, 0, 0.09);
+  --paper-band: #f3f6fa99;
+  --glow-blue: rgba(26, 95, 208, 0.075);
+  --glow-green: rgba(11, 127, 87, 0.06);
+  --glow-yellow: rgba(154, 101, 0, 0.06);
   --glow-red: rgba(192, 57, 43, 0.07);
   --shadow-pop: 0 1px 0 rgba(13,26,43,.04), 0 12px 32px -16px rgba(13,26,43,.2);
   --shadow-lift: 0 1px 0 rgba(13,26,43,.05), 0 20px 48px -22px rgba(13,26,43,.28);
@@ -109,8 +109,18 @@
   --ease-spring: cubic-bezier(.34, 1.42, .64, 1);
   --dur-theme: 420ms;
 
+  /* paper pattern (rev 8) — three switchable wallpapers, default: pcb traces
+     the active one is written to <html data-pattern="…">; --pat / --pat-size follow it */
+  --pat: var(--pat-traces);
+  --pat-size: 160px 160px;
+  --pat-grid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2796%27%20viewBox%3D%270%200%2096%2096%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M0%2024H96M0%2048H96M0%2072H96M24%200V96M48%200V96M72%200V96%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.055%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M0%200H96M0%200V96%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.13%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2748%27%20r%3D%277%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.2%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M48%2038V43M48%2053V58M38%2048H43M53%2048H58%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.2%27%20stroke-width%3D%271%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%271.3%27%20fill%3D%27%231a5fd0%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2724%27%20r%3D%271.3%27%20fill%3D%27%230b7f57%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2772%27%20r%3D%271.3%27%20fill%3D%27%239a6500%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2772%27%20r%3D%271.3%27%20fill%3D%27%23c0392b%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pat-traces: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%2032H160%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.085%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M0%20112H24L48%2088H96L120%20112H160%27%20stroke%3D%27%231a5fd0%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M64%200V32L88%2056V104L64%20128V160%27%20stroke%3D%27%230b7f57%27%20stroke-opacity%3D%27.13%27%20stroke-width%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M136%200V160%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.055%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2732%27%20r%3D%274.2%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%27112%27%20cy%3D%2732%27%20r%3D%274.2%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2788%27%20r%3D%274.6%27%20stroke%3D%27%231a5fd0%27%20stroke-opacity%3D%27.36%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2756%27%20r%3D%274.2%27%20stroke%3D%27%230b7f57%27%20stroke-opacity%3D%27.32%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%27104%27%20r%3D%274.2%27%20stroke%3D%27%230b7f57%27%20stroke-opacity%3D%27.32%27%20stroke-width%3D%271.4%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2774%27%20width%3D%279%27%20height%3D%276%27%20rx%3D%271%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%271.2%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%27138%27%20width%3D%279%27%20height%3D%276%27%20rx%3D%271%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%271.2%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2732%27%20r%3D%272.2%27%20fill%3D%27%231a5fd0%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27112%27%20r%3D%272.2%27%20fill%3D%27%230b7f57%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27136%27%20cy%3D%2748%27%20r%3D%272%27%20fill%3D%27%239a6500%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27136%27%20cy%3D%27112%27%20r%3D%272%27%20fill%3D%27%23c0392b%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pat-wave: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27192%27%20height%3D%27160%27%20viewBox%3D%270%200%20192%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%2040H192M0%2080H192M0%20120H192%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.06%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M48%200V160M96%200V160M144%200V160%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.06%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M0.0%2080.0L4.8%2076.7L9.6%2073.5L14.4%2070.5L19.2%2067.7L24.0%2065.2L28.8%2063.0L33.6%2061.3L38.4%2060.0L43.2%2059.3L48.0%2059.0L52.8%2059.3L57.6%2060.0L62.4%2061.3L67.2%2063.0L72.0%2065.2L76.8%2067.7L81.6%2070.5L86.4%2073.5L91.2%2076.7L96.0%2080.0L100.8%2083.3L105.6%2086.5L110.4%2089.5L115.2%2092.3L120.0%2094.8L124.8%2097.0L129.6%2098.7L134.4%20100.0L139.2%20100.7L144.0%20101.0L148.8%20100.7L153.6%20100.0L158.4%2098.7L163.2%2097.0L168.0%2094.8L172.8%2092.3L177.6%2089.5L182.4%2086.5L187.2%2083.3L192.0%2080.0%27%20stroke%3D%27%235b95ff%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M0.0%2059.0L4.8%2059.3L9.6%2060.0L14.4%2061.3L19.2%2063.0L24.0%2065.2L28.8%2067.7L33.6%2070.5L38.4%2073.5L43.2%2076.7L48.0%2080.0L52.8%2083.3L57.6%2086.5L62.4%2089.5L67.2%2092.3L72.0%2094.8L76.8%2097.0L81.6%2098.7L86.4%20100.0L91.2%20100.7L96.0%20101.0L100.8%20100.7L105.6%20100.0L110.4%2098.7L115.2%2097.0L120.0%2094.8L124.8%2092.3L129.6%2089.5L134.4%2086.5L139.2%2083.3L144.0%2080.0L148.8%2076.7L153.6%2073.5L158.4%2070.5L163.2%2067.7L168.0%2065.2L172.8%2063.0L177.6%2061.3L182.4%2060.0L187.2%2059.3L192.0%2059.0%27%20stroke%3D%27%2334d399%27%20stroke-opacity%3D%27.14%27%20stroke-width%3D%271.4%27%20stroke-dasharray%3D%273%205%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2780%27%20r%3D%272%27%20fill%3D%27%235b95ff%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2780%27%20r%3D%271.8%27%20fill%3D%27%23f2c14b%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   color-scheme: light;
 }
+:root[data-pattern="grid"] { --pat: var(--pat-grid); --pat-size: 96px 96px; }
+:root[data-pattern="traces"] { --pat: var(--pat-traces); --pat-size: 160px 160px; }
+:root[data-pattern="wave"] { --pat: var(--pat-wave); --pat-size: 192px 160px; }
 
 .dark {
   /* night — pure black, surfaces lifted a step so cards still read */
@@ -175,14 +185,17 @@
   --tex-dot: rgba(91, 149, 255, 0.22);
   --tex-dot-green: rgba(52, 211, 153, 0.16);
   --tex-hatch: rgba(233, 238, 245, 0.035);
-  --paper-band: #0b1119b8;
-  --glow-blue: rgba(91, 149, 255, 0.16);
+  --paper-band: #0b111999;
+  --glow-blue: rgba(91, 149, 255, 0.13);
   --glow-green: rgba(52, 211, 153, 0.10);
   --glow-yellow: rgba(242, 193, 75, 0.10);
   --glow-red: rgba(240, 120, 106, 0.08);
   --shadow-pop: 0 1px 0 rgba(0,0,0,.4), 0 16px 40px -18px rgba(0,0,0,.7);
   --shadow-lift: 0 1px 0 rgba(0,0,0,.45), 0 26px 60px -24px rgba(0,0,0,.85);
 
+  --pat-grid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2796%27%20viewBox%3D%270%200%2096%2096%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27square%27%3E%3Cpath%20d%3D%27M0%2024H96M0%2048H96M0%2072H96M24%200V96M48%200V96M72%200V96%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.06%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M0%200H96M0%200V96%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.14%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2748%27%20r%3D%277%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M48%2038V43M48%2053V58M38%2048H43M53%2048H58%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%271%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%271.3%27%20fill%3D%27%235b95ff%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2724%27%20r%3D%271.3%27%20fill%3D%27%2334d399%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2772%27%20r%3D%271.3%27%20fill%3D%27%23f2c14b%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2772%27%20r%3D%271.3%27%20fill%3D%27%23f0786a%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pat-traces: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%2032H160%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.11%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M0%20112H24L48%2088H96L120%20112H160%27%20stroke%3D%27%235b95ff%27%20stroke-opacity%3D%27.26%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M64%200V32L88%2056V104L64%20128V160%27%20stroke%3D%27%2334d399%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M136%200V160%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.07%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2732%27%20r%3D%274.2%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%27112%27%20cy%3D%2732%27%20r%3D%274.2%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2788%27%20r%3D%274.6%27%20stroke%3D%27%235b95ff%27%20stroke-opacity%3D%27.36%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2756%27%20r%3D%274.2%27%20stroke%3D%27%2334d399%27%20stroke-opacity%3D%27.32%27%20stroke-width%3D%271.4%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%27104%27%20r%3D%274.2%27%20stroke%3D%27%2334d399%27%20stroke-opacity%3D%27.32%27%20stroke-width%3D%271.4%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2774%27%20width%3D%279%27%20height%3D%276%27%20rx%3D%271%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%271.2%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%27138%27%20width%3D%279%27%20height%3D%276%27%20rx%3D%271%27%20stroke%3D%27%23e9eef5%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%271.2%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2732%27%20r%3D%272.2%27%20fill%3D%27%235b95ff%27%20fill-opacity%3D%27.55%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27112%27%20r%3D%272.2%27%20fill%3D%27%2334d399%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27136%27%20cy%3D%2748%27%20r%3D%272%27%20fill%3D%27%23f2c14b%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27136%27%20cy%3D%27112%27%20r%3D%272%27%20fill%3D%27%23f0786a%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pat-wave: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27192%27%20height%3D%27160%27%20viewBox%3D%270%200%20192%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%2040H192M0%2080H192M0%20120H192%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.05%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M48%200V160M96%200V160M144%200V160%27%20stroke%3D%27%230d1a2b%27%20stroke-opacity%3D%27.05%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M0.0%2080.0L4.8%2076.7L9.6%2073.5L14.4%2070.5L19.2%2067.7L24.0%2065.2L28.8%2063.0L33.6%2061.3L38.4%2060.0L43.2%2059.3L48.0%2059.0L52.8%2059.3L57.6%2060.0L62.4%2061.3L67.2%2063.0L72.0%2065.2L76.8%2067.7L81.6%2070.5L86.4%2073.5L91.2%2076.7L96.0%2080.0L100.8%2083.3L105.6%2086.5L110.4%2089.5L115.2%2092.3L120.0%2094.8L124.8%2097.0L129.6%2098.7L134.4%20100.0L139.2%20100.7L144.0%20101.0L148.8%20100.7L153.6%20100.0L158.4%2098.7L163.2%2097.0L168.0%2094.8L172.8%2092.3L177.6%2089.5L182.4%2086.5L187.2%2083.3L192.0%2080.0%27%20stroke%3D%27%231a5fd0%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M0.0%2059.0L4.8%2059.3L9.6%2060.0L14.4%2061.3L19.2%2063.0L24.0%2065.2L28.8%2067.7L33.6%2070.5L38.4%2073.5L43.2%2076.7L48.0%2080.0L52.8%2083.3L57.6%2086.5L62.4%2089.5L67.2%2092.3L72.0%2094.8L76.8%2097.0L81.6%2098.7L86.4%20100.0L91.2%20100.7L96.0%20101.0L100.8%20100.7L105.6%20100.0L110.4%2098.7L115.2%2097.0L120.0%2094.8L124.8%2092.3L129.6%2089.5L134.4%2086.5L139.2%2083.3L144.0%2080.0L148.8%2076.7L153.6%2073.5L158.4%2070.5L163.2%2067.7L168.0%2065.2L172.8%2063.0L177.6%2061.3L182.4%2060.0L187.2%2059.3L192.0%2059.0%27%20stroke%3D%27%230b7f57%27%20stroke-opacity%3D%27.10%27%20stroke-width%3D%271.4%27%20stroke-dasharray%3D%273%205%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2780%27%20r%3D%272%27%20fill%3D%27%231a5fd0%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2780%27%20r%3D%271.8%27%20fill%3D%27%239a6500%27%20fill-opacity%3D%27.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   color-scheme: dark;
 }
 
@@ -223,9 +236,8 @@
 /* ---------------------------------------------------------- */
 html {
   background-color: var(--bg);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M12 16h12M18 10v12' stroke='%23202a3a' stroke-opacity='.085' stroke-width='1.6'/%3E%3Cpath d='M64 20h10' stroke='%23202a3a' stroke-opacity='.055' stroke-width='1.6'/%3E%3Cpath d='M44 56h12M50 50v12' stroke='%23202a3a' stroke-opacity='.07' stroke-width='1.6'/%3E%3Cpath d='M84 62h10' stroke='%23202a3a' stroke-opacity='.05' stroke-width='1.6'/%3E%3Cpath d='M24 88h10' stroke='%23202a3a' stroke-opacity='.06' stroke-width='1.6'/%3E%3Cpath d='M84 20h4M84 96h4M8 60h4' stroke='%231a5fd0' stroke-opacity='.22' stroke-width='1.6'/%3E%3Ccircle cx='72' cy='42' r='1.5' fill='%231a5fd0' fill-opacity='.22'/%3E%3Ccircle cx='30' cy='64' r='1.4' fill='%230b7f57' fill-opacity='.22'/%3E%3Ccircle cx='92' cy='84' r='1.4' fill='%239a6500' fill-opacity='.2'/%3E%3Ccircle cx='6' cy='34' r='1.4' fill='%23c0392b' fill-opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 104px 104px;
+  background-image: var(--pat);
+  background-size: var(--pat-size);
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-ui);
@@ -234,10 +246,6 @@ html {
   scroll-behavior: smooth;
 }
 html[dir="rtl"] { font-family: var(--font-ar); }
-.dark {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M12 16h12M18 10v12' stroke='%23e9eef5' stroke-opacity='.075' stroke-width='1.6'/%3E%3Cpath d='M64 20h10' stroke='%23e9eef5' stroke-opacity='.05' stroke-width='1.6'/%3E%3Cpath d='M44 56h12M50 50v12' stroke='%23e9eef5' stroke-opacity='.065' stroke-width='1.6'/%3E%3Cpath d='M84 62h10' stroke='%23e9eef5' stroke-opacity='.045' stroke-width='1.6'/%3E%3Cpath d='M24 88h10' stroke='%23e9eef5' stroke-opacity='.055' stroke-width='1.6'/%3E%3Cpath d='M84 20h4M84 96h4M8 60h4' stroke='%235b95ff' stroke-opacity='.28' stroke-width='1.6'/%3E%3Ccircle cx='72' cy='42' r='1.5' fill='%235b95ff' fill-opacity='.32'/%3E%3Ccircle cx='30' cy='64' r='1.4' fill='%2334d399' fill-opacity='.28'/%3E%3Ccircle cx='92' cy='84' r='1.4' fill='%23f2c14b' fill-opacity='.26'/%3E%3Ccircle cx='6' cy='34' r='1.4' fill='%23f0786a' fill-opacity='.24'/%3E%3C/g%3E%3C/svg%3E");
-}
 
 body {
   background: transparent;
@@ -275,29 +283,22 @@ body {
 /* hero (rev 7): the live object now sits in its own column next to the copy —
    no dead gap between text and particles. The backdrop is the paper texture plus
    two soft signal glows so the top of the page never reads as empty white. */
+/* hero: only soft signal glows on top of the wallpaper (rev 8 — no extra grid) */
 .hero-backdrop {
   background-image:
-    radial-gradient(46% 62% at 78% 30%, var(--glow-blue) 0%, transparent 70%),
-    radial-gradient(40% 52% at 96% 82%, var(--glow-yellow) 0%, transparent 72%),
-    radial-gradient(30% 42% at 4% 12%, var(--glow-green) 0%, transparent 70%);
+    radial-gradient(40% 56% at 78% 30%, var(--glow-blue) 0%, transparent 70%),
+    radial-gradient(34% 46% at 96% 82%, var(--glow-yellow) 0%, transparent 72%),
+    radial-gradient(26% 38% at 4% 12%, var(--glow-green) 0%, transparent 70%);
 }
 [dir="rtl"] .hero-backdrop {
   background-image:
-    radial-gradient(46% 62% at 22% 30%, var(--glow-blue) 0%, transparent 70%),
-    radial-gradient(40% 52% at 4% 82%, var(--glow-yellow) 0%, transparent 72%),
-    radial-gradient(30% 42% at 96% 12%, var(--glow-green) 0%, transparent 70%);
+    radial-gradient(40% 56% at 22% 30%, var(--glow-blue) 0%, transparent 70%),
+    radial-gradient(34% 46% at 4% 82%, var(--glow-yellow) 0%, transparent 72%),
+    radial-gradient(26% 38% at 96% 12%, var(--glow-green) 0%, transparent 70%);
 }
 .hero-model { mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%); }
 @media (max-width: 1023px) {
   .hero-model { mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
-}
-/* faint schematic grid lines behind the hero, fading out at the edges */
-.hero-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(85% 80% at 50% 40%, #000 30%, transparent 100%);
 }
 
 /* translucent paper band — lets the plus/minus wallpaper read through a section */

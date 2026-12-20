@@ -58,9 +58,6 @@ export function Hero() {
 
   return (
     <section className="hero-backdrop relative overflow-hidden border-b border-rule">
-      {/* faint schematic grid fading at the edges */}
-      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-
       <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="relative grid items-center gap-4 py-9 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-0 lg:py-14">
           {/* ---- copy column ---- */}

@@ -6,6 +6,8 @@ import { DEFAULT_LANG, makeT, type Lang } from '@/lib/i18n';
 import { PRODUCTS, type Product } from '@/lib/data';
 
 type Theme = 'light' | 'dark';
+export type PaperPattern = 'grid' | 'traces' | 'wave';
+export const PATTERNS: PaperPattern[] = ['traces', 'grid', 'wave'];
 
 interface CartLine { mpn: string; qty: number }
 
@@ -15,6 +17,8 @@ interface AppCtx {
   t: (k: string) => string;
   theme: Theme;
   toggleTheme: (origin?: { x: number; y: number }) => void;
+  pattern: PaperPattern;
+  setPattern: (p: PaperPattern) => void;
   cart: CartLine[];
   addToCart: (mpn: string, qty: number) => void;
   setQty: (mpn: string, qty: number) => void;
@@ -49,6 +53,7 @@ function readStore<T>(key: string, fallback: T): T {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
   const [theme, setTheme] = useState<Theme>('light');
+  const [pattern, setPatternState] = useState<PaperPattern>('traces');
   const [cart, setCart] = useState<CartLine[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
@@ -63,8 +68,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const nextLang: Lang = savedLang === 'fa' || savedLang === 'en' ? savedLang : DEFAULT_LANG;
     const nextTheme: Theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (sysDark ? 'dark' : 'light');
     const savedCart = readStore<CartLine[]>('dala:cart', []);
+    const savedPat = readStore<PaperPattern | null>('dala:pattern', null);
     setLangState(nextLang);
     setTheme(nextTheme);
+    if (savedPat === 'grid' || savedPat === 'traces' || savedPat === 'wave') setPatternState(savedPat);
     setCart(Array.isArray(savedCart) ? savedCart : []);
     setHydrated(true);
   }, []);
@@ -85,6 +92,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     /* particles redraw after the old view-transition snapshot fades */
     window.dispatchEvent(new CustomEvent('dala:theme', { detail: theme }));
   }, [lang, theme, hydrated]);
+
+  /* paper pattern → attribute on <html>; CSS picks the matching --pat tile */
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.dataset.pattern = pattern;
+    try { window.localStorage.setItem('dala:pattern', JSON.stringify(pattern)); } catch { /* ignore */ }
+  }, [pattern, hydrated]);
+
+  const setPattern = useCallback((p: PaperPattern) => setPatternState(p), []);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -216,6 +232,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const value: AppCtx = {
     lang, setLang: setLangState, t,
     theme, toggleTheme,
+    pattern, setPattern,
     cart, addToCart, setQty, removeFromCart, clearCart, cartCount, cartLines, cartSubtotal,
     hydrated, toast, toastWith,
   };

@@ -7,7 +7,7 @@ import { useApp } from './app-provider';
 import {
   IconCart, IconClose, IconMenu, IconArrow, Logo,
 } from './icons';
-import { LangToggle, ThemeToggle } from './toggles';
+import { LangToggle, PatternToggle, ThemeToggle } from './toggles';
 import { CATEGORIES, PRODUCTS } from '@/lib/data';
 import { catSignal, cycleSignal } from '@/lib/signal';
 
@@ -78,7 +78,7 @@ function Header() {
         className="sticky top-0 z-50 border-b border-rule transition-[background-color,border-color,backdrop-filter] duration-300"
         style={scrolled ? { backgroundColor: 'var(--bg-a88)', viewTransitionName: 'none' } : { viewTransitionName: 'none' }}
       >
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
           <Link href="/" className="group flex items-center gap-2.5 text-ink" aria-label="Dala home">
             <span className="text-ink transition-transform duration-500 group-hover:rotate-[-8deg]">
               <Logo size={30} />
@@ -86,7 +86,7 @@ function Header() {
             <span className="font-display text-[22px] font-bold leading-none tracking-[-0.01em]">
               Dala
             </span>
-            <span className="sig-quad mt-0.5" aria-hidden="true"><i /><i /><i /><i /></span>
+            <span className="sig-quad mt-0.5 hidden sm:inline-grid" aria-hidden="true"><i /><i /><i /><i /></span>
             <span className="mt-0.5 hidden text-[11px] font-medium uppercase tracking-[0.16em] text-ink-3 sm:inline">
               {lang === 'fa' ? 'دالا' : 'schematic supply'}
             </span>
@@ -172,6 +172,7 @@ function Header() {
           </form>
 
           <div className="ms-auto flex items-center gap-1.5 md:ms-2">
+            <PatternToggle />
             <LangToggle />
             <ThemeToggle />
             <Link

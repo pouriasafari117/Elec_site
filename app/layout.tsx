@@ -37,6 +37,8 @@ const bootScript = `
     e.dataset.theme=t;e.classList.toggle('dark',t==='dark');e.classList.toggle('light',t==='light');
     var l=JSON.parse(localStorage.getItem('dala:lang')||'null');
     if(l==='fa'){e.lang='fa';e.dir='rtl';}else{e.lang=l||'en';e.dir='ltr';}
+    var p=JSON.parse(localStorage.getItem('dala:pattern')||'null');
+    e.dataset.pattern=(p==='grid'||p==='traces'||p==='wave')?p:'traces';
   }catch(_){}
 })();
 `;
