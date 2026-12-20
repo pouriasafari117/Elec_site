@@ -3,16 +3,19 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from './app-provider';
-import { PRODUCTS } from '@/lib/data';
+import { VizObject } from './viz-object';
+import { PRODUCTS, VIZ_LABEL, type VizId } from '@/lib/data';
 import { cycleSignal } from '@/lib/signal';
-import { PhotoPlate } from './photo-plate';
 
-/* Rev 9 — the hero shows the real photo of a part, picked fresh on every load. */
-const HERO_PARTS = ['DMM-117', 'STM32F103C8T6', 'GRM188R71H104KA93D', 'WS2812B', 'TXO-3225-8M', 'ESP32-WROOM-32E'];
-const HERO_MPNS = PRODUCTS.filter(p => HERO_PARTS.includes(p.mpn) && p.photo).map(p => p.mpn);
+const HERO_MODELS: VizId[] = ['meter', 'chip', 'capacitor', 'led', 'crystal', 'board'];
+const MODEL_PART: Record<VizId, string> = {
+  meter: 'DMM-117', chip: 'STM32F103C8T6', capacitor: 'GRM188R71H104KA93D',
+  led: 'WS2812B', crystal: 'TXO-3225-8M', board: 'ESP32-WROOM-32E',
+};
 
-function pickModel(): string {
-  return HERO_MPNS[Math.floor(Math.random() * HERO_MPNS.length)] ?? PRODUCTS[0].mpn;
+/* A fresh pick on every reload — the hero never opens with the same object twice in a row. */
+function pickModel(): VizId {
+  return HERO_MODELS[Math.floor(Math.random() * HERO_MODELS.length)];
 }
 
 /* Schematic ticks: the hero's measurement rail — pure decoration, hidden from AT */
@@ -34,16 +37,20 @@ function Rail() {
 
 export function Hero() {
   const { t, lang } = useApp();
-  const [mpn, setMpn] = useState<string | null>(null);
-  /* random hero part per load; keep the same one while the language toggles */
-  const pickRef = useRef<string | null>(null);
+  const [model, setModel] = useState<VizId | null>(null);
+  const [mounted, setMounted] = useState(false);
+  /* random hero object per load; keep the same one while the language toggles (the
+     canvas re-mounts for the LTR/RTL align swap, so re-picking would feel like a glitch) */
+  const pickRef = useRef<VizId | null>(null);
 
   useEffect(() => {
     if (!pickRef.current) pickRef.current = pickModel();
-    setMpn(pickRef.current);
+    setModel(pickRef.current);
+    setMounted(true);
   }, []);
 
-  const activePart = PRODUCTS.find(p => p.mpn === (mpn ?? HERO_PARTS[0]));
+  const activeModel = model ?? 'meter';
+  const activePart = PRODUCTS.find(p => p.mpn === MODEL_PART[activeModel]);
   const li = lang === 'fa' ? 1 : 0;
   /* three spec callouts taken from the live part — they hug the model and make the
      hero feel wired up instead of empty (rev 7) */
@@ -124,12 +131,16 @@ export function Hero() {
               <span className="absolute bottom-0 start-0 h-4 w-4 border-b-2 border-s-2 border-rule-strong" />
               <span className="absolute bottom-0 end-0 h-4 w-4 border-b-2 border-e-2 border-rule-strong" />
             </div>
-            {activePart && (
-              <div className="hero-model sig-photo absolute inset-0 z-0 overflow-hidden rounded-(--r-lg) border border-rule bg-surface-2 shadow-[var(--shadow-pop)]">
-                <PhotoPlate
-                  key={activePart.mpn}
-                  product={activePart}
-                  label={activePart.name[li]}
+            {mounted && (
+              <div className="hero-model absolute inset-0 z-0" aria-hidden="true">
+                <VizObject
+                  key={activeModel}
+                  model={activeModel}
+                  align="center"
+                  density={0.92}
+                  scale={1.34}
+                  lighten
+                  label={VIZ_LABEL[activeModel][li]}
                   className="h-full w-full"
                 />
               </div>
@@ -150,13 +161,13 @@ export function Hero() {
             )}
 
             {/* model caption — anchored to the model column (shown only where the model has its own column) */}
-            <div className="pointer-events-none absolute start-3 top-3 z-10 hidden flex-wrap items-center gap-x-2.5 gap-y-1 rounded-(--r-xs) border border-rule bg-surface px-2.5 py-1.5 shadow-[var(--shadow-pop)] lg:flex">
+            <div className="pointer-events-none absolute start-3 top-3 z-10 hidden flex-wrap items-center gap-x-2.5 gap-y-1 lg:flex">
               <span className="relative inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-live probe-dot" />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                {lang === 'fa' ? 'تصویر قطعه' : 'Part photo'}
+                {t('hero.model_label')}
               </span>
               <span className="font-display text-[16px] font-bold leading-none text-ink sm:text-[18px]">
-                {activePart ? activePart.name[li] : ''}
+                {VIZ_LABEL[activeModel][li]}
               </span>
               {activePart && (
                 <span className="mpn text-[12px] text-ink-2">· {activePart.mpn}</span>
