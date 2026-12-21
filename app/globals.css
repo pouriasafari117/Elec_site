@@ -15,29 +15,29 @@
      green — stock, live data, success
      yellow— ratings, notes, pending work
      red   — errors, destructive actions, out-of-stock
-   Backgrounds are pure white by day and pure black by night.
+   Backgrounds are warm cream paper by day and burnt navy by night.
    ============================================================ */
 
 :root {
-  /* light — warm bench paper (rev 11: a step toward cream instead of pure white) */
-  --bg: #fbf9f4;
-  --bg-2: #f5f1e8;
-  --surface: #fefdfa;
-  --surface-2: #f3efe5;
+  /* light — cream bench paper (rev 11c: visibly cream, no more white) */
+  --bg: #f6eedc;
+  --bg-2: #eee4cf;
+  --surface: #fcf7e9;
+  --surface-2: #f3ead6;
   --ink: #0d1a2b;
   --ink-2: #3e4c5f;
-  --ink-3: #697789;
-  --rule: #c3cddb;
-  --rule-strong: #9fadc0;
+  --ink-3: #5d6a7b;
+  --rule: #c9bfa7;
+  --rule-strong: #a89c82;
 
   /* the four signal colours (light) */
   --blue: #1a5fd0;
-  --green: #0b7f57;
-  --yellow: #9a6500;
+  --green: #0a7652;
+  --yellow: #8e5c00;
   --red: #c0392b;
 
   /* solid fill behind white text — the bright yellow of dark mode is too light for white type */
-  --yellow-fill: #9a6500;
+  --yellow-fill: #8e5c00;
   --accent: var(--blue);
   --accent-ink: #ffffff;
   --on-color: #ffffff;
@@ -52,10 +52,10 @@
   /* tinted fills + borders (static hex-with-alpha so older engines still render) */
   --blue-a10: #1a5fd01a;
   --blue-a30: #1a5fd04d;
-  --green-a10: #0b7f571a;
-  --green-a30: #0b7f574d;
-  --yellow-a10: #9a65001a;
-  --yellow-a35: #9a650059;
+  --green-a10: #0a76521a;
+  --green-a30: #0a76524d;
+  --yellow-a10: #8e5c001a;
+  --yellow-a35: #8e5c0059;
   --red-a10: #c0392b1a;
   --red-a30: #c0392b4d;
   --accent-a30: #1a5fd04d;
@@ -66,7 +66,7 @@
   --live-a10: var(--green-a10);
   --live-a35: var(--green-a30);
 
-  --bg-a88: #fbf9f4e0;
+  --bg-a88: #f6eedce0;
   --ink-a30: #0d1a2b4d;
 
   /* viz tokens — blue / green / yellow / red, no amber-copper */
@@ -86,7 +86,7 @@
   --tex-dot: rgba(26, 95, 208, 0.10);
   --tex-dot-green: rgba(11, 127, 87, 0.09);
   --tex-hatch: rgba(13, 26, 43, 0.045);
-  --paper-band: #f2ede199;
+  --paper-band: #efe5cf99;
   --glow-blue: rgba(26, 95, 208, 0.07);
   --glow-green: rgba(11, 127, 87, 0.06);
   --glow-yellow: rgba(154, 101, 0, 0.06);
