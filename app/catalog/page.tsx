@@ -275,20 +275,24 @@ function CatalogInner() {
           ) : (
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((p, i) => (
-                <article key={p.id} className="group flex flex-col rounded-(--r-lg) border border-rule bg-surface p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-rule-strong">
-                  <div className="relative">
+                <article key={p.id} className="group relative flex flex-col rounded-(--r-lg) border border-rule bg-surface p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-rule-strong focus-within:border-rule-strong">
+                  {/* whole card is the link (rev 14): stretched overlay under the Add button */}
+                  <Link
+                    href={`/product/${p.mpn}/`}
+                    aria-label={p.mpn}
+                    className="absolute inset-0 z-0 rounded-(--r-lg) focus-visible:outline-offset-4"
+                  />
+                  <div className="pointer-events-none relative z-0">
                     <PartArt product={p} />
                     <span className="num absolute end-2.5 top-2.5 hidden" aria-hidden="true" />
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 px-0.5">
+                  <div className="pointer-events-none relative z-0 mt-3 flex items-center justify-between gap-2 px-0.5">
                     <span className={`num text-[11px] sig-${cycleSignal(i)}`}>{String(i + 1).padStart(2, '0')}</span>
                     <StockBadge product={p} />
                   </div>
-                  <div className="mt-1.5 flex-1 px-0.5">
-                    <Link href={`/product/${p.mpn}/`} className="block">
-                      <p className={`mpn text-[12.5px] font-medium sig-${catSignal(p.category)} transition-opacity hover:underline`}>{p.mpn}</p>
-                      <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{p.name[li]}</h3>
-                    </Link>
+                  <div className="pointer-events-none relative z-0 mt-1.5 flex-1 px-0.5">
+                    <p className={`mpn text-[12.5px] font-medium sig-${catSignal(p.category)}`}>{p.mpn}</p>
+                    <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{p.name[li]}</h3>
                     <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink-2">{p.brief[li]}</p>
                     <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-rule pt-2.5 text-[11.5px]">
                       {p.specs.slice(0, 2).map(sp => (
@@ -299,14 +303,16 @@ function CatalogInner() {
                       ))}
                     </dl>
                   </div>
-                  <div className="mt-4 flex items-end justify-between gap-2 border-t border-rule px-0.5 pt-3">
+                  <div className="pointer-events-none relative z-10 mt-4 flex items-end justify-between gap-2 border-t border-rule px-0.5 pt-3">
                     <div>
                       <Price value={p.price} />
                       <p className="mt-0.5 text-[11px] text-ink-3">
                         {t('prod.moq')}: <span className="num">{lang === 'fa' ? p.moq.toLocaleString('fa-IR') : p.moq}</span>
                       </p>
                     </div>
-                    <AddButton product={p} compact index={i} />
+                    <span className="pointer-events-auto">
+                      <AddButton product={p} compact index={i} />
+                    </span>
                   </div>
                 </article>
               ))}

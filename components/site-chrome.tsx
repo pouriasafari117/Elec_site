@@ -131,7 +131,7 @@ function Header() {
               <button
                 type="submit"
                 aria-label={t('hero.search_btn')}
-                className="absolute end-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-(--r-xs) bg-accent text-accent-ink transition-all hover:brightness-110 active:scale-95"
+                className="absolute end-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-[9px] bg-accent text-accent-ink transition-all before:absolute before:-inset-2 before:content-[''] hover:brightness-110 active:scale-95"
               >
                 <IconArrow size={15} className="rtl:-scale-x-100" />
               </button>
@@ -250,7 +250,7 @@ function Header() {
               <button
                 type="submit"
                 aria-label={t('hero.search_btn')}
-                className="absolute end-1 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-(--r-xs) bg-accent text-accent-ink"
+                className="absolute end-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-[10px] bg-accent text-accent-ink before:absolute before:-inset-2 before:content-['']"
               >
                 <IconArrow size={16} className="rtl:-scale-x-100" />
               </button>

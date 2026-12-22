@@ -232,16 +232,23 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
   const sig = catSignal(product.category);
   return (
     <article
-      className="group relative flex flex-col rounded-(--r-lg) border border-rule bg-surface p-3 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-rule-strong"
+      className="group relative flex flex-col rounded-(--r-lg) border border-rule bg-surface p-3 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-rule-strong focus-within:border-rule-strong"
     >
-      <Link href={`/product/${product.mpn}/`} className="block" aria-label={product.mpn}>
+      {/* whole card is the link: a stretched overlay sits under the Add button (z-10),
+          so clicking anywhere on the card opens the product page — rev 14 */}
+      <Link
+        href={`/product/${product.mpn}/`}
+        aria-label={product.mpn}
+        className="absolute inset-0 z-0 rounded-(--r-lg) focus-visible:outline-offset-4"
+      />
+      <div className="pointer-events-none relative z-0">
         <PartArt product={product} />
-      </Link>
-      <div className="flex items-center justify-between gap-2 px-1.5 pt-3">
+      </div>
+      <div className="pointer-events-none relative z-0 flex items-center justify-between gap-2 px-1.5 pt-3">
         <span className={`num text-[12px] sig-${cycleSignal(index)}`}>{String(index + 1).padStart(2, '0')}</span>
         <StockBadge product={product} />
       </div>
-      <div className="mt-1.5 px-1.5">
+      <div className="pointer-events-none relative z-0 mt-1.5 px-1.5">
         <p className={`mpn text-[13px] font-medium sig-${sig}`}>{product.mpn}</p>
         <h3 className="mt-1 text-[15px] font-semibold leading-snug text-ink">
           {product.name[lang === 'fa' ? 1 : 0]}
@@ -250,7 +257,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           {product.brief[lang === 'fa' ? 1 : 0]}
         </p>
       </div>
-      <div className="mt-auto flex items-end justify-between gap-2 px-1.5 pt-4">
+      <div className="pointer-events-none relative z-10 mt-auto flex items-end justify-between gap-2 px-1.5 pt-4">
         <div>
           <Price value={product.price} />
           {product.moq > 1 && (
@@ -259,7 +266,9 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             </p>
           )}
         </div>
-        <AddButton product={product} compact index={index} />
+        <span className="pointer-events-auto">
+          <AddButton product={product} compact index={index} />
+        </span>
       </div>
     </article>
   );

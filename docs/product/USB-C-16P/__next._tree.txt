@@ -1,6 +1,6 @@
-:HL["/Elec_site/_next/static/chunks/3v7e9as39us2a.css","style"]
+:HL["/Elec_site/_next/static/chunks/0_h7z_lwl0q1h.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"mpn","t":"d","k":"USB-C-16P","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"product","h":96,"c":"$Q2"}]]
-0:{"b":"KRcCumKeiT0i7tQ59562m","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"tYkFm0DQ2sNDrwJ2jJOw7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
