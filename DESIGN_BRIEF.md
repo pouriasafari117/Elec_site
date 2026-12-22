@@ -154,6 +154,12 @@
 - **انیمیشن فشردن دکمه‌ها:** بلوک `@media (prefers-reduced-motion: no-preference)` در `app/globals.css` — `button:not(:disabled)`, `[role=button]` و لینک‌های دکمه‌ای با `scale` مستقل (بی‌تعارض با `transform`) تا `0.93`/`0.97` فشرده می‌شوند، `filter: brightness(1.07) saturate(1.05)` و برای `button`ها `box-shadow: inset 0 2px 5px rgba(0,0,0,.18)`؛ ترنزیشن با `var(--ease-spring)` در ۱۹۰ms.
 - **خروجی استاتیک:** `docs/` بعد از هر تغییر هیرو باید با `npm run build:pages` بازتولید و کامیت شود (Rev 9b یک بار بدون این کار مانده بود).
 
+### بازبینی نسخه ۱۳ (۲۰ دسامبر ۲۰۲۶) — گوشه‌های نرم‌تر و دکمه‌های برجسته‌تر
+
+- **رادیوس‌ها یک پله نرم‌تر** (`:root`): `--r-xs: 8px` (از ۶)، `--r-sm: 15px` (از ۱۲ — رادیوس همه‌ی دکمه‌ها و اینپوت‌ها)، `--r-md: 20px` (از ۱۸). `--r-lg`/`--r-xl` دست‌نخورده (کارت‌ها).
+- **توکن‌های برجستگی دکمه:** `--shadow-btn` (های‌لایت ۱px بالای دکمه + سایه‌ی نرم زیر) و `--shadow-btn-hover` (کمی بلندتر در هاور) در هر دو تم؛ در شب با آلفای درست.
+- بلوک `@media (prefers-reduced-motion: no-preference)` بعد از فشردن دکمه‌ها: `button:not(:disabled)`، `a.bg-accent`، `a.bg-green`، `a.bg-surface.inline-flex` و لینک‌های `border-rule` با `rounded-(--r-sm)` سایه‌ی `--shadow-btn` می‌گیرند؛ در `:hover` سایه‌ی `--shadow-btn-hover` و در `:active` سایه به `inset` (فرورفتن) برمی‌گردد — هم‌راستا با انیمیشن فشردن Rev 10.
+
 ### بازبینی نسخه ۱۲ (۲۰ دسامبر ۲۰۲۶) — اکسنت روز نارنجی شد (نه آبی)
 
 - **پالت اصلی دست‌نخورده:** چهار رنگ سیگنال (`--blue`, `--green`, `--yellow`, `--red`) در روز و شب همان‌ها هستند.
