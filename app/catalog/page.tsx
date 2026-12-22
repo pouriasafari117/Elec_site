@@ -101,7 +101,7 @@ function CatalogInner() {
             return (
               <button key={b.id} type="button" onClick={() => toggleBrand(b.name)} aria-pressed={on}
                 className={`flex w-full items-center gap-2.5 rounded-(--r-sm) px-2.5 py-1.5 text-start text-[13.5px] transition-colors ${on ? 'sig-plate sig-plate-blue' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'}`}>
-                <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-(--r-xs) border ${on ? 'border-blue bg-blue text-white' : 'border-rule-strong'}`}>
+                <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-(--r-xs) border ${on ? 'border-accent bg-accent text-accent-ink' : 'border-rule-strong'}`}>
                   {on && <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M2 6.5l2.5 2.5L10 3" /></svg>}
                 </span>
                 <span className="flex-1 truncate">{b.name}</span>
@@ -216,7 +216,7 @@ function CatalogInner() {
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => setOpenFilters(true)}
                 className="inline-flex h-9 items-center gap-2 rounded-(--r-sm) border border-rule bg-surface px-3 text-[12.5px] font-medium text-ink-2 lg:hidden">
-                {t('cat.filters')}{activeCount > 0 && <span className="num grid h-4 min-w-4 place-items-center rounded-full bg-blue px-1 text-[10px] text-white">{activeCount}</span>}
+                {t('cat.filters')}{activeCount > 0 && <span className="num grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] text-accent-ink">{activeCount}</span>}
               </button>
               <label className="flex items-center gap-2 text-[12.5px] text-ink-3">
                 <span className="hidden sm:inline">{t('cat.sort')}</span>

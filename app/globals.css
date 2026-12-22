@@ -38,11 +38,13 @@
 
   /* solid fill behind white text — the bright yellow of dark mode is too light for white type */
   --yellow-fill: #8e5c00;
-  --accent: var(--blue);
+  /* rev 12: day-time action accent is ORANGE, not blue — buttons, cart badge, toggles,
+     links and focus rings. The four signal colours stay untouched. */
+  --accent: #c25400;
   --accent-ink: #ffffff;
   --on-color: #ffffff;
   --accent-chip: rgba(255, 255, 255, 0.22);
-  --accent-soft: #e7eefc;
+  --accent-soft: #fbe9d2;
   --live: var(--green);
   --amber: var(--yellow);
   --ok: var(--green);
@@ -58,7 +60,7 @@
   --yellow-a35: #8e5c0059;
   --red-a10: #c0392b1a;
   --red-a30: #c0392b4d;
-  --accent-a30: #1a5fd04d;
+  --accent-a30: #c254004d;
   --ok-a10: var(--green-a10);
   --ok-a30: var(--green-a30);
   --warn-a10: var(--yellow-a10);

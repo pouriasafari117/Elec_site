@@ -253,10 +253,10 @@ function BuyButton({ mpn, qty, signal }: { mpn: string; qty: number; signal: Sig
     <button type="button"
       onClick={() => { addToCart(mpn, qty); toastWith(`${t('prod.added_toast')} · ${mpn}`); }}
       className="group inline-flex h-12 items-center gap-2 rounded-(--r-sm) px-5 text-[14px] font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
-      style={{ backgroundColor: signal === 'yellow' ? 'var(--yellow-fill)' : `var(--${signal})`, color: onSignal(signal) }}>
+      style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}>
       <IconPlus size={18} />
       {t('prod.add')}
-      <span className="num rounded-(--r-xs) px-1.5 py-0.5 text-[11px] font-medium" style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}>
+      <span className="num rounded-(--r-xs) px-1.5 py-0.5 text-[11px] font-medium" style={{ backgroundColor: 'var(--accent-chip)' }}>
         {lang === 'fa' ? qty.toLocaleString('fa-IR') : qty}
       </span>
     </button>
